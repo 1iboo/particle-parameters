@@ -1,11 +1,25 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>明森高压电源 · 使用与故障码速查</title>
+<title>明森高压电源｜东富龙灯检机问题排查手册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#17384b;font:16px/1.65 system-ui,sans-serif}header{background:#123348;color:white;padding:18px max(5%,calc((100% - 920px)/2))}header a{color:#bdedf0}main{max-width:960px;margin:auto;padding:20px}h1{font-size:clamp(24px,4vw,36px);margin:12px 0 0}header p{margin:3px 0}nav{display:flex;gap:8px;margin-bottom:16px}nav a{padding:8px 16px;border-radius:8px;color:#075966;background:white;text-decoration:none}nav a[aria-current]{background:#096574;color:white}article,details,.panel{background:white;border:1px solid #cfdee4;border-radius:12px;padding:14px 18px;margin:10px 0}h2,h3,p{margin:5px 0}summary{font-weight:650;cursor:pointer}.limit{color:#096574;font-size:2rem}.warn{border-left:4px solid #bf760a}.meta,small{color:#4c6472}input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #819aa5;border-radius:6px}button{font:inherit;cursor:pointer;margin:6px 5px 0 0}.code{font-family:monospace;color:#096574}footer{margin:24px 0;color:#526a78}a{color:#075966}[hidden]{display:none}
 nav{flex-wrap:wrap}nav a{flex:1 1 auto;text-align:center}li+li{margin-top:.35em}dt{font-weight:650;color:#075966}dd{margin:0 0 .55rem}section>h2{margin-top:1.1em}details details{box-shadow:none}#results details{background:#f6f9fa}article,details{overflow-wrap:anywhere}
+body{--red:#ad121d;--ink:#28282c;--line:#dedbd8;background:#f8f7f5;color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI",system-ui,sans-serif}
+header{border-top:4px solid #cf0f19;background:#fff;color:var(--ink);padding:0;border-bottom:1px solid var(--line)}
+.mast,.chapter,main{width:min(100%,1060px);margin:auto;padding-inline:clamp(16px,4vw,42px)}
+.mast{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:14px}
+.mast a{color:#49494e;text-decoration:none}.mast a:hover{text-decoration:underline}
+.mast-brand{display:flex;align-items:center;gap:14px;font-weight:700}.mast-brand img{width:154px;height:auto}.mast-brand span{padding-left:14px;border-left:1px solid var(--line)}
+.chapter{padding-block:clamp(18px,3vw,34px)}.chapter h1{margin:3px 0;font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.2}.chapter small{color:var(--red);font-weight:700;letter-spacing:.12em}.chapter p,.meta,small,footer{color:#606168}
+main{max-width:1060px;padding-block:18px 38px}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+nav a{display:grid;place-items:center;padding:8px;color:#39393d;border:1px solid var(--line);border-radius:7px;font-weight:650}nav a[aria-current]{background:var(--red);border-color:var(--red);color:white}
+article,details,.panel{border-color:var(--line);border-radius:9px;padding:clamp(14px,2vw,22px)}.limit,dt,.code{color:var(--red)}
+.warn{background:#fff7e8;border-left:4px solid #af6900}.warn h3{color:#815003}#results details{background:#f8f7f5}
+input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}summary::marker{color:var(--red)}
+@media(max-width:680px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.mast-brand{align-items:flex-start;flex-direction:column;gap:2px}.mast-brand span{border:0;padding:0;font-size:.88rem}.mast-brand img{width:130px}.mast>a:last-child{font-size:.85rem}}
 </style>
-<header><a href="../#support">‹ 返回问题排查</a><h1>明森高压电源</h1><p>高压微孔检漏（HVLD） · 现场速查</p></header>
+<header><div class="mast"><a class="mast-brand" href="../#home"><img src="../tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙"><span>东富龙灯检机问题排查手册</span></a><a href="../#support">‹ 返回问题排查</a></div></header>
+<div class="chapter"><small>06 / HVLD</small><h1>明森高压电源</h1><p>高压微孔检漏 · 现场使用与故障排查</p></div>
 <main><nav aria-label="手册栏目"><a href="#usage">使用与安全</a><a href="#setup">按瓶型调试</a><a href="#care">安装与维护</a><a href="#faults">故障码与保护动作</a></nav>
 <section id="usage"><article><h2>设定电压</h2><strong class="limit">0～22 kV</strong><p>本项目允许设定范围，含上下限。22 kV 是上限，不是默认值或推荐设定值。生产使用本产品规格经验证的电压。</p><p class="meta">手册所述 28 kV 是该档电源的设计上限，不是本项目的参数上限。本页仅供查阅，不向设备写入参数。</p></article>
 <article class="warn"><h3>高压安全</h3><p>输出高压期间不得更改电源参数、打开机箱或触碰高压回路；不得短接或拆除联锁。检修须由授权专业人员按现场安全规程断电、隔离，并确认储能已完全释放后进行。</p></article>
