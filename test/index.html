@@ -495,6 +495,21 @@
 
   </style>
   <link rel="stylesheet" href="workflow-prototype.css">
+  <style>
+    #home{max-width:1200px;margin:auto;padding:clamp(24px,4vw,56px) clamp(16px,4vw,48px)}
+    .handbook-intro{border-left:4px solid #cf0f19;padding-left:clamp(14px,2vw,24px);margin-bottom:clamp(18px,3vw,34px)}
+    .handbook-intro .eyebrow{font-size:.78rem;letter-spacing:.16em;margin:0 0 8px;color:#a1101b}
+    .handbook-intro h1{color:#27282c;font-size:clamp(1.7rem,3.5vw,3rem);line-height:1.18;margin:0;overflow-wrap:anywhere}
+    .handbook-intro .hero-copy{max-width:80ch;margin:10px 0 0;font-size:1rem}
+    .handbook-routes{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+    .handbook-route{position:relative;min-width:0;display:flex;flex-direction:column;gap:5px;padding:clamp(16px,2vw,28px) 48px clamp(16px,2vw,28px) clamp(16px,2vw,28px);color:#28282c;background:#fff;border:1px solid #dedbd8;border-radius:12px;text-decoration:none}
+    .handbook-route strong{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.25;overflow-wrap:anywhere}.handbook-route span{color:#57585f;font-size:1rem;line-height:1.5}
+    .handbook-route small{color:#98212a;font-weight:700;letter-spacing:.12em;font-size:.74rem}.handbook-route i{position:absolute;right:18px;top:18px;font-style:normal;font-size:1.3rem}
+    .handbook-route:hover,.handbook-route:focus-visible{outline:2px solid #b81120;outline-offset:2px}
+    .lead-route{grid-row:span 2;background:#921320;color:white;border-color:#921320;justify-content:flex-end;gap:10px}
+    .lead-route small{margin-bottom:auto}.lead-route strong{font-size:clamp(1.65rem,3vw,2.5rem)}.lead-route span,.lead-route small{color:#fff4f3}
+    @media(max-width:680px){.handbook-routes{grid-template-columns:1fr}.lead-route{grid-row:auto}.handbook-route{gap:4px}.lead-route small{margin:0}}
+  </style>
   <link rel="stylesheet" href="plc-manuals.css">
   <style>
     :root{--navy:#27282c;--teal:#ad121d;--page:#f8f7f5;--text:#28282c;--muted:#606169;--border:#dedbd8;--alternate:#f8efed}
@@ -546,22 +561,24 @@
       <a href="#dl"><b>03</b><span id="nav-dl">DL 参数</span></a>
       <a href="#defect"><b>04</b><span id="nav-defect">缺陷检测</span></a></nav></section>
     <section id="home" class="view home-view" data-view="home">
-      <div class="hero">
-        <div>
-          <p class="eyebrow">TOFFLON / INSPECTION SERVICE</p>
-          <h1 id="home-title">粒子检测知识与参数中心</h1>
-          <p id="home-copy" class="hero-copy">集中查看粒子检测与定位配准常用参数，便于查询和调试。</p>
-          <div class="hero-actions">
-            <a id="home-support-entry" class="primary-button" href="#support" data-view-link="support" data-workflow-i18n="navSupport">问题排查</a>
-            <a id="home-directory" class="secondary-button" href="#directory" data-view-link="directory">参数说明</a>
-            <a id="home-plc-button" class="secondary-button" href="#plc" data-view-link="plc" data-plc-i18n="homePlcButton">PLC问题排查</a>
-          </div>
-        </div>
-        <aside class="hero-panel" aria-label="网站内容概览">
-          <div class="stat-card"><strong>49</strong><span id="stat-particle">项粒子参数</span></div>
-          <div class="stat-card"><strong>15</strong><span id="stat-location">项定位参数</span></div>
-          <div class="stat-card"><strong>7</strong><span id="stat-language">种语言切换</span></div>
-        </aside>
+      <div class="handbook-intro">
+        <p class="eyebrow">TOFFLON <span aria-hidden="true">/</span> FIELD MANUAL</p>
+        <h1 id="home-title">东富龙灯检机问题排查手册</h1>
+        <p id="home-copy" class="hero-copy"></p>
+      </div>
+      <div class="handbook-routes">
+        <a class="handbook-route lead-route" href="#support" data-view-link="support">
+          <small aria-hidden="true">01 / DIAGNOSTICS</small><strong id="home-support-entry" data-workflow-i18n="navSupport">问题排查</strong>
+          <span id="home-tip-0"></span><i aria-hidden="true">↗</i>
+        </a>
+        <a class="handbook-route" href="#directory" data-view-link="directory">
+          <small aria-hidden="true">02 / PARAMETERS</small><strong id="home-directory">参数说明</strong>
+          <span id="home-tip-1"></span><i aria-hidden="true">↗</i>
+        </a>
+        <a class="handbook-route" href="#plc" data-view-link="plc">
+          <small aria-hidden="true">03 / AUTOMATION</small><strong id="home-plc-button" data-plc-i18n="homePlcButton">PLC 问题排查</strong>
+          <span id="home-tip-2"></span><i aria-hidden="true">↗</i>
+        </a>
       </div>
     </section>
 
@@ -2673,6 +2690,15 @@
         it:["Manuale di diagnostica delle macchine per ispezione visiva Tofflon","Guida ai parametri","Per gli allarmi consultare la diagnostica; per le impostazioni degli algoritmi aprire la guida ai parametri."]
       })[code];
       Object.assign(site,{brand,homeTitle:brand,homeDocTitle:brand,homeCopy:lead});
+      const tips={
+        zh:["按现象查原因：软件启动、检测超时、高压检漏。","粒子检测、定位配准、DL 和缺陷检测。","按驱动器诊断码及固件版本查阅对应手册。"],
+        en:["Find help with startup failures, inspection timeouts and HVLD.","Particle detection, registration, deep learning and defect detection.","Look up drive diagnostics by code and firmware version."],
+        fr:["Démarrage, délais d’inspection dépassés et contrôle HVLD.","Particules, recalage, apprentissage profond et défauts.","Retrouvez le manuel selon le code du variateur et son micrologiciel."],
+        ru:["Проблемы запуска, тайм-ауты контроля и проверка герметичности HVLD.","Частицы, привязка, глубокое обучение и контроль дефектов.","Найдите руководство по коду привода и версии прошивки."],
+        tr:["Başlatma sorunları, kontrol zaman aşımı ve HVLD kaçak testi.","Partikül tespiti, hizalama, derin öğrenme ve kusur tespiti.","Sürücü tanı koduna ve aygıt yazılımı sürümüne göre kılavuzu bulun."],
+        es:["Fallos de arranque, tiempos de espera y pruebas de fugas por alta tensión.","Partículas, alineación, aprendizaje profundo y defectos.","Busque el manual por código del accionamiento y versión del firmware."],
+        it:["Problemi di avvio, timeout di ispezione e prove di tenuta HVLD.","Particelle, allineamento, deep learning e difetti.","Trova il manuale in base al codice dell’azionamento e alla versione firmware."]
+      }[code];tips.forEach((tip,i)=>document.getElementById("home-tip-"+i).textContent=tip);
       for(const id of ["nav-directory","home-directory","directory-title"]) document.getElementById(id).textContent=dir;
       select.setAttribute("aria-label", site.languageLabel);
       pageTitle.textContent = version.title;
