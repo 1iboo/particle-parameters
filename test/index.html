@@ -523,9 +523,6 @@
         <a id="nav-directory" href="#directory" data-view-link="directory">参数说明</a>
         <a id="nav-support" href="#support" data-view-link="support" data-workflow-i18n="navSupport">问题排查</a>
         <a id="nav-plc" href="#plc" data-view-link="plc" data-plc-i18n="navPlc">PLC排查</a>
-        <a id="nav-request" href="#request" data-view-link="request" data-min-role="debugger" data-workflow-i18n="navRequest" hidden>生成申请</a>
-        <a id="nav-build" href="#build" data-view-link="build" data-min-role="developer" data-workflow-i18n="navBuild" hidden>编译任务</a>
-        <a id="nav-admin" href="#admin" data-view-link="admin" data-min-role="admin" data-workflow-i18n="navAdmin" hidden>账户权限</a>
       </nav>
       <div class="site-language-control">
         <label id="language-label" for="language-select">语言</label>
@@ -539,23 +536,8 @@
           <option value="es">Español</option>
         </select>
       </div>
-      <div class="prototype-role-control">
-        <label for="prototype-role-select" data-workflow-i18n="rolePreview">权限预览</label>
-        <select id="prototype-role-select" aria-label="权限预览">
-          <option value="customer" data-workflow-i18n="roleCustomer">客户</option>
-          <option value="debugger" data-workflow-i18n="roleDebugger">同事（调试）</option>
-          <option value="developer" data-workflow-i18n="roleDeveloper">同事（开发）</option>
-          <option value="admin" data-workflow-i18n="roleAdmin">管理员</option>
-        </select>
-      </div>
     </div>
   </header>
-
-  <div id="prototype-banner" class="prototype-banner">
-    <strong data-workflow-i18n="phaseOne">第一阶段演示</strong>
-    <span data-workflow-i18n="prototypeNotice">当前仅演示页面和权限流程，尚未接入真实账号、数据库和编译机。</span>
-    <span><span data-workflow-i18n="currentRole">当前权限</span>：<b id="current-role-name">客户</b></span>
-  </div>
 
   <main class="site-main">
     <section id="directory" class="view media-view" data-view="directory" hidden><p class="eyebrow">PARAMETER DIRECTORY</p><h1 id="directory-title">参数说明</h1><nav class="directory-grid">
@@ -586,7 +568,7 @@
     <section id="parameters" class="view" data-view="parameters" hidden>
       <header class="app-header">
         <h1 id="page-title">粒子检测常用参数说明</h1>
-        <button id="print-button" class="workflow-print-button" type="button" data-min-role="debugger" hidden>打印 / 保存为 PDF</button>
+        <button id="print-button" class="workflow-print-button" type="button">打印 / 保存为 PDF</button>
       </header>
 
       <div class="parameter-main">
@@ -610,7 +592,7 @@
       <p class="eyebrow">LOCATION &amp; REGISTRATION</p>
       <div class="registration-heading">
         <h1 id="registration-title">定位配准常用参数说明</h1>
-        <button id="registration-print-button" class="workflow-print-button" type="button" data-min-role="debugger" hidden>打印 / 保存为 PDF</button>
+        <button id="registration-print-button" class="workflow-print-button" type="button">打印 / 保存为 PDF</button>
       </div>
       <p id="registration-copy" class="section-copy">本页集中说明定位配准常用参数。</p>
       <div class="registration-layout">
@@ -673,7 +655,7 @@
         <article class="workflow-card">
           <span class="workflow-card-index">01</span>
           <h2 data-workflow-i18n="supportPermissionTitle">权限确认失败</h2>
-          <p data-workflow-i18n="supportPermissionCopy">核对设备编号和相机SN，由调试同事提交离线软件生成申请。</p>
+          <p data-workflow-i18n="supportPermissionCopy">核对设备编号和相机 SN，记录离线软件版本和错误提示，再联系技术支持。</p>
         </article>
         <article class="workflow-card">
           <span class="workflow-card-index">02</span>
@@ -781,152 +763,6 @@
       <p class="manual-source-note" data-plc-i18n="sourceNotice">本页仅提供检索入口和分类提示，故障原因、安全要求及排除步骤以对应原手册全文为准。</p>
     </section>
 
-    <section id="request" class="view workflow-view" data-view="request" data-min-role="debugger" hidden>
-      <div class="workflow-heading">
-        <div>
-          <p class="workflow-kicker">OFFLINE SOFTWARE REQUEST</p>
-          <h1 data-workflow-i18n="requestTitle">离线软件生成申请</h1>
-          <p class="workflow-lead" data-workflow-i18n="requestLead">调试同事提交设备编号和相机SN，开发同事确认后重新编译ImgProcOffline.exe。</p>
-        </div>
-        <span class="role-chip" data-workflow-i18n="debuggerAccess">调试及以上权限</span>
-      </div>
-      <p class="workflow-note" data-workflow-i18n="demoDataNotice">第一阶段使用临时演示数据，刷新页面后会恢复初始状态，不会真正提交编译任务。</p>
-      <div class="workflow-split">
-        <section class="workflow-panel">
-          <div class="workflow-panel-header"><h2 data-workflow-i18n="newRequest">新建申请</h2></div>
-          <form id="release-request-form" class="workflow-form">
-            <div class="workflow-form-grid">
-              <div class="workflow-field">
-                <label for="request-device" data-workflow-i18n="deviceNumber">设备编号</label>
-                <input id="request-device" name="device" required maxlength="40" autocomplete="off" placeholder="IVS-001">
-              </div>
-              <div class="workflow-field">
-                <label for="request-sn" data-workflow-i18n="cameraSn">相机SN</label>
-                <input id="request-sn" name="cameraSn" required maxlength="80" autocomplete="off" placeholder="SN12345678">
-              </div>
-              <div class="workflow-field">
-                <label for="request-release" data-workflow-i18n="baseRelease">基础Release版本</label>
-                <input id="request-release" name="release" required value="Release-20260715" maxlength="80">
-              </div>
-              <div class="workflow-field">
-                <label for="request-priority" data-workflow-i18n="priority">紧急程度</label>
-                <select id="request-priority" name="priority">
-                  <option value="normal" data-workflow-i18n="priorityNormal">普通</option>
-                  <option value="urgent" data-workflow-i18n="priorityUrgent">紧急</option>
-                </select>
-              </div>
-              <div class="workflow-field full">
-                <label for="request-description" data-workflow-i18n="problemDescription">问题说明</label>
-                <textarea id="request-description" name="description" maxlength="500" placeholder="设备提示权限确认失败"></textarea>
-              </div>
-            </div>
-            <button class="workflow-button" type="submit" data-workflow-i18n="submitRequest">提交生成申请</button>
-          </form>
-        </section>
-        <section class="workflow-panel">
-          <div class="workflow-panel-header">
-            <h2 data-workflow-i18n="myRequests">申请记录</h2>
-            <span id="request-count" class="phase-chip">1</span>
-          </div>
-          <div class="workflow-table-shell">
-            <table class="workflow-table">
-              <thead><tr>
-                <th data-workflow-i18n="requestId">申请编号</th>
-                <th data-workflow-i18n="deviceNumber">设备编号</th>
-                <th data-workflow-i18n="cameraSn">相机SN</th>
-                <th data-workflow-i18n="baseRelease">基础Release版本</th>
-                <th data-workflow-i18n="status">状态</th>
-                <th data-workflow-i18n="result">结果</th>
-              </tr></thead>
-              <tbody id="request-list"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <section id="build" class="view workflow-view" data-view="build" data-min-role="developer" hidden>
-      <div class="workflow-heading">
-        <div>
-          <p class="workflow-kicker">BUILD TASK CENTER</p>
-          <h1 data-workflow-i18n="buildTitle">编译任务中心</h1>
-          <p class="workflow-lead" data-workflow-i18n="buildLead">开发同事核对SN并推进编译状态；第一阶段只演示流程，不会运行真实编译命令。</p>
-        </div>
-        <span class="role-chip" data-workflow-i18n="developerAccess">开发及以上权限</span>
-      </div>
-      <div class="workflow-summary">
-        <div class="workflow-summary-card"><strong id="summary-pending">0</strong><span data-workflow-i18n="statusPending">待开发处理</span></div>
-        <div class="workflow-summary-card"><strong id="summary-building">0</strong><span data-workflow-i18n="statusBuilding">编译中</span></div>
-        <div class="workflow-summary-card"><strong id="summary-success">0</strong><span data-workflow-i18n="statusSuccess">编译成功</span></div>
-        <div class="workflow-summary-card"><strong id="summary-failed">0</strong><span data-workflow-i18n="statusFailed">编译失败</span></div>
-      </div>
-      <section class="workflow-panel">
-        <div class="workflow-panel-header"><h2 data-workflow-i18n="allBuildTasks">全部编译申请</h2></div>
-        <div class="workflow-table-shell">
-          <table class="workflow-table">
-            <thead><tr>
-              <th data-workflow-i18n="requestId">申请编号</th>
-              <th data-workflow-i18n="deviceAndSn">设备 / SN</th>
-              <th data-workflow-i18n="requester">申请人</th>
-              <th data-workflow-i18n="baseRelease">基础Release版本</th>
-              <th data-workflow-i18n="status">状态</th>
-              <th data-workflow-i18n="actions">操作</th>
-            </tr></thead>
-            <tbody id="build-task-list"></tbody>
-          </table>
-        </div>
-      </section>
-    </section>
-
-    <section id="admin" class="view workflow-view" data-view="admin" data-min-role="admin" hidden>
-      <div class="workflow-heading">
-        <div>
-          <p class="workflow-kicker">ACCOUNT &amp; PERMISSIONS</p>
-          <h1 data-workflow-i18n="adminTitle">账户与权限</h1>
-          <p class="workflow-lead" data-workflow-i18n="adminLead">管理员新增、停用账号并调整角色；第一阶段仅演示界面和权限变化。</p>
-        </div>
-        <span class="role-chip" data-workflow-i18n="adminAccess">仅管理员</span>
-      </div>
-      <div class="workflow-split">
-        <section class="workflow-panel">
-          <div class="workflow-panel-header"><h2 data-workflow-i18n="newAccount">新增账户</h2></div>
-          <form id="account-form" class="workflow-form">
-            <div class="workflow-field">
-              <label for="account-name" data-workflow-i18n="accountName">姓名</label>
-              <input id="account-name" name="name" required maxlength="40" autocomplete="off">
-            </div>
-            <div class="workflow-field">
-              <label for="account-email" data-workflow-i18n="accountEmail">登录邮箱</label>
-              <input id="account-email" name="email" type="email" required maxlength="120" autocomplete="off">
-            </div>
-            <div class="workflow-field">
-              <label for="account-role" data-workflow-i18n="accountRole">角色</label>
-              <select id="account-role" name="role">
-                <option value="debugger" data-workflow-i18n="roleDebugger">同事（调试）</option>
-                <option value="developer" data-workflow-i18n="roleDeveloper">同事（开发）</option>
-                <option value="admin" data-workflow-i18n="roleAdmin">管理员</option>
-              </select>
-            </div>
-            <button class="workflow-button" type="submit" data-workflow-i18n="addAccount">新增账户</button>
-          </form>
-        </section>
-        <section class="workflow-panel">
-          <div class="workflow-panel-header"><h2 data-workflow-i18n="accountList">账户列表</h2></div>
-          <div class="workflow-table-shell">
-            <table class="workflow-table">
-              <thead><tr>
-                <th data-workflow-i18n="accountName">姓名</th>
-                <th data-workflow-i18n="accountEmail">登录邮箱</th>
-                <th data-workflow-i18n="accountRole">角色</th>
-                <th data-workflow-i18n="accountState">状态</th>
-                <th data-workflow-i18n="actions">操作</th>
-              </tr></thead>
-              <tbody id="account-list"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-    </section>
   </main>
 
   <script src="registration-parameters.js"></script>
@@ -2794,15 +2630,10 @@
       intro: document.getElementById("registration-intro"),
       note: document.getElementById("registration-note")
     };
-    const canPrint = () => typeof window.prototypeCanUseRole === "function"
-      && window.prototypeCanUseRole("debugger");
-
     function activateView() {
       const requested = location.hash.slice(1);
       const viewExists = views.some(view => view.dataset.view === requested);
-      const canOpenRequested = typeof window.prototypeCanAccessView !== "function"
-        || window.prototypeCanAccessView(requested);
-      const current = viewExists && canOpenRequested ? requested : "home";
+      const current = viewExists ? requested : "home";
       if (requested && requested !== current) history.replaceState(null, "", "#home");
       views.forEach(view => { view.hidden = view.dataset.view !== current; });
       navLinks.forEach(link => {
@@ -2883,26 +2714,20 @@
 
     select.addEventListener("change", event => renderLanguage(event.target.value));
     window.addEventListener("hashchange", activateView);
-    window.addEventListener("prototype-role-change", activateView);
     if (printButton) {
       printButton.addEventListener("click", () => {
-        if (!canPrint()) return;
         document.body.classList.remove("print-registration");
         window.print();
       });
     }
     if (registrationPrintButton) {
       registrationPrintButton.addEventListener("click", () => {
-        if (!canPrint()) return;
         document.body.classList.add("print-registration");
         window.print();
       });
     }
-    window.addEventListener("beforeprint", () => {
-      document.body.classList.toggle("print-denied", !canPrint());
-    });
     window.addEventListener("afterprint", () => {
-      document.body.classList.remove("print-registration", "print-denied");
+      document.body.classList.remove("print-registration");
     });
 
     const savedLanguage = localStorage.getItem("particle-parameter-language");
