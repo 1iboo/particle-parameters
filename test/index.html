@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>粒子检测知识与参数中心（测试版）</title>
+  <title>东富龙灯检机问题排查手册</title>
   <style>
     :root {
       color-scheme: light;
@@ -496,20 +496,31 @@
   </style>
   <link rel="stylesheet" href="workflow-prototype.css">
   <link rel="stylesheet" href="plc-manuals.css">
+  <style>
+    :root{--navy:#27282c;--teal:#ad121d;--page:#f8f7f5;--text:#28282c;--muted:#606169;--border:#dedbd8;--alternate:#f8efed}
+    .site-header{background:#fff;color:var(--text);border-top:4px solid #cf0f19;border-bottom:1px solid var(--border);box-shadow:none;flex-wrap:wrap;gap:10px}
+    .brand{color:var(--text);display:grid;gap:5px}.brand img{width:156px;height:auto}.brand-name{font-size:15px;white-space:normal}
+    .site-nav a,.site-language-control label,.prototype-role-control label{color:#48484e}.site-nav a:hover,.site-nav a[aria-current=page]{background:#faeeee;color:#a70f19}
+    .site-actions,.site-nav{flex-wrap:wrap}.site-nav{overflow:visible}.site-actions{max-width:100%}
+    .home-view{padding-top:clamp(28px,5vw,66px)}.hero{min-height:0;border-top:2px solid #cf0f19;padding-top:30px}
+    .hero h1{font-size:clamp(32px,4vw,54px);line-height:1.17;max-width:18em}.hero-panel{border-radius:8px;box-shadow:none}
+    .primary-button{background:#b4111d;color:#fff}.primary-button:hover{background:#930d17}.stat-card{background:#f5f3f1}
+    .directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+    .directory-grid a{display:flex;align-items:center;gap:16px;border:1px solid var(--border);border-radius:8px;padding:20px;background:white;color:var(--text);font-weight:650;text-decoration:none}
+    .directory-grid a:hover,.directory-grid a:focus-visible{border-color:#cf0f19}.directory-grid b{color:#af1420;font-variant-numeric:tabular-nums}
+    @media(max-width:700px){.directory-grid{grid-template-columns:1fr}.site-header{position:static;align-items:flex-start}.site-nav{width:100%;overflow:visible}.site-actions{justify-content:flex-start}.brand-name{font-size:14px}}
+  </style>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" data-view-link="home" aria-label="返回首页">
-      <span class="brand-mark" aria-hidden="true">P</span>
-      <span id="brand-name" class="brand-name">粒子检测参数中心</span>
+      <img src="tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙">
+      <span id="brand-name" class="brand-name">东富龙灯检机问题排查手册</span>
     </a>
     <div class="site-actions">
       <nav class="site-nav" aria-label="主导航">
         <a id="nav-home" href="#home" data-view-link="home">首页</a>
-        <a id="nav-parameters" href="#parameters" data-view-link="parameters">粒子参数</a>
-        <a id="nav-media" href="#media" data-view-link="media">定位配准</a>
-        <a id="nav-dl" href="#dl" data-view-link="dl">DL 参数</a>
-        <a id="nav-defect" href="#defect" data-view-link="defect">缺陷检测</a>
+        <a id="nav-directory" href="#directory" data-view-link="directory">参数说明</a>
         <a id="nav-support" href="#support" data-view-link="support" data-workflow-i18n="navSupport">问题排查</a>
         <a id="nav-plc" href="#plc" data-view-link="plc" data-plc-i18n="navPlc">PLC排查</a>
         <a id="nav-request" href="#request" data-view-link="request" data-min-role="debugger" data-workflow-i18n="navRequest" hidden>生成申请</a>
@@ -547,15 +558,20 @@
   </div>
 
   <main class="site-main">
+    <section id="directory" class="view media-view" data-view="directory" hidden><p class="eyebrow">PARAMETER DIRECTORY</p><h1 id="directory-title">参数说明</h1><nav class="directory-grid">
+      <a href="#parameters"><b>01</b><span id="nav-parameters">粒子参数</span></a>
+      <a href="#media"><b>02</b><span id="nav-media">定位配准</span></a>
+      <a href="#dl"><b>03</b><span id="nav-dl">DL 参数</span></a>
+      <a href="#defect"><b>04</b><span id="nav-defect">缺陷检测</span></a></nav></section>
     <section id="home" class="view home-view" data-view="home">
       <div class="hero">
         <div>
-          <p class="eyebrow">PARTICLE DETECTION · TEST SITE</p>
+          <p class="eyebrow">TOFFLON / INSPECTION SERVICE</p>
           <h1 id="home-title">粒子检测知识与参数中心</h1>
           <p id="home-copy" class="hero-copy">集中查看粒子检测与定位配准常用参数，便于查询和调试。</p>
           <div class="hero-actions">
-            <a id="home-particle-button" class="primary-button" href="#parameters" data-view-link="parameters">查看粒子参数</a>
-            <a id="home-location-button" class="secondary-button" href="#media" data-view-link="media">查看定位配准</a>
+            <a id="home-support-entry" class="primary-button" href="#support" data-view-link="support" data-workflow-i18n="navSupport">问题排查</a>
+            <a id="home-directory" class="secondary-button" href="#directory" data-view-link="directory">参数说明</a>
             <a id="home-plc-button" class="secondary-button" href="#plc" data-view-link="plc" data-plc-i18n="homePlcButton">PLC问题排查</a>
           </div>
         </div>
@@ -2790,7 +2806,7 @@
       if (requested && requested !== current) history.replaceState(null, "", "#home");
       views.forEach(view => { view.hidden = view.dataset.view !== current; });
       navLinks.forEach(link => {
-        if (link.dataset.viewLink === current) link.setAttribute("aria-current", "page");
+        if (link.dataset.viewLink === current || (link.dataset.viewLink==="directory" && ["parameters","media","dl","defect"].includes(current))) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
       const site = window.siteTranslations[select.value] || window.siteTranslations.zh;
@@ -2808,6 +2824,7 @@
             : current === "dl" ? `${(window.advancedPageTitles && window.advancedPageTitles[select.value]?.dl) || "DL Parameters"} | ${site.brand}`
               : current === "defect" ? `${(window.advancedPageTitles && window.advancedPageTitles[select.value]?.defect) || "Defect Detection Parameters"} | ${site.brand}`
                 : site.homeDocTitle;
+      if(current==="directory") document.title=document.getElementById("directory-title").textContent+" | "+site.brand;
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 
@@ -2815,6 +2832,17 @@
       const version = versions[code] || versions.zh;
       const site = window.siteTranslations[code] || window.siteTranslations.zh;
       document.documentElement.lang = site.htmlLang || version.htmlLang;
+      const [brand,dir,lead]=({
+        zh:["东富龙灯检机问题排查手册","参数说明","现场遇到报警或检测异常，从「问题排查」开始；核对算法设置时，进入「参数说明」。"],
+        en:["Tofflon Visual Inspection Machine Troubleshooting Manual","Parameter guide","Start with Troubleshooting for alarms and inspection issues. Open the parameter guide to check algorithm settings."],
+        fr:["Manuel de dépannage des machines d’inspection visuelle Tofflon","Guide des paramètres","Consultez le dépannage en cas d’alarme et le guide des paramètres pour les réglages."],
+        ru:["Руководство по диагностике машин визуального контроля Tofflon","Справочник параметров","При сбое откройте раздел диагностики. Настройки алгоритмов приведены в справочнике параметров."],
+        tr:["Tofflon Görsel Muayene Makinesi Sorun Giderme Kılavuzu","Parametre kılavuzu","Alarmlar için sorun giderme bölümüne, algoritma ayarları için parametre kılavuzuna bakın."],
+        es:["Manual de diagnóstico de máquinas de inspección visual Tofflon","Guía de parámetros","Consulte la sección de diagnóstico para las alarmas y la guía de parámetros para los ajustes."],
+        it:["Manuale di diagnostica delle macchine per ispezione visiva Tofflon","Guida ai parametri","Per gli allarmi consultare la diagnostica; per le impostazioni degli algoritmi aprire la guida ai parametri."]
+      })[code];
+      Object.assign(site,{brand,homeTitle:brand,homeDocTitle:brand,homeCopy:lead});
+      for(const id of ["nav-directory","home-directory","directory-title"]) document.getElementById(id).textContent=dir;
       select.setAttribute("aria-label", site.languageLabel);
       pageTitle.textContent = version.title;
       languageLabel.textContent = site.languageLabel;
