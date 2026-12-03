@@ -315,8 +315,11 @@
 
     .app-header h1 {
       margin: 0;
+      color: inherit;
       font-size: clamp(22px, 3vw, 36px);
       font-weight: 600;
+      line-height: inherit;
+      letter-spacing: inherit;
     }
 
     main {
@@ -636,7 +639,7 @@
 
     <section id="media" class="view media-view" data-view="media" hidden>
       <p class="eyebrow">LOCATION &amp; REGISTRATION</p>
-      <div class="registration-heading">
+      <div class="app-header">
         <h1 id="registration-title">定位配准常用参数说明</h1>
       </div>
       <p id="registration-copy" class="section-copy">本页集中说明定位配准常用参数。</p>
@@ -667,7 +670,7 @@
 
     <section id="dl" class="view media-view" data-view="dl" hidden>
       <p class="eyebrow">DEEP LEARNING</p>
-      <div class="registration-heading"><h1 id="dl-page-title">DL 模块常用参数说明</h1></div>
+      <div class="app-header"><h1 id="dl-page-title">DL 模块常用参数说明</h1></div>
       <p class="section-copy">根据离线程序 DL 参数 XML 字段整理。</p>
       <div class="registration-layout"><article class="media-card">
         <div class="table-shell registration-parameter-table"><div class="table-meta"><strong id="dl-language">中文</strong> · <span id="dl-count">20 项参数</span></div>
@@ -678,7 +681,7 @@
 
     <section id="defect" class="view media-view" data-view="defect" hidden>
       <p class="eyebrow">DEFECT DETECTION</p>
-      <div class="registration-heading"><h1 id="defect-page-title">缺陷检测参数说明</h1></div>
+      <div class="app-header"><h1 id="defect-page-title">缺陷检测参数说明</h1></div>
       <p class="section-copy">根据离线程序缺陷检测 XML 字段整理。</p>
       <div class="registration-layout"><article class="media-card">
         <div class="table-shell registration-parameter-table"><div class="table-meta"><strong id="defect-language">中文</strong> · <span id="defect-count">15 项参数</span></div>
