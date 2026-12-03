@@ -20,15 +20,21 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 @media(min-width:681px){main>nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .downloads{list-style:none;margin:14px 0 0;padding:0}.downloads li{padding:12px 0;border-top:1px solid var(--line)}.downloads a{display:inline-block;color:var(--red);font-weight:650}.downloads small{display:block}
 </style>
+<link rel="stylesheet" href="preview.css">
 <header><div class="mast"><a class="mast-brand" href="../#home"><img src="../tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙"><span>东富龙灯检机问题排查手册</span></a><a href="../#support">‹ 返回问题排查</a></div></header>
 <div class="chapter"><small>06 / HVLD</small><h1>明森高压电源</h1><p>高压微孔检漏 · 现场使用与故障排查</p></div>
 <main><nav aria-label="手册栏目"><a href="#usage">使用与安全</a><a href="#setup">按瓶型调试</a><a href="#care">安装与维护</a><a href="#faults">故障码与保护动作</a><a href="#originals">原始资料</a></nav>
-<section id="originals" hidden><article><h2>原始资料下载</h2><p>附件按原文件提供，请使用 PowerPoint、Word 或兼容软件打开。</p><p class="meta">本项目设定电压范围仍为 0～22 kV。资料中提及的设备设计上限不等于项目允许设定值。</p>
+<section id="originals" hidden><article><h2>原始资料</h2><p>在线预览可逐页翻看和放大；需要原始文件时，请选择「下载原件」。</p><p class="meta">本项目设定电压范围仍为 0～22 kV。资料中提及的设备设计上限不等于项目允许设定值。</p>
 <ul class="downloads">
-<li><a download href="originals/东富龙高压电源技术交流.pptx">东富龙高压电源技术交流.pptx</a><small>PowerPoint · 43 页</small></li>
-<li><a download href="originals/高压电源使用注意事项_20261117.docx">高压电源使用注意事项_20261117.docx</a><small>Word · 2026-11-17</small></li>
-<li><a download href="originals/故障代码及处理一览表_20261126.docx">故障代码及处理一览表_20261126.docx</a><small>Word · 2026-11-26</small></li>
-</ul></article></section>
+<li><div><strong>东富龙高压电源技术交流</strong><small>PowerPoint · 43 页</small></div><div class="file-actions"><button type="button" data-preview="slides" data-pages="43" aria-haspopup="dialog" hidden>在线预览</button><a download href="originals/东富龙高压电源技术交流.pptx" aria-label="下载原件：东富龙高压电源技术交流">下载原件</a></div></li>
+<li><div><strong>高压电源使用注意事项</strong><small>Word · 11 页 · 2026-11-17</small></div><div class="file-actions"><button type="button" data-preview="safety" data-pages="11" aria-haspopup="dialog" hidden>在线预览</button><a download href="originals/高压电源使用注意事项_20261117.docx" aria-label="下载原件：高压电源使用注意事项">下载原件</a></div></li>
+<li><div><strong>故障代码及处理一览表</strong><small>Word · 4 页 · 2026-11-26</small></div><div class="file-actions"><button type="button" data-preview="codes" data-pages="4" aria-haspopup="dialog" hidden>在线预览</button><a download href="originals/故障代码及处理一览表_20261126.docx" aria-label="下载原件：故障代码及处理一览表">下载原件</a></div></li>
+</ul></article>
+<dialog id="office-preview" aria-labelledby="preview-title">
+<header class="viewer-head"><div><small>原始资料 · 在线预览</small><h2 id="preview-title"></h2></div><button id="preview-close" type="button" autofocus>关闭预览</button></header>
+<div class="viewer-tools"><div class="page-controls"><button id="preview-prev" type="button">上一页</button><label><span class="reader-only">跳至页码</span><select id="preview-page"></select></label><span id="preview-total"></span><button id="preview-next" type="button">下一页</button></div><button id="preview-zoom" type="button" aria-pressed="false">放大查看</button></div>
+<div class="viewer-sheet" tabindex="0" aria-label="页面图像，可滚动查看"><p id="preview-message" role="status"></p><img id="preview-image" alt="" hidden></div>
+</dialog></section>
 <section id="usage"><article><h2>设定电压</h2><strong class="limit">0～22 kV</strong><p>本项目允许设定范围，含上下限。22 kV 是上限，不是默认值或推荐设定值。生产使用本产品规格经验证的电压。</p><p class="meta">手册所述 28 kV 是该档电源的设计上限，不是本项目的参数上限。本页仅供查阅，不向设备写入参数。</p></article>
 <article class="warn"><h3>高压安全</h3><p>输出高压期间不得更改电源参数、打开机箱或触碰高压回路；不得短接或拆除联锁。检修须由授权专业人员按现场安全规程断电、隔离，并确认储能已完全释放后进行。</p></article>
 <details><summary>按产品规格验证电压</summary><p>按瓶型、壁厚、材质、药液及装量确认工艺条件。使用标准阳性、阴性样品验证，在允许范围内选择满足检测灵敏度的最低电压。更换规格时使用对应的已验证配方，不照搬其他规格的数值。</p></details>
@@ -63,4 +69,4 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <dt>漏电初次响应</dt><dd>先停止当前输出，再按持续或间歇条件确认是否上报 0C。</dd></dl><p>这里的电流是固件保护条件，不是按产品验证的检漏电流判断阈值，也不是允许用户调整的参数。</p></details>
 <details><summary>怎样读面板、蜂鸣和故障记录？</summary><ol><li>先抄下或拍下面板错误号，按十六进制查。某些错误只见编号，没有文字；没有文字不等于没有故障。</li><li>下列条目的“面板文本”按手册列出的文本映射填写，实际显示以固件和实机为准。</li><li>手册所述蜂鸣：十进制编号 ≤15 时按编号短鸣，≥16 时长鸣约一秒。优先核对屏幕或记录，不仅凭蜂鸣判断。</li><li>错误页可能短暂显示后自动返回主界面。进入本机故障记录页核对最近记录与打火寿命计数；同码连续复发不一定重复写入。</li><li>主板上报码与显示板本地产生的记录来源不同。记录含故障发生时的现场信息；清除或重启前先保留错误号、运行工况和显示值。</li></ol></details>
 <p id="count" role="status"></p><div id="results"></div><footer>依据：《高压电源故障代码及处理一览表》，2026-11-26。锁存类故障须先查明原因，不以反复重启代替检修。</footer></section></main>
-<script src="faults.js"></script></html>
+<script src="faults.js"></script><script src="preview.js"></script></html>
