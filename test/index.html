@@ -308,13 +308,9 @@
     }
 
     .app-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 22px clamp(18px, 4vw, 56px);
-      background: var(--navy);
-      color: #fff;
+      padding: 4px 0 4px clamp(12px, 2vw, 22px);
+      border-inline-start: 4px solid var(--teal);
+      color: var(--teal);
     }
 
     .app-header h1 {
@@ -377,6 +373,7 @@
       min-width: 230px;
       font-weight: 600;
     }
+    #parameter-rows td:first-child { color: var(--teal); overflow-wrap: anywhere; }
 
     td:nth-child(2) {
       min-width: 160px;
@@ -434,11 +431,6 @@
         color: var(--muted);
         content: attr(data-label);
         font-size: 13px;
-      }
-
-      .app-header {
-        align-items: stretch;
-        flex-direction: column;
       }
 
       .table-shell {
@@ -623,7 +615,6 @@
     <section id="parameters" class="view" data-view="parameters" hidden>
       <header class="app-header">
         <h1 id="page-title">粒子检测常用参数说明</h1>
-        <button id="print-button" class="workflow-print-button" type="button">打印 / 保存为 PDF</button>
       </header>
 
       <div class="parameter-main">
@@ -647,7 +638,6 @@
       <p class="eyebrow">LOCATION &amp; REGISTRATION</p>
       <div class="registration-heading">
         <h1 id="registration-title">定位配准常用参数说明</h1>
-        <button id="registration-print-button" class="workflow-print-button" type="button">打印 / 保存为 PDF</button>
       </div>
       <p id="registration-copy" class="section-copy">本页集中说明定位配准常用参数。</p>
       <div class="registration-layout">
@@ -2662,8 +2652,6 @@
       document.getElementById("header-function")
     ];
     const tbody = document.getElementById("parameter-rows");
-    const printButton = document.getElementById("print-button");
-    const registrationPrintButton = document.getElementById("registration-print-button");
     const views = [...document.querySelectorAll("[data-view]")];
     const navLinks = [...document.querySelectorAll(".site-nav [data-view-link]")];
     const siteElements = {
@@ -2744,8 +2732,6 @@
       languageLabel.textContent = site.languageLabel;
       currentLanguage.textContent = version.name;
       parameterCount.textContent = version.count;
-      if (printButton) printButton.textContent = version.print;
-      if (registrationPrintButton) registrationPrintButton.textContent = site.print;
       version.headers.forEach((text, index) => { headers[index].textContent = text; });
 
       const fragment = document.createDocumentFragment();
@@ -2779,21 +2765,6 @@
 
     select.addEventListener("change", event => renderLanguage(event.target.value));
     window.addEventListener("hashchange", activateView);
-    if (printButton) {
-      printButton.addEventListener("click", () => {
-        document.body.classList.remove("print-registration");
-        window.print();
-      });
-    }
-    if (registrationPrintButton) {
-      registrationPrintButton.addEventListener("click", () => {
-        document.body.classList.add("print-registration");
-        window.print();
-      });
-    }
-    window.addEventListener("afterprint", () => {
-      document.body.classList.remove("print-registration");
-    });
 
     const savedLanguage = localStorage.getItem("particle-parameter-language");
     if (savedLanguage && versions[savedLanguage]) { select.value = savedLanguage; }

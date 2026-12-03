@@ -242,7 +242,6 @@
 }
 
 .workflow-button,
-.workflow-print-button,
 .table-action {
   border: 0;
   border-radius: 9px;
@@ -251,11 +250,9 @@
   cursor: pointer;
 }
 
-.workflow-button,
-.workflow-print-button { min-height: 43px; padding: 10px 16px; }
+.workflow-button { min-height: 43px; padding: 10px 16px; }
 .workflow-button { background: var(--teal); color: #fff; }
 .workflow-button.secondary { border: 1px solid var(--border); background: #fff; color: var(--navy); }
-.workflow-print-button { flex: 0 0 auto; background: var(--navy); color: #fff; }
 .table-action { padding: 7px 10px; background: var(--alternate); color: var(--navy); }
 .table-action.danger { background: #fbe9ec; color: var(--danger); }
 .table-action:disabled,
@@ -347,7 +344,6 @@
   .workflow-form-grid { grid-template-columns: 1fr; }
   .workflow-field.full { grid-column: auto; }
   .workflow-summary { grid-template-columns: 1fr 1fr; }
-  .workflow-print-button { width: 100%; }
 }
 
 @media print {
@@ -355,11 +351,8 @@
   body { background: #fff; }
   .site-header,
   .prototype-banner,
-  .view { display: none !important; }
-  body:not(.print-registration) #parameters { display: block !important; }
-  body.print-registration #media { display: block !important; max-width: none; padding: 0; }
+  .view[hidden] { display: none !important; }
   .app-header { padding: 0 0 14px; background: #fff; color: #000; }
-  .workflow-print-button,
   #media > .eyebrow,
   #media > .section-copy { display: none !important; }
   .parameter-main { padding: 0; }
@@ -396,14 +389,6 @@
   th:nth-child(2), td:nth-child(2) { width: 14%; }
   th:nth-child(3), td:nth-child(3) { width: 64%; }
   td::before { display: none; content: none; }
-  body.print-registration #media h1 { margin-bottom: 12px; color: #000; font-size: 22pt; }
-  body.print-registration .registration-layout { margin-top: 0; }
-  body.print-registration .media-card { padding: 0; border: 0; box-shadow: none; }
-  body.print-registration .registration-parameter-table { margin-top: 8px; }
-  body.print-registration .registration-module-table th:first-child,
-  body.print-registration .registration-module-table td:first-child { width: 32%; }
-  body.print-registration .registration-module-table th:nth-child(2),
-  body.print-registration .registration-module-table td:nth-child(2) { width: 68%; }
   body.print-denied > * { display: none !important; }
   body.print-denied::after {
     content: attr(data-print-denied-message);
