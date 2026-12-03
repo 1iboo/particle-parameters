@@ -17,10 +17,17 @@ article,details,.panel{border-color:var(--line);border-radius:9px;padding:clamp(
 .warn{background:#fff7e8;border-left:4px solid #af6900}.warn h3{color:#815003}#results details{background:#f8f7f5}
 input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}summary::marker{color:var(--red)}
 @media(max-width:680px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.mast-brand{align-items:flex-start;flex-direction:column;gap:2px}.mast-brand span{border:0;padding:0;font-size:.88rem}.mast-brand img{width:130px}.mast>a:last-child{font-size:.85rem}}
+@media(min-width:681px){main>nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.downloads{list-style:none;margin:14px 0 0;padding:0}.downloads li{padding:12px 0;border-top:1px solid var(--line)}.downloads a{display:inline-block;color:var(--red);font-weight:650}.downloads small{display:block}
 </style>
 <header><div class="mast"><a class="mast-brand" href="../#home"><img src="../tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙"><span>东富龙灯检机问题排查手册</span></a><a href="../#support">‹ 返回问题排查</a></div></header>
 <div class="chapter"><small>06 / HVLD</small><h1>明森高压电源</h1><p>高压微孔检漏 · 现场使用与故障排查</p></div>
-<main><nav aria-label="手册栏目"><a href="#usage">使用与安全</a><a href="#setup">按瓶型调试</a><a href="#care">安装与维护</a><a href="#faults">故障码与保护动作</a></nav>
+<main><nav aria-label="手册栏目"><a href="#usage">使用与安全</a><a href="#setup">按瓶型调试</a><a href="#care">安装与维护</a><a href="#faults">故障码与保护动作</a><a href="#originals">原始资料</a></nav>
+<section id="originals" hidden><article><h2>原始资料下载</h2><p>附件按原文件提供，请使用 PowerPoint、Word 或兼容软件打开。</p><p class="meta">本项目设定电压范围仍为 0～22 kV。资料中提及的设备设计上限不等于项目允许设定值。</p>
+<ul class="downloads">
+<li><a download href="originals/东富龙高压电源技术交流.pptx">东富龙高压电源技术交流.pptx</a><small>PowerPoint · 43 页</small></li>
+<li><a download href="originals/高压电源使用注意事项_20261117.docx">高压电源使用注意事项_20261117.docx</a><small>Word · 2026-11-17</small></li>
+</ul></article></section>
 <section id="usage"><article><h2>设定电压</h2><strong class="limit">0～22 kV</strong><p>本项目允许设定范围，含上下限。22 kV 是上限，不是默认值或推荐设定值。生产使用本产品规格经验证的电压。</p><p class="meta">手册所述 28 kV 是该档电源的设计上限，不是本项目的参数上限。本页仅供查阅，不向设备写入参数。</p></article>
 <article class="warn"><h3>高压安全</h3><p>输出高压期间不得更改电源参数、打开机箱或触碰高压回路；不得短接或拆除联锁。检修须由授权专业人员按现场安全规程断电、隔离，并确认储能已完全释放后进行。</p></article>
 <details><summary>按产品规格验证电压</summary><p>按瓶型、壁厚、材质、药液及装量确认工艺条件。使用标准阳性、阴性样品验证，在允许范围内选择满足检测灵敏度的最低电压。更换规格时使用对应的已验证配方，不照搬其他规格的数值。</p></details>
