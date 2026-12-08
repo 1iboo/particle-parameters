@@ -22,7 +22,7 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 #originals article>h3{margin:1.4rem 0 .35rem;font-size:1.15rem;color:var(--ink)}
 #originals h3+.downloads{margin-top:0}
 </style>
-<link rel="stylesheet" href="preview.css">
+<link rel="stylesheet" href="preview.css?v=slides-swipe-1">
 <header><div class="mast"><a class="mast-brand" href="../#home"><img src="../tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙"><span>东富龙灯检机问题排查手册</span></a><a href="../#support">‹ 返回问题排查</a></div></header>
 <div class="chapter"><small>06 / HVLD</small><h1>明森高压电源</h1><p>高压微孔检漏 · 现场使用与故障排查</p></div>
 <main><nav aria-label="手册栏目"><a href="#usage">使用与安全</a><a href="#setup">按瓶型调试</a><a href="#care">安装与维护</a><a href="#faults">故障码与保护动作</a><a href="#originals">原始资料</a></nav>
@@ -37,7 +37,7 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <li><div><strong>东富龙高压电源技术交流</strong><small>PowerPoint · 43 页</small></div><div class="file-actions"><button type="button" data-preview="slides" data-pages="43" aria-haspopup="dialog" hidden>在线预览</button><a download href="originals/东富龙高压电源技术交流.pptx" aria-label="下载原件：东富龙高压电源技术交流">下载原件</a></div></li>
 </ul></article>
 <dialog id="office-preview" aria-labelledby="preview-title">
-<header class="viewer-head"><div><small>原始资料 · 在线预览</small><h2 id="preview-title"></h2></div><button id="preview-close" type="button" autofocus>关闭预览</button></header>
+<header class="viewer-head"><div><small>原始资料 · 在线预览<span id="preview-swipe-hint" hidden> · 左右滑动翻页</span></small><h2 id="preview-title"></h2></div><button id="preview-close" type="button" autofocus>关闭预览</button></header>
 <div class="viewer-tools"><div class="page-controls"><button id="preview-prev" type="button">上一页</button><label><span class="reader-only">跳至页码</span><select id="preview-page"></select></label><span id="preview-total"></span><button id="preview-next" type="button">下一页</button></div><button id="preview-zoom" type="button" aria-pressed="false">放大查看</button></div>
 <div class="viewer-sheet" tabindex="0" aria-label="页面图像，可滚动查看"><p id="preview-message" role="status"></p><img id="preview-image" alt="" hidden></div>
 </dialog></section>
@@ -75,4 +75,4 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <dt>漏电初次响应</dt><dd>先停止当前输出，再按持续或间歇条件确认是否上报 0C。</dd></dl><p>这里的电流是固件保护条件，不是按产品验证的检漏电流判断阈值，也不是允许用户调整的参数。</p></details>
 <details><summary>怎样读面板、蜂鸣和故障记录？</summary><ol><li>先抄下或拍下面板错误号，按十六进制查。某些错误只见编号，没有文字；没有文字不等于没有故障。</li><li>下列条目的“面板文本”按手册列出的文本映射填写，实际显示以固件和实机为准。</li><li>手册所述蜂鸣：十进制编号 ≤15 时按编号短鸣，≥16 时长鸣约一秒。优先核对屏幕或记录，不仅凭蜂鸣判断。</li><li>错误页可能短暂显示后自动返回主界面。进入本机故障记录页核对最近记录与打火寿命计数；同码连续复发不一定重复写入。</li><li>主板上报码与显示板本地产生的记录来源不同。记录含故障发生时的现场信息；清除或重启前先保留错误号、运行工况和显示值。</li></ol></details>
 <p id="count" role="status"></p><div id="results"></div><footer>依据：《高压电源故障代码及处理一览表》，2026-11-26。锁存类故障须先查明原因，不以反复重启代替检修。</footer></section></main>
-<script src="faults.js"></script><script src="preview.js"></script></html>
+<script src="faults.js"></script><script src="preview.js?v=slides-swipe-1"></script></html>

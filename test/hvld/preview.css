@@ -17,5 +17,16 @@ html:has(#office-preview[open]){overflow:hidden}
 .viewer-sheet[data-kind="slides"]:not(.zoomed) #preview-image:not([hidden]){height:100%;object-fit:contain;box-shadow:none}
 .viewer-sheet.zoomed #preview-image:not([hidden]){width:max(150%,1400px);max-width:none}
 #preview-message{margin:.5rem}.reader-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.viewer-sheet.is-paging{display:flex;flex-direction:column;overflow:hidden}
+html:has(#office-preview[open] .slide-pager),html:has(#office-preview[open] .slide-pager) body{overscroll-behavior-x:none}
+.slide-pager{position:relative;display:flex;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.slide-pager::-webkit-scrollbar{display:none}
+.slide-pager.pinch-locked{overflow-x:hidden}
+.slide-pager[data-edge="start"]:not(.pinch-locked){touch-action:pan-right pan-y pinch-zoom}
+.slide-pager[data-edge="end"]:not(.pinch-locked){touch-action:pan-left pan-y pinch-zoom}
+.slide-page{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.slide-page img:not([hidden]){display:block;width:100%;height:100%;object-fit:contain}
+.slide-page p{position:absolute;top:.5rem;left:.5rem;margin:0}
+@media(max-width:680px){.slide-page img{object-position:center top}}
 #originals :is(button,select,.viewer-sheet):focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:680px){#office-preview{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}.viewer-head,.viewer-tools{padding:.5rem}.viewer-sheet{padding:.25rem}#office-preview button,#office-preview select{padding:.45rem .5rem}.viewer-sheet[data-kind="slides"]:not(.zoomed) #preview-image:not([hidden]){height:auto}}
