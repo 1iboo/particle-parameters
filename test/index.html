@@ -559,6 +559,7 @@
     }
   </style>
   <link rel="stylesheet" href="field-ui.css?v=1">
+  <link rel="stylesheet" href="guides/guide.css">
 </head>
 <body>
   <header class="site-header">
@@ -570,6 +571,7 @@
       <nav class="site-nav" aria-label="主导航">
         <a id="nav-home" href="#home" data-view-link="home">首页</a>
         <a id="nav-directory" href="#directory" data-view-link="directory">参数说明</a>
+        <a id="nav-methods" href="#methods" data-view-link="methods">调试方法</a>
         <a id="nav-support" href="#support" data-view-link="support" data-workflow-i18n="navSupport">问题排查</a>
         <a id="nav-plc" href="#plc" data-view-link="plc" data-plc-i18n="navPlc">PLC排查</a>
       </nav>
@@ -613,6 +615,7 @@
           <small aria-hidden="true">03 / AUTOMATION</small><strong id="home-plc-button" data-plc-i18n="homePlcButton">PLC 问题排查</strong>
           <span id="home-tip-2"></span><i aria-hidden="true">↗</i>
         </a>
+        <a class="handbook-route" href="#methods"><small aria-hidden="true">04 / FIELD GUIDES</small><strong data-guide-label="methods">调试方法</strong><span data-guide-label="lead"></span><i aria-hidden="true">↗</i></a>
       </div>
     </section>
 
@@ -812,6 +815,10 @@
       <p class="manual-source-note" data-plc-i18n="sourceNotice">本页仅提供检索入口和分类提示，故障原因、安全要求及排除步骤以对应原手册全文为准。</p>
     </section>
 
+    <section id="methods" class="view media-view guides-index" data-view="methods" hidden>
+      <p class="eyebrow">FIELD GUIDES</p><h1 data-guide-label="methods">调试方法</h1><p class="section-copy" data-guide-label="lead"></p>
+      <div id="guides-contents"></div>
+    </section>
   </main>
 
   <script src="registration-parameters.js"></script>
@@ -821,6 +828,8 @@
   <script src="mysql-support.js"></script>
   <script src="drive-diagnostics-data.js"></script>
   <script src="plc-manuals.js"></script>
+  <script src="guides/topics.js"></script>
+  <script src="guides/guide.js"></script>
   <script>
     const versions = {
   "zh": {
@@ -2679,6 +2688,7 @@
       note: document.getElementById("registration-note")
     };
     const parents = {directory:"home", support:"home", plc:"home", parameters:"directory", media:"directory", dl:"directory", defect:"directory", "drive-manuals":"plc"};
+    Object.assign(parents,window.fieldGuides.parents);
     const readingStops = new Map();
     let shownView = null, traversing = false;
     const backLinks = new Map();
@@ -2706,6 +2716,7 @@
       const current = viewExists ? requested : "home";
       if (requested && requested !== current) history.replaceState(null, "", "#home");
       views.forEach(view => { view.hidden = view.dataset.view !== current; });
+      window.fieldGuides.activate(current);
       navLinks.forEach(link => {
         if (link.dataset.viewLink === current) link.setAttribute("aria-current", "page");
         else if (parents[current] === link.dataset.viewLink && parents[current] !== "home") link.setAttribute("aria-current","location");
@@ -2727,6 +2738,7 @@
               : current === "defect" ? `${(window.advancedPageTitles && window.advancedPageTitles[select.value]?.defect) || "Defect Detection Parameters"} | ${site.brand}`
                 : site.homeDocTitle;
       if(current==="directory") document.title=document.getElementById("directory-title").textContent+" | "+site.brand;
+      if(current==="methods" || current.startsWith("guide-")) document.title=document.getElementById(current).querySelector("h1").textContent+" | "+site.brand;
       backLinks.forEach(link => { link.textContent = "‹ " + document.getElementById("nav-directory").textContent; });
       if (shownView !== current) {
         const old = shownView;
@@ -2819,6 +2831,7 @@
       }[code] || ["DL Parameters", "Defect Detection"];
       if (siteElements.navDl) siteElements.navDl.textContent = advancedNav[0];
       if (siteElements.navDefect) siteElements.navDefect.textContent = advancedNav[1];
+      window.fieldGuides.render(code);
       localStorage.setItem("particle-parameter-language", code);
       activateView();
       if (readingRow && view.id===shownView) {
