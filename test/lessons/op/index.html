@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>检查模块是否为 OP 状态 · 东富龙灯检机问题排查手册</title><link rel="stylesheet" href="../lesson.css"></head><body><main><header><a href="../../index.html#methods">← 返回调试方法目录</a><h1>检查模块是否为 OP 状态</h1><p>按原稿第 1–11 步及原页顺序阅读；截图只保留对应按钮和状态列。</p></header><details><summary>本篇目录</summary><ol><li><a href="#section-1">1–2　打开软件，查看运行状态</a></li><li><a href="#section-2">3–4　查找目标</a></li><li><a href="#section-3">5–6　路由与登录</a></li><li><a href="#section-4">7–8　关闭窗口并选择目标</a></li><li><a href="#section-5">9–10　读取硬件配置</a></li><li><a href="#section-6">11　查看模块是否全为 OP</a></li></ol></details>
+<section id="section-1"><h2>1–2　打开软件，查看运行状态</h2><p class="source">原稿第 1 页</p>
+<figure><img loading="lazy" decoding="async" src="software.webp" width="197" height="264" alt="TwinCAT System Manager 快捷方式"></figure>
+<p>1.打开倍福 PLC 软件</p>
+<figure><img loading="lazy" decoding="async" src="rtime.webp" width="98" height="37" alt="软件中的 RTime 状态，只保留状态栏局部"></figure>
+<figure><img loading="lazy" decoding="async" src="choose.webp" width="308" height="96" alt="Choose Target 按钮"></figure>
+<p>2.查看软件右下脚是否为”RTime”状态，是跳到第 9 步，不是点击”Choose Target”按钮扫描 PLC</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>仅限已获授权的现场设备与控制网络。设备名、内部地址及软件注册信息已裁除。</aside></section>
+<section id="section-2"><h2>3–4　查找目标</h2><p class="source">原稿第 2 页</p>
+<figure><img loading="lazy" decoding="async" src="search.webp" width="269" height="122" alt="Search (Ethernet) 按钮"></figure>
+<p>3.点击”Search(Ethernet)”按钮</p>
+<figure><img loading="lazy" decoding="async" src="broadcast.webp" width="284" height="114" alt="Broadcast Search 按钮"></figure>
+<p>4.点击”Broadcast Search”按钮</p></section>
+<section id="section-3"><h2>5–6　路由与登录</h2><p class="source">原稿第 3 页</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>这两步涉及更改现场路由及身份验证；不公开接入操作、设备列表、内部地址或登录画面。已有授权连接时，不需要为查看 OP 状态重新配置路由。</aside></section>
+<section id="section-4"><h2>7–8　关闭窗口并选择目标</h2><p class="source">原稿第 4 页</p>
+<figure><img loading="lazy" decoding="async" src="close.webp" width="262" height="73" alt="Close 按钮"></figure>
+<p>7.关闭当前界面</p>
+<figure><img loading="lazy" decoding="async" src="target-ok.webp" width="252" height="75" alt="目标选择窗口的 OK 按钮"></figure>
+<p>8.选择地址为”[内部地址已遮盖]”的那一项，并点击”OK”按钮</p></section>
+<section id="section-5"><h2>9–10　读取硬件配置</h2><p class="source">原稿第 5 页</p>
+<figure><img loading="lazy" decoding="async" src="open.webp" width="119" height="59" alt="工具栏中红框标出的打开按钮"></figure>
+<p>9.点击红色的打开按钮，读取 PLC 硬件配置</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>第 10 步原图弹窗为更新 I/O 设备的 NetId，并非只读确认。公开教程不提供更改现场硬件标识的操作；出现该提示时请先联系现场自动化负责人。</aside></section>
+<section id="section-6"><h2>11　查看模块是否全为 OP</h2><p class="source">原稿第 6–8 页</p>
+<figure><img loading="lazy" decoding="async" src="op-6.webp" width="57" height="376" alt="原稿第6页，仅保留 State 列及 OP 状态"></figure>
+<p>11.如下图所示查看模块状态是否全为”OP”</p>
+<figure><img loading="lazy" decoding="async" src="op-7.webp" width="57" height="357" alt="原稿第7页，仅保留 State 列及 OP 状态"></figure>
+<p>原稿第 7 页（续图）</p>
+<figure><img loading="lazy" decoding="async" src="op-8.webp" width="52" height="358" alt="原稿第8页，仅保留 State 列及 OP 状态"></figure>
+<p>原稿第 8 页（续图）</p></section>
+<footer><a href="../../index.html#guide-op">专题说明</a> · <a href="../../index.html#methods">返回调试方法目录</a></footer></main></body></html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>灯检机操作与调试 · 东富龙灯检机问题排查手册</title><link rel="stylesheet" href="../lesson.css"></head><body><main><header><a href="../../index.html#methods">← 返回调试方法目录</a><h1>灯检机操作与调试</h1><p>先读《灯检机操作手册》，再读《灯检机调试》；两份资料分别按原顺序排列。原稿示例数值仅对应原设备。</p></header><details><summary>本篇目录</summary><ol><li><a href="#section-1">一　灯检机结构</a></li><li><a href="#section-2">二　灯检机电器元件</a></li><li><a href="#section-3">三　日常操作流程</a></li><li><a href="#section-4">四　机械运动参数注释</a></li><li><a href="#section-5">四　头部与底光检测参数</a></li><li><a href="#section-6">四　易开盖与外观检测</a></li><li><a href="#section-7">五　不合格品踢废原理</a></li><li><a href="#section-8">六　影响检测的因素</a></li><li><a href="#section-9">第一步　确定总电源线和总的气路是否接通</a></li><li><a href="#section-10">第二步　确认齿系是否正确啮合</a></li><li><a href="#section-11">第三步　设定主轴编码器参数</a></li><li><a href="#section-12">第四步　回原点并设定精确的主轴高度</a></li><li><a href="#section-13">第五步　调整机械式夹爪的机械位置</a></li><li><a href="#section-14">第六步　设定夹爪的压力和打开相位</a></li><li><a href="#section-15">第七步　设备空转运行</a></li><li><a href="#section-16">第八步　设定进出料参数</a></li><li><a href="#section-17">第九步　相位</a></li><li><a href="#section-18">第十步　面阵相机调整</a></li><li><a href="#section-19">第十步　线阵相机的调整</a></li></ol></details>
+<section id="section-1"><h2>一　灯检机结构</h2><p class="source">《灯检机操作手册》｜第一节</p>
+<figure><img loading="lazy" decoding="async" src="manual-8-1.webp" width="1068" height="652" alt="灯检机结构示意图"></figure>
+<p>主要机械结构：进料网带→进料螺杆→进料星轮→主轴系统→出料星轮→分类星轮→出料网带</p>
+<p>其中伺服电机3个：螺杆电机，主轴电机，DD马达。</p>
+<p>变频电机3个：进料网带，出料网带，主轴升降。</p>
+<p>步进电机15个：夹爪旋转电机。</p>
+<p>下面主要介绍几个主要部件：</p>
+<figure><img loading="lazy" decoding="async" src="manual-16-1.webp" width="1141" height="856" alt="1）进料螺杆：通过同步带轮带动螺杆旋转。（如下图）"></figure>
+<p>1）进料螺杆：通过同步带轮带动螺杆旋转。（如下图）</p>
+<figure><img loading="lazy" decoding="async" src="manual-18-1.webp" width="1087" height="816" alt="2）主轴系统：主轴系统通过主轴伺服电机带动主轴及进出料星轮转动。主轴和各个星轮之间是通过齿轮传动的。（如下图）"></figure>
+<p>2）主轴系统：主轴系统通过主轴伺服电机带动主轴及进出料星轮转动。主轴和各个星轮之间是通过齿轮传动的。（如下图）</p>
+<figure><img loading="lazy" decoding="async" src="manual-20-1.webp" width="1107" height="893" alt="3）夹爪  下图所示一个电机带动4个夹爪转动（21#-24#）"></figure>
+<p>3）夹爪  下图所示一个电机带动4个夹爪转动（21#-24#）</p>
+<figure><img loading="lazy" decoding="async" src="manual-22-1.webp" width="1092" height="819" alt="出料星轮 A、B、C 通道"></figure>
+<p>4 ）出料星轮，踢废星轮。 两个星轮在安装时要注意标记通道出料星轮A通道与踢废星轮A通道啮合（A-A,B-B,C-C)</p>
+<p>(上图是出料星轮标示的是ABC通道）</p>
+<figure><img loading="lazy" decoding="async" src="manual-24-1.webp" width="1111" height="833" alt="踢废星轮 A、B、C 通道"></figure>
+<p>(上图是踢废星轮标示的是ABC通道）</p></section>
+<section id="section-2"><h2>二　灯检机电器元件</h2><p class="source">《灯检机操作手册》｜第二节</p>
+<p>二：灯检机电器元件介绍</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>原柜内实物图含设备标识，不公开原图；以下为原稿的元件索引，不是带电查线步骤。</aside>
+<p>1：开关电源                   9：ups直流电源</p>
+<p>2：变频器（进出料网带电机）   10：工控机（电脑）</p>
+<p>3：电抗（ 防干扰）            11：板卡（控制光源）</p>
+<p>4：接触器                     12：安全继电器</p>
+<p>5：螺杆电机驱动器             13：plc</p>
+<p>6：主轴电机驱动器             14: 总电源</p>
+<p>7:  DD马达驱动器              15：断路器↓</p>
+<p>8：滤波器                     16：两电脑切换器</p></section>
+<section id="section-3"><h2>三　日常操作流程</h2><p class="source">《灯检机操作手册》｜第三节</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>只使用正常操作位和设备规定的顺序，各运动区须先确认无人。柜内隔离与电气操作由授权人员按现场规程执行。</aside>
+<p>3.1开机流程：打开气源→打开总电源→打开ups电源（按2秒）→复位（完后等待两分钟）→打开IVS软件（两台电脑）→下载所用配方(两台电脑）→设备回原点→建立批次报告→开始检测（两台电脑）→按运行按钮。</p>
+<figure><img loading="lazy" decoding="async" src="manual-38-1.webp" width="1006" height="905" alt="气源"></figure>
+<p>（气源）</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>总电源位置示意涉及柜内电气件，不公开原图。</aside>
+<figure><img loading="lazy" decoding="async" src="manual-44-1.webp" width="1076" height="593" alt="（上图ups按钮）"></figure>
+<p>（上图ups按钮）</p>
+<figure><img loading="lazy" decoding="async" src="manual-47-1.webp" width="1091" height="367" alt="（上图复位按钮）"></figure>
+<p>（上图复位按钮）</p>
+<figure><img loading="lazy" decoding="async" src="manual-50-1.webp" width="997" height="686" alt="（上图IVS软件）"></figure>
+<p>（上图IVS软件）</p>
+<figure><img loading="lazy" decoding="async" src="manual-53-1.webp" width="374" height="52" alt="下载配方按钮局部"></figure>
+<p>（下载配方）</p>
+<figure><img loading="lazy" decoding="async" src="manual-56-1.webp" width="1132" height="478" alt="回原点正常操作面板"></figure>
+<p>（停止加运行回原点）</p>
+<figure><img loading="lazy" decoding="async" src="manual-59-1.webp" width="302" height="114" alt="批次菜单局部"></figure>
+<p>（建立批次报告）</p>
+<figure><img loading="lazy" decoding="async" src="manual-62-1.webp" width="381" height="144" alt="开始检测按钮"></figure>
+<p>（开始检测）</p>
+<p>按运行按钮运行设备即可</p>
+<p>3.2关机流程：</p>
+<p>退出IVS程序→关闭电脑→关闭ups→关闭总电源→关闭气源。</p></section>
+<section id="section-4"><h2>四　机械运动参数注释</h2><p class="source">《灯检机操作手册》｜第四节 4.1</p>
+<p>4.1机械运动参数注释（选取主要参数介绍，没有介绍到的这台设备不会用到）</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>以下是原机的参数注释图。原机机械运动与校准数值已遮盖；涉及夹爪压力及可能改变机械保护的调试图不公开。</aside>
+<figure><img loading="lazy" decoding="async" src="manual-70-1.webp" width="1148" height="1086" alt="机械运动参数注释，第 1 幅"></figure>
+<p>原稿 4.1 · 参数注释图 1</p>
+<figure><img loading="lazy" decoding="async" src="manual-74-1.webp" width="1120" height="473" alt="机械运动参数注释，第 5 幅"></figure>
+<p>原稿 4.1 · 参数注释图 5</p>
+<figure><img loading="lazy" decoding="async" src="manual-75-1.webp" width="1118" height="433" alt="机械运动参数注释，第 6 幅"></figure>
+<p>原稿 4.1 · 参数注释图 6</p>
+<figure><img loading="lazy" decoding="async" src="manual-76-1.webp" width="1110" height="369" alt="机械运动参数注释，第 7 幅"></figure>
+<p>原稿 4.1 · 参数注释图 7</p>
+<figure><img loading="lazy" decoding="async" src="manual-77-1.webp" width="1110" height="482" alt="机械运动参数注释，第 8 幅"></figure>
+<p>原稿 4.1 · 参数注释图 8</p>
+<figure><img loading="lazy" decoding="async" src="manual-78-1.webp" width="1086" height="423" alt="机械运动参数注释，第 9 幅"></figure>
+<p>原稿 4.1 · 参数注释图 9</p></section>
+<section id="section-5"><h2>四　头部与底光检测参数</h2><p class="source">《灯检机操作手册》｜第四节 4.2</p>
+<figure><img loading="lazy" decoding="async" src="manual-82-1.webp" width="272" height="174" alt="背光头部基准轮廓"></figure>
+<p>背光下头部参数</p>
+<p>背光下所有的参数都是以下图为基准</p>
+<p>（图1）</p>
+<figure><img loading="lazy" decoding="async" src="manual-85-1.webp" width="1258" height="1200" alt="背光下头部轮廓参数，底部配方栏已遮盖"></figure>
+<p>背光下参数注释：</p>
+<figure><img loading="lazy" decoding="async" src="manual-87-1.webp" width="286" height="153" alt="头部顶光区域及标注"></figure>
+<p>头部顶光下的参数注释：</p>
+<figure><img loading="lazy" decoding="async" src="manual-89-1.webp" width="1266" height="816" alt="铝盖顶光参数"></figure>
+<p>下面用铝盖为例，易开盖，胶塞检测与铝盖相同，</p>
+<figure><img loading="lazy" decoding="async" src="manual-91-1.webp" width="392" height="392" alt="底部图像和内外圈"></figure>
+<p>底光检测注释</p>
+<p>（底部图像）</p>
+<figure><img loading="lazy" decoding="async" src="manual-94-1.webp" width="1261" height="867" alt="内圈检测参数"></figure>
+<p>内圈检测：</p>
+<p>最大正差（灰度）：内圈分析圆内所有的点的亮度都与分析圆内的平均亮度做比较，如果比平均亮度还要亮，而且差值大于40（图中设定参数）还要大，则计算该点的错误值。</p>
+<p>最大正差：当上面所计算出的错误值大于这个参数时（图中设定1000），该产品就是不合格品。</p>
+<p>最大负差（灰度）：内圈分析圆内所有的点的亮度都与分析圆内的平均亮度做比较，如果比平均亮度还要暗，而且差值大于40（图中设定参数）还要大，则计算该点的错误值。</p>
+<p>最大负差：当上面所计算出的错误值大于这个参数时（图中设定1000），该产品就是不合格品。</p>
+<p>最大绝对值亮度：当内圈分析区域内任何一个点的亮度值比这个设定值（图中设定200）还有亮，就计算该点的错误值。</p>
+<p>最大高绝对：当上面计算出的错误值大于这个参数时（图中设定1000），该产品为不合格品。</p>
+<p>最小绝对值亮度：当内圈分析区域内任何一个点的亮度值比这个设定值（图中设定20）还有暗，就计算该点的错误值。</p>
+<p>最大低绝对：当上面计算出的错误值大于这个参数时（图中设定1000），该产品为不合格品。</p>
+<figure><img loading="lazy" decoding="async" src="manual-108-1.webp" width="1261" height="1047" alt="外圈检测参数"></figure>
+<p>外圈检测：</p></section>
+<section id="section-6"><h2>四　易开盖与外观检测</h2><p class="source">《灯检机操作手册》｜第四节 4.2（续）</p>
+<figure><img loading="lazy" decoding="async" src="manual-110-1.webp" width="396" height="391" alt="易开盖搜寻圆，瓶盖标识已遮盖"></figure>
+<p>易开盖颜色检测：</p>
+<p>（易开盖检测图像）</p>
+<figure><img loading="lazy" decoding="async" src="manual-112-1.webp" width="1267" height="862" alt="易开盖颜色及区域参数"></figure>
+<p>易开盖颜色检测：</p>
+<figure><img loading="lazy" decoding="async" src="manual-114-1.webp" width="200" height="410" alt="检测区域及上下装量线"></figure>
+<figure><img loading="lazy" decoding="async" src="manual-114-2.webp" width="777" height="845" alt="装量与亮度参数"></figure>
+<p>外观检测（侧面和上表面检测与侧面参数含义相同）</p>
+<p>分析区域：是指在检测区域内每隔6个像素点（图中设定值）对比一次。</p>
+<p>最大正差：像素点与平均亮度作对比，亮度高于平均亮度并且差值大于4（图中设定值）就开始计算错误值。</p>
+<p>最大负差：像素点与平均亮度作对比，亮度低于平均亮度并且差值大于150（图中设定值）就开始计算错误值。</p>
+<p>最大绝对值亮度：检测区域内最大亮度为2（图中设定值），如果亮度超过此值，就开始计算错误值。</p>
+<p>最小绝对值亮度：检测区域内最大亮度为0（图中设定值），如果亮度低于此值，就开始计算错误值。</p>
+<p>最大误差：最大正差，最大负差，最大绝对值亮度，最小绝对值亮度，所计算出的错误值大于250（图中设定值），这个产品就是不合格品。</p>
+<p>装量亮度阈值：用来搜寻装量线的。</p>
+<p>最大装量：装量上限。</p>
+<p>最小装量：装量下限。</p></section>
+<section id="section-7"><h2>五　不合格品踢废原理</h2><p class="source">《灯检机操作手册》｜第五节</p>
+<p>检测软件判断该产品为不合格品→通过PLC给真空发生器打开信号→真空发生器打开该通道真空。</p>
+<p>首先认识一下几个相关部件：</p>
+<p>5.1：真空发生器（产生真空取代了真空泵）</p>
+<figure><img loading="lazy" decoding="async" src="manual-128-1.webp" width="1358" height="1079" alt="真空发生器及通道对应关系"></figure>
+<p>真空发生器是用正压气（5公斤以上）产生真空发生器内部真空，再通过PLC控制真空发生器电磁阀，打开或关闭各个气道的真空。</p>
+<p>（图5.1）</p>
+<p>图5.1中SA代表出料星轮27齿，共三个通道，SA001(A通道），SA002(B通道），SA003(C通道）；SB代表踢废星轮18齿，共三个通道，SB001(A通道），SB002(B通道），SB003(C通道）。</p>
+<p>SA001PD:表示SA001气道吹气电磁阀，电磁阀通电，电磁阀指示灯会亮，SA001通道开始吹气。（出料星轮A通道）</p>
+<p>SA001PE:表示SA001气道吸气电磁阀，电磁阀通电，电磁阀指示灯会亮，SA001通道开始吸气。（出料星轮A通道）</p>
+<p>SA002PD,SA002PE,SA003PD,SA003PE：是出料星轮的另外两个气道（B,C通道）</p>
+<p>SB001PD:表示SB001气道吹气电磁阀，电磁阀通电，电磁阀指示灯会亮，SB001通道开始吹气。（踢废星轮A通道）</p>
+<p>SB001PE:表示SB001气道吸气电磁阀，电磁阀通电，电磁阀指示灯会亮，SB001通道开始吸气。（踢废星轮A通道）</p>
+<p>SB002PD,SB002PE,SB003PD,SB003PE：是踢废星轮的另外两个气道（B,C通道）</p>
+<figure><img loading="lazy" decoding="async" src="manual-138-1.webp" width="1266" height="1125" alt="出料与踢废星轮 A、B、C 通道示意"></figure>
+<p>5.2：出料，踢废星轮</p>
+<p>（图5.2）</p>
+<p>出料星轮和踢废星轮：上面也提到过出料星轮SA001(A通道）要对准踢废星轮SB001(A通道），负责气路混乱。</p>
+<p>图5.2中SA001(A通道）的吸嘴是用气管直接连接到图5.1中SA001(A通道）的真空发生器上。  当真空发生器接到PLC指令，真空发生器电磁阀动作，指示灯亮起，真空发生器该通道吸气（或吹气）带动吸嘴吸气（或吹气），实现吸住瓶子或吹开瓶子。</p>
+<p>其它通道也是同样的道理。</p>
+<p>出料星轮和踢废星轮的气道配合起来，就实现了踢废。例如：当图5.2中SA001的瓶子是支合格品，那么SA001(A通道）吸气，SB001（A通道）吹气，瓶子吸入合格品通道。</p>
+<p>长时间使用设备对气路是要有相应的维护的有以下三个地方：</p>
+<figure><img loading="lazy" decoding="async" src="manual-146-1.webp" width="1111" height="833" alt="吸嘴与星轮气道"></figure>
+<p>星轮     注意检查吸嘴是否有损坏（建议生产240h检查一次)。</p>
+<figure><img loading="lazy" decoding="async" src="manual-148-1.webp" width="626" height="659" alt="过滤器"></figure>
+<p>过滤器    他是用来保护真空发生器的，如果吸嘴吸到药粉，玻削等就会被过滤器挡住，但如果时间长都不清理，就会堵住气路，建议生产56h清理一次。</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>拆卸星轮或过滤器、压缩空气吹扫等维修步骤不公开。必须先停机、隔离电气及气动能源并释放残余压力。</aside></section>
+<section id="section-8"><h2>六　影响检测的因素</h2><p class="source">《灯检机操作手册》｜第六节</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>清洁作业须先停机并遵守现场安全和洁净规程；以下间隔来自原机手册。</aside>
+<p>6.1头部检测：镜头，棱镜，光源要保持干净。最好用干净的眼睛布清洁，建议：56小时做一次清洁，生产过程中发现问题及时清洁。</p>
+<p>6.2底部检测：要注意光源上方的有机玻璃，比较容易落灰尘建议8小时清洁一次，生产过程中遇到问题及时清洁。棱镜和镜头建议100小时清洁一次。</p>
+<p>6.3外观检测：最主要就是光源和镜头的清洁，建议56小时做一次清洁。侧面工位和上表面工位一样。</p></section>
+<section id="section-9"><h2>第一步　确定总电源线和总的气路是否接通</h2><p class="source">《灯检机调试》｜原稿第 2–3 页</p>
+<p>我们可以通过两个方面来判定电，气是否接通：</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>原页涉及电柜内驱动器、电气与气压设定；不公开图示及操作。</aside></section>
+<section id="section-10"><h2>第二步　确认齿系是否正确啮合</h2><p class="source">《灯检机调试》｜原稿第 4–9 页</p>
+<p>确认真空星轮的A.B.C位置。</p>
+<p>检查出料真空大星轮（27齿）与夹爪的啮合。</p>
+<p>检查各个星轮之间的啮合情况。</p>
+<figure><img loading="lazy" decoding="async" src="training-5-1.webp" width="1500" height="832" alt="出料大星轮（27齿）"></figure>
+<p>出料大星轮（27齿）</p>
+<figure><img loading="lazy" decoding="async" src="training-5-2.webp" width="1500" height="1125" alt="出料小星轮（18齿）"></figure>
+<p>出料小星轮（18齿）</p>
+<p>注意：出料大星轮和出料小星轮的A,B,C方向不同。同时我们分清楚后标记在星轮的上表面。在我们后面调整齿系时大轮A通道对小轮A通道，B对B ,C对C 。</p>
+<figure><img loading="lazy" decoding="async" src="training-6-1.webp" width="1500" height="1125" alt="没有啮合好（调整前）"></figure>
+<p>没有啮合好（调整前）</p>
+<figure><img loading="lazy" decoding="async" src="training-6-2.webp" width="1500" height="1125" alt="啮合好（调整后）"></figure>
+<p>啮合好（调整后）</p>
+<figure><img loading="lazy" decoding="async" src="training-7-1.webp" width="1500" height="1125" alt="星轮之间没有啮合好（调整前）"></figure>
+<p>星轮之间没有啮合好（调整前）</p>
+<figure><img loading="lazy" decoding="async" src="training-7-2.webp" width="1500" height="1125" alt="星轮之间啮合很好（调整后）"></figure>
+<p>星轮之间啮合很好（调整后）</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>第 8–9 页松开锁紧件、调整星轮啮合的步骤不公开。</aside></section>
+<section id="section-11"><h2>第三步　设定主轴编码器参数</h2><p class="source">《灯检机调试》｜原稿第 10–13 页</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>原稿通过接触器点动升降电机。不得用此页代替安全调试规程；不公开接触器位置、动作步骤、校准数值或图示。</aside></section>
+<section id="section-12"><h2>第四步　回原点并设定精确的主轴高度</h2><p class="source">《灯检机调试》｜原稿第 14–19 页</p>
+<p>检查主轴、螺杆的原点传感器和感应片是否在感应范围内（传感器的感应范围：0.5—1mm)  附图</p>
+<p>调整主轴和DD马达的原点参数，校正夹爪与相机、光源的相对位置。</p>
+<figure><img loading="lazy" decoding="async" src="training-15-1.webp" width="1500" height="1125" alt="主轴原点传感器"></figure>
+<p>主轴原点传感器</p>
+<figure><img loading="lazy" decoding="async" src="training-15-2.webp" width="1500" height="1125" alt="螺杆原点传感器"></figure>
+<p>螺杆原点传感器</p>
+<figure><img loading="lazy" decoding="async" src="training-17-1.webp" width="1500" height="1125" alt="底光检测工位"></figure>
+<p>底光检测工位</p>
+<figure><img loading="lazy" decoding="async" src="training-17-2.webp" width="1500" height="1125" alt="外观检测工位"></figure>
+<p>外观检测工位</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>不公开原稿在啮合处放瓶后点动机械的操作、运动参数和示例高度。</aside></section>
+<section id="section-13"><h2>第五步　调整机械式夹爪的机械位置</h2><p class="source">《灯检机调试》｜原稿第 20–21 页</p>
+<figure><img loading="lazy" decoding="async" src="training-20-1.webp" width="1500" height="1125" alt="夹爪与主轴"></figure>
+<p>大圆盘有60个夹爪，每四个为一组，用一个步进电机带动，还拥有一个原点传感器。我们需要调整每组夹爪在原点位置时相对于大圆盘中心在同一个分度圆上，这样才能保证与进出料星轮能正确啮合。</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>涉及靠近夹爪、松紧同步带轮和使用工装的步骤不公开。</aside></section>
+<section id="section-14"><h2>第六步　设定夹爪的压力和打开相位</h2><p class="source">《灯检机调试》｜原稿第 22–23 页</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>原页涉及调整气动夹紧压力和打开相位；仅供经授权人员按相应机型检修规程处理，不公开设定数值或操作图。</aside></section>
+<section id="section-15"><h2>第七步　设备空转运行</h2><p class="source">《灯检机调试》｜原稿第 24–29 页</p>
+<p>运行目的：1：检测夹爪打开与闭合的顺畅度。</p>
+<p>2：检查夹爪转动的灵活度。</p>
+<p>3：检测机器是否有异响。</p>
+<p>容易出现的问题</p>
+<p>夹爪方面</p>
+<p>1：步进电机止动螺丝松动，顶到皮带，导致转不动。</p>
+<p>2：夹爪小轴2脱掉，导致夹爪打开，闭合不顺畅。（附图）</p>
+<p>3： 打胶太多，导致夹爪打开，闭合不顺畅。</p>
+<p>4：转动时感应片碰到传感器  ，导致转动不顺畅。</p>
+<p>5：皮带太松或太紧。</p>
+<p>齿轮方面 ：齿轮传动中有易响声。大部分都是由于啮合过紧。</p>
+<p>星轮方面：星轮转动时会有响。其原因是真空吸盘内粉末太多后温度太高造成的。（附图）</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>这里保留原稿列出的现象。涉及拆卸、润滑、传感器调整以及接近运动部件的操作与拆装图不公开。</aside></section>
+<section id="section-16"><h2>第八步　设定进出料参数</h2><p class="source">《灯检机调试》｜原稿第 30–32 页</p>
+<p>设定进出料参数</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>原页在手动运行、现场放瓶的条件下校准输送距离，且部分数值直接对应特定设备。不公开运动校准操作和配方值。</aside></section>
+<section id="section-17"><h2>第九步　相位</h2><p class="source">《灯检机调试》｜原稿第 33–36 页</p>
+<p>1：设置A,B,C 相位</p>
+<p>2：相机的触发相位</p>
+<figure><img loading="lazy" decoding="async" src="training-35-1.webp" width="1500" height="1125" alt="检测工位相机与瓶子位置"></figure>
+<p>3：夹爪的旋转相位</p>
+<p>检测对夹爪旋转相位的要求：</p>
+<p>1)面阵相机    检测工位之前夹爪旋转，检测工位停止。</p>
+<p>2)线阵相机    检测工位夹爪旋转。</p>
+<p>对齐补偿的值（Align offset)=|夹爪打开相位值—夹爪闭合相位值|</p>
+<aside class="notice" role="note"><strong>公开版说明：</strong>原稿涉及手动运动与现场放瓶校相；不公开在机械运动区实施调整的操作。</aside></section>
+<section id="section-18"><h2>第十步　面阵相机调整</h2><p class="source">《灯检机调试》｜原稿第 37–40 页</p>
+<p>确认相机的参数设置：打开相机调整软件，主要检查增益值（Gain)为250，灰度值为64.并在调整完相机的机械位置之后，根据需要调整相机的光圈和焦距。例如离子一检测调整图像为（附图）</p>
+<p>相机位置调整：通过调整下图中的几个位置，图像调到检测屏幕的中间，并保证瓶子没有被遮挡住的地方，也要保证几个相机的图像在一个高度。</p>
+<figure><img loading="lazy" decoding="async" src="training-38-1.webp" width="1500" height="1064" alt="面阵相机增益、灰度和曝光时间"></figure>
+<p>红色框内是增益</p>
+<p>蓝色框内是灰度</p>
+<p>绿色框内是曝光时间</p>
+<figure><img loading="lazy" decoding="async" src="training-40-1.webp" width="1244" height="404" alt="四路面阵相机瓶身位置"></figure>
+<p>例如离子一检测调整图像为（附图）</p></section>
+<section id="section-19"><h2>第十步　线阵相机的调整</h2><p class="source">《灯检机调试》｜原稿第 41–45 页</p>
+<figure><img loading="lazy" decoding="async" src="training-42-1.webp" width="1500" height="868" alt="线阵相机曝光时间和帧率标注"></figure>
+<p>一  确认相机的参数设置:打开相机相机调整软件，主要检查增益值（Gain)为250，灰度值为64.图像的宽度和高度为2048x1000.曝光时间根据需要调整一般不能超过3000.采集帧率要不断调整，直至图像不在上下动作（一般在3000-3500）（附图）。同面阵相机一样头像显示出来后要对光圈，焦距进行调整，直至调到要拍摄部分清楚为止。</p>
+<figure><img loading="lazy" decoding="async" src="training-43-1.webp" width="1500" height="645" alt="线阵相机成像示例"></figure>
+<p>同面阵相机一样头像显示出来后要对光圈，焦距进行调整，直至调到要拍摄部分清楚为止。</p>
+<figure><img loading="lazy" decoding="async" src="training-44-1.webp" width="1500" height="562" alt="Configuration Sets 及保存按钮"></figure>
+<p>二  调整完相机参数后要进行保存  (附图）</p>
+<p>1)在相机软件中打开configuration sets 菜单，并在configuration set seleclor 项选user line 1,然后点击user set save 中的Execute.</p>
+<figure><img loading="lazy" decoding="async" src="training-44-2.webp" width="1500" height="936" alt="Camera 菜单下的 Save Features"></figure>
+<p>2)在相机软件最顶端打开Camera,点击菜单中的点击save features ,在选则要保存的地址就可以了。如果下次进入，可以直接在Camera菜单中下载配方。</p>
+<figure><img loading="lazy" decoding="async" src="training-45-1.webp" width="1500" height="1125" alt="线阵相机位置及原稿标注"></figure>
+<p>三 线阵相机机械位置的调整（附图）</p>
+<p>左右方向调整：使相机汇交在瓶子直径回转中心线。</p>
+<p>上下方向调整：使一组相机的头像在同一高度。</p></section>
+<footer><a href="../../index.html#guide-machine">专题说明</a> · <a href="../../index.html#methods">返回调试方法目录</a></footer></main></body></html>

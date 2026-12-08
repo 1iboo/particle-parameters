@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>法兰检测调试说明｜东富龙灯检机问题排查手册</title><link rel="stylesheet" href="../lesson.css"></head>
+<body><main id="top"><header><nav aria-label="返回"><a href="../../index.html#methods">‹ 调试方法目录</a><a class="back" href="../../index.html#guide-flange">专题说明</a></nav><h1>法兰检测调试说明</h1></header>
+
+<section id="steps"><h2>法兰检测调试</h2>
+<figure><a href="flange-1.webp" target="_blank" rel="noopener"><img src="flange-1.webp" width="580" height="580" alt="法兰学习图像，绿点标记法兰边缘，蓝框表示包络框" loading="lazy" decoding="async"></a><figcaption><p>法兰检测调试：</p>
+<p>1. 需要先用合格品进行学习，在检测参数接口上选择法兰学习为on，调整检测框避开一些背景上的干扰，如下图蓝框中的黑线。图像调整到法兰轮廓黑线明显，其他部分可以适当过曝。图像上的绿点标记法兰边缘，蓝色的框是法兰轮廓的包络框。</p>
+<p>观察图像上的绿点是否正确地标记法兰边缘，特别注意星轮的啮合处两个缺口出现阴影，如果条灯太亮可以关闭光源在那里贴白纸代替，总之要使星轮边缘和背景灯的对比度减小，不能影响法兰边界的正确性。</p>
+<p>合格法兰需要满足：1.没有对称性缺陷，对称度检测是指对法兰两个圆头处相对中轴的对称度百分比，对称度一般会大于50，小于30说明对称度太差。2. 凸性缺陷是指在边界上任意两点连接的直线线段间没有凹陷，红色的点指示出凹点，正常法兰应该没有凹点，不会违背凸性法则。</p>
+<p>调整法兰旋转的角度，调整曝光和相机参数或者换一支合格品拍摄，直至图像正确地标记了法兰边缘，此时学习成功可以结束。</p>
+<p>2. 学习成功后，软件会生成一个Flangeshape.dat数据文件，记录学习中最后一次拍摄的法兰参数，检测时如果缺少该文件会报错。如果曝光情况改变，需要重新学习，否则误判会增加。</p>
+<p>3. 设定法兰学习按钮为off， 开始检测， 根据反馈的差异度分数高低，差异度越小说明产品合格，合理设定门槛值。差异度超过门槛值而且凸性缺陷数大于1 将剔除。除此之外，如果对称性不好，即使差异度不高而且没有凹点也会剔除。观察图像下方的数据输出，调整合适的阈值。</p></figcaption></figure>
+
+</section>
+<footer><a href="#top">返回页首 ↑</a></footer></main></body></html>

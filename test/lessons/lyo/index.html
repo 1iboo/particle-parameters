@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>冻干工位相机与光源调节｜东富龙灯检机问题排查手册</title><link rel="stylesheet" href="../lesson.css"></head>
+<body><main id="top"><header><nav aria-label="返回"><a href="../../index.html#methods">‹ 调试方法目录</a><a class="back" href="../../index.html#guide-lyo">专题说明</a></nav><h1>冻干工位相机与光源调节</h1></header>
+<nav aria-label="本页目录"><a href="#cameras">冻干相机设定方法（中英版）</a><a href="#ba">底光环光 B-A 工位的调节方式</a><a href="#records">相机设置图与光源参数记录</a></nav>
+<section id="cameras"><h2>冻干相机设定方法（中英版）</h2>
+<p lang="en">Inspection machine camera adjustment guidelines</p>
+<p>灯检机相机调整指南</p><p lang="en">First of all, obviously, check that each camera is properly connected, configured into computer and running which are basic regulations for all the cameras, otherwise it is impossible to check images, brightness, focus and other things.</p>
+<p>首先，显然检查相机连接合适，和电脑连接配置以及运行没有问题，这也是所有相机调整的基本要求，否则无从检查图片，亮度和其他项目。</p><p lang="en">For cap inspection camera settings:</p>
+<p>头部检测相机设定：</p>
+<p lang="en">1. Clean camera lenses, prisms, lights and even camera CCD sensors if necessary to guarantee the cleanness and uniformity of the image background.</p>
+<p>清洁镜头，棱镜，光源，如有需要，要清洁甚至相机视觉传感器来保证图片背景的清洁和统一。</p>
+<p lang="en">IMPORTANT: PRISM AND CCD SENSORS ARE VERY VERY DELICATE – THEY MUST BE CLEANED VERY CAREFULLY AND ONLY WITH A SOFT CLOTH TO PREVENT SCRATCHES ON THE SURFACE</p>
+<p>重要提示：棱镜和相机视觉传感器非常脆弱-必须非常小心的用软布来擦拭来避免其表面的刮伤</p><figure><a href="lyo-2.webp" target="_blank" rel="noopener"><img src="lyo-2.webp" width="220" height="200" alt="彩色图像" loading="lazy" decoding="async"></a><figcaption><p lang="en">2. Open Pylon viewer first to check camera focus and brightness first， if the brightness and focus is good enough, the image should be similar with the following pictures.</p>
+<p>打开PYLON VIEWER，检查相机焦距和亮度，如果亮度和焦距足够好，图片应该如下图</p><p lang="en">Colorful image</p></figcaption></figure>
+<figure><a href="lyo-1.webp" target="_blank" rel="noopener"><img src="lyo-1.webp" width="531" height="395" alt="背光图像与瓶头标记" loading="lazy" decoding="async"></a><figcaption><p lang="en">backlight image</p></figcaption></figure>
+<p lang="en">3. Open TIVS software in live view condition</p>
+<p>打开TIVS软件，观看实时图像</p><figure><a href="lyo-3.webp" target="_blank" rel="noopener"><img src="lyo-3.webp" width="874" height="380" alt="三个相机的成像高度对照" loading="lazy" decoding="async"></a><figcaption><p lang="en">4. Better to use containers without cap which can avoid unevenness during capping process to adjust all the images at the same level. Black or white areas in those images are almost at the same level as well. Finally if one container is put into dedicated position and the inspection images are quite similar with the following one.</p>
+<p>最好使用没有瓶盖的瓶子来避免轧盖过程中引起的不平整来调整所有图片到相同的高度。 图片中的黑白区域也一样。最后，如果单个样品被放在特定位置，检测图片和直线图片非常相似。</p></figcaption></figure>
+<p lang="en">5. Adjust the focus again if the images is not so clear, sometimes extension rings need to be added.</p>
+<p>再次调整焦距检查图片清晰度，有时候有需要也要添加延伸环</p>
+<p lang="en">6. Guarantee the stableness of the camera support.</p>
+<p>保证相机支架的稳定</p>
+<p lang="en">7. Set suitable clearance of the starwheel and guiderail.</p>
+<p>设定相机和星轮之间合适的尺寸</p><p lang="en">Bottom inspection camera adjustment</p>
+<p>底部检测相机调整</p><figure><a href="lyo-4.webp" target="_blank" rel="noopener"><img src="lyo-4.webp" width="560" height="560" alt="底部检测工位成像" loading="lazy" decoding="async"></a><figcaption><p lang="en">1. This station is equipped with area scan camera too and the adjustment is very similar with cap control inspection camera adjustment. Acceptable image is in the right side.</p>
+<p>这个工位也装有面阵相机，调整方式和头部检测很相似。调整后的图片如右图所示。</p></figcaption></figure>
+<p lang="en">2. Try to use one white paper to judge any black spots or blocks in live view condition.</p>
+<p>在实时条件下，使用一张白纸来判定是否有黑点，黑块等。</p><p lang="en">Cosmetic inspection camera adjustment</p>
+<p>外观检测相机调整</p>
+<p lang="en">This station installs line scan cameras which are difficult to make good alignment.</p>
+<p>这个工位安装有线阵相机，对齐调整好比较难。</p>
+<p lang="en">(0) Before opening the camera, start continuous rotation of container at 532 units speed (using LAM interface and software)</p>
+<p>打开相机之前，夹爪呆着瓶子以532单位的速度旋转（使用LAM接口和软件）</p>
+<p lang="en">1. Open pylon viewer to demonstrate live view images.</p>
+<p>打开Pylon 视图展示实时图像</p><aside><strong>原稿单位核对：</strong>本段英文为 290 microseconds（微秒），中文为 290 毫秒，两者相差 1000 倍。以下为原文，不应将中文数值直接作为设定值；调试时请核对本机界面单位和适用配方。</aside><p lang="en">2. Normally acquisition line rate is around 3320 and exposure time d exposure time cannot be more than 290 microseconds (be careful to adjust always and only the [us] field, not the next one!). Once the image is stable, exposure time can be increased to make image brighter, but if you increase the brightness a lot, the image would become unstable again. In this case, you have to decrease exposure time to make the image stable again.</p>
+<p>一般情况下，采集帧率一般在3320，曝光时间不能超过290毫秒（注意仅调整【US】而不是后面的参数）。 一旦图像稳定，曝光时间可以增加来提高图像亮度，但是如果亮度增加很多，图片就会变得不稳定。这种情况下，只能降低曝光时间来稳定图片。</p>
+<p lang="en">3. It is better to use one sample marked by pens to check focus and close shot or long shot. Close shot is preferred.</p>
+<p>最好使用记号笔划过的样品来确定远景或者近景。选择近景。</p>
+<p lang="en">4. Camera lenses, gripper centre and lights are aligned in a straight line.</p>
+<p>相机镜头，夹爪中心和光源在一条直线上。</p><figure><a href="lyo-5.webp" target="_blank" rel="noopener"><img src="lyo-5.webp" width="639" height="428" alt="正确对焦示例" loading="lazy" decoding="async"></a><figcaption><p lang="en">5. Load one sample and check the live view is close shot or long shot. It is easy to distinguish through grippers. You can judge from following compared images</p>
+<p>放置一个良品，检查实时图像为近景或者远景。通过夹爪判定比较容易。从以下两个图片对比能判定出。</p><p>Correct Adjustment 正确的</p></figcaption></figure>
+<figure><a href="lyo-6.webp" target="_blank" rel="noopener"><img src="lyo-6.webp" width="613" height="459" alt="错误对焦示例" loading="lazy" decoding="async"></a><figcaption><p>Wrong Adjustment错误的</p></figcaption></figure>
+<figure><a href="lyo-7.webp" target="_blank" rel="noopener"><img src="lyo-7.webp" width="974" height="477" alt="瓶壁和粉饼成像" loading="lazy" decoding="async"></a><figcaption><p lang="en">6.  Suitable side-wall adjustment images with cakes inside is demonstrated at the following image and container side wall is in white, cake inside is in black.</p>
+<p>合适的瓶壁图片如下图说是，粉饼为黑色，瓶壁为白色。</p></figcaption></figure>
+<p lang="en">Side cake station camera adjustment</p>
+<p>粉饼侧面工位调整。</p>
+<p lang="en">1. This is another linescan camera station and the adjustment is similar with the side-wall station camera adjustment.</p>
+<p>这也是一个线阵相机工位，调整方式和瓶壁检测工位很相似。</p>
+<p lang="en">2. Sometimes, side cake images are affected by backlight from sidewall station and one light shield is better to solve this problem.</p>
+<p>有时，粉饼侧面图像收到瓶壁检测背光源的影响，提供一个光源护罩能更好的解决这个问题。</p><figure><a href="lyo-8.webp" target="_blank" rel="noopener"><img src="lyo-8.webp" width="1170" height="571" alt="粉饼侧面成像" loading="lazy" decoding="async"></a><figcaption><p lang="en">3. Side cake image is different from side-wall image.</p>
+<p lang="en">Container side wall is in black, cake inside is in white in the following image.</p>
+<p>粉饼侧面和瓶壁图像不同。瓶壁为黑色，粉饼为白色，如下图所示。</p>
+<p>Suitable Side-cake image合适的粉饼侧面图片</p></figcaption></figure>
+<figure><a href="lyo-9.webp" target="_blank" rel="noopener"><img src="lyo-9.webp" width="1269" height="620" alt="粉饼顶部成像" loading="lazy" decoding="async"></a><figcaption><p lang="en">Top cake station camera adjustment is very similar with side cake camera adjustment and the correct image is very close to each other.</p>
+<p>粉饼顶部检测相机调整和粉饼侧面检测调整十分相似，正确的图片也很相近。</p>
+<p lang="en">Suitable top cake image</p></figcaption></figure>
+
+</section>
+<section id="ba"><h2>底光环光 B-A 工位的调节方式</h2>
+<p>1. 确认相机为1920GM黑白相机,镜头为pwm焦距25mm,光源为紫色大口径环光</p>
+<p>2. 准备最大的瓶子,挂到夹爪上,手动走到连线状态下拍照触发位置;</p>
+<p>3. 主轴高度升降到该规格瓶子在连线状态下的高度;</p><figure><a href="ba-1.webp" target="_blank" rel="noopener"><img src="ba-1.webp" width="1092" height="216" alt="相机增益、数位移和图像尺寸设置" loading="lazy" decoding="async"></a><figcaption><p>4. 使用相机软件打开相机,将相机状态设置如下,然后在configuration sets中保存</p></figcaption></figure>
+<figure><a href="ba-2.webp" target="_blank" rel="noopener"><img src="ba-2.webp" width="426" height="567" alt="相机后移方向与镜头位置" loading="lazy" decoding="async"></a><figcaption><p>5. 启动相机实时回显。将光圈调至最大;然后将相机曝光时间调节到瓶底图像的亮度合适为止(瓶底最亮的地方约200左右);调节对焦直至图像最清晰,如果无法调至最清晰,或者瓶底图像快靠近边缘(会存在批量走瓶拍不完整的问题),则将相机整体往后移动,使得相机的视场更大,然后重新调节镜头对焦到最清晰以及瓶底图像距离图像边缘足够距离;然后将镜头的对焦锁死</p></figcaption></figure>
+<figure><a href="ba-3.webp" target="_blank" rel="noopener"><img src="ba-3.webp" width="840" height="531" alt="底光环光最终成像" loading="lazy" decoding="async"></a><figcaption><p>6. 将相机曝光时间缩小至200,缩小光圈直至瓶底最亮的区域灰度值不超过200,然后锁死光圈。最终成像效果应如下:</p></figcaption></figure>
+
+</section>
+<section id="records"><h2>相机设置图与光源参数记录</h2>
+<figure><a href="ba-set.webp" target="_blank" rel="noopener"><img src="ba-set.webp" width="1279" height="1706" alt="B-A 相机设置" loading="lazy" decoding="async"></a><figcaption><p lang="en">B-A</p></figcaption></figure>
+<figure><a href="bb-set.webp" target="_blank" rel="noopener"><img src="bb-set.webp" width="1279" height="1706" alt="B-B 相机设置" loading="lazy" decoding="async"></a><figcaption><p lang="en">B-B</p><p>底部两个光源设置，电流10强度255</p></figcaption></figure>
+<figure><a href="cosmetic.webp" target="_blank" rel="noopener"><img src="cosmetic.webp" width="1706" height="1279" alt="外观工位相机设置" loading="lazy" decoding="async"></a><figcaption><p>外观工位</p><p>背光电流10强度50</p><p>高频控制器强度800</p><p>背景和前景亮度要调到平衡的状态</p><p>最后图像亮度调整到135左右</p></figcaption></figure>
+<figure><a href="cake.webp" target="_blank" rel="noopener"><img src="cake.webp" width="1279" height="1706" alt="粉饼侧面相机设置" loading="lazy" decoding="async"></a><figcaption><p>粉饼侧面</p><p>条光电流10强度255</p><p>背光强度800</p><p>最后成像背景亮度调整到150左右</p></figcaption></figure>
+
+</section>
+<footer><a href="#top">返回页首 ↑</a></footer></main></body></html>

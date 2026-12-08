@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>浓度检测原理说明｜东富龙灯检机问题排查手册</title><link rel="stylesheet" href="../lesson.css"></head>
+<body><main id="top"><header><nav aria-label="返回"><a href="../../index.html#methods">‹ 调试方法目录</a><a class="back" href="../../index.html#guide-density">专题说明</a></nav><h1>浓度检测原理说明</h1></header>
+<nav aria-label="本页目录"><a href="#principle">DENSITY CONTROL · 浓度检测</a><a href="#windows">检测区域</a><a href="#threshold">浓度检测设置</a><a href="#example">检测示例</a></nav>
+<section id="principle"><h2>DENSITY CONTROL · 浓度检测</h2>
+<p lang="en">The control is added to particle 1 backlight station and is based on adsorption of light in the liquid according to its density</p>
+<p>该控制添加在粒子1背光源工位， 根据浓度不同， 液体对于光源的吸收差异；</p>
+<p lang="en">This requires two very important points to be matched:</p>
+<p>这个需要两个匹配两个非常重要的点：</p>
+<p lang="en">1. The powder must be suspended into liquid to be effectively measured. Therefore the liquid must be spun/agitated and inspected within 1 minute or so to avoid the powder to fall again to the bottom of the vials</p>
+<p>粉末必须在液体内呈悬浮状态才能有效检测。 因此， 液体必须旋转/浮动起来， 并在一分钟内检测，避免粉末回落西林瓶底部；</p>
+<p lang="en">2. The measurement windows (both upper and lower) need to be placed in such a way that they can measure the brightness of liquid and glass only. Any bubble, dirt, filling level or reflection inside the inspection areas will cause a measurement error.</p>
+<p>检测窗口（顶部和底部）设定仅需要满足检测液体和瓶子亮度。 任何气泡， 杂质， 也未或者检测区域内的反光区域都会导致检测错误。</p>
+<p lang="en">The control is put into PC1 in place of Filling level 1 which is then no more available.</p>
+<p>该控制放在电脑1，替换了液位检测，所以液位检测不再存在。</p>
+</section>
+<section id="windows"><h2>检测区域</h2>
+<figure><a href="density-2.webp" target="_blank" rel="noopener"><img src="density-2.webp" width="1641" height="1071" alt="顶部与底部检测窗口位置、高度与距离示意" loading="lazy" decoding="async"></a><figcaption><p lang="en">First of all use the Set Inspection area function to adjust the 2 inspection areas (upper and lower) as follows:</p>
+<p>首先，设定检测区域功能设定两个检测区域（上部和下部）如下</p><p lang="en">The BOTTOM area (blue, smaller in the picture above) must be completely inside the liquid. It must not be touching the bottom or sides of vial and not including the filling level.</p>
+<p>底部区域（上部蓝色小图）必须在液体范围内。 该区域不能接触瓶子底部或者边缘区域，也不能包含液位区域。</p>
+<p lang="en">The TOP area (orange in the picture above) will automatically have the same left and right position of BOTTOM area, the height is based on parameter</p>
+<p>顶部区域（上图橘红色小图）将会和底部区域左右位置一样的区域， 高度根据参数而定</p></figcaption></figure>
+
+</section>
+<section id="threshold"><h2>浓度检测设置</h2>
+<figure><a href="density-3.webp" target="_blank" rel="noopener"><img src="density-3.webp" width="1509" height="627" alt="Density control 参数界面" loading="lazy" decoding="async"></a><figcaption><p lang="en">During inspection the system will calculate the average difference of brightness between TOP and LOWER areas. The higher is this difference, the more DENSE is the liquid.</p>
+<p>检测期间， 系统会计算底部和顶部区域平均亮度。 区别越大， 液体浓度越大。</p>
+<p lang="en">Finally the calculated difference will be compared with MINIMUM and MAXIMUM allowed threshold to decide if the container is to be accepted or rejected.</p>
+<p>最后， 计算厚的差异会和最大最小容许范围比对来判定该瓶子是合格还是剔除。</p>
+<p lang="en">Setting either Minimum/Maximum allowed density to 0 (zero) will disable completely the density control.</p>
+<p>不管设定最大/最小容许浓度值为0，将会彻底关闭浓度检测功能</p>
+<p lang="en">Hor/ver scan step is to control how many points inside the areas are used for calculating averages. Recommended values are 4 or 2 for more slow and precise measurement / 8 for faster and less precise measurement.</p>
+<p>水平/竖直扫描步骤用来控制检测区域内多少点被用于计算平均值。</p>
+<p>建议值为4， 更慢更精确的测量为2， 更快更粗略的测量为8</p></figcaption></figure>
+
+</section>
+<section id="example"><h2>检测示例</h2>
+<figure><a href="density-4.webp" target="_blank" rel="noopener"><img src="density-4.webp" width="816" height="1293" alt="浓度示例图及判定结果" loading="lazy" decoding="async"></a><figcaption><p lang="en">In the inspection example below you can check that both top and bottom areas are well inside container and liquid images, the calculated average difference is 544 and because the minimum and maximum allowed are 200 and 600, the container is judged good and accepted.</p><p>下面的检测样品图， 你可以发现顶部和底部区域都在瓶子和液体以内， 计算的平均差值为544， 鉴于最大最小允许值为200和 600， 该样品被判定合格</p></figcaption></figure>
+
+</section>
+<footer><a href="#top">返回页首 ↑</a></footer></main></body></html>

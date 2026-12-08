@@ -2,6 +2,7 @@
   "use strict";
   const langs = ["zh","en","fr","ru","tr","es","it"];
   const L = {
+    readLesson:"阅读图文教程|Read the illustrated guide (Chinese)|Lire le tutoriel illustré (chinois)|Открыть инструкцию с иллюстрациями (на китайском)|Görsel kılavuzu oku (Çince)|Leer el tutorial ilustrado (chino)|Leggi la guida illustrata (cinese)",
     procedure:"详细调试步骤|Detailed field procedure|Procédure détaillée|Подробный порядок действий|Ayrıntılı saha adımları|Procedimiento detallado|Procedura dettagliata",
     overview:"适用范围与注意事项|Scope and cautions|Champ d’application et précautions|Применимость и ограничения|Kapsam ve uyarılar|Alcance y precauciones|Ambito e precauzioni",
     reference:"依据|Reference|Référence|Источник|Kaynak|Referencia|Riferimento",
@@ -17,8 +18,6 @@
     refs:"历史版本参考|Legacy versions|Anciennes versions|Архивные версии|Eski sürümler|Versiones anteriores|Versioni precedenti",
     photos:"对照图 · 点图查看大图|Reference images · select to enlarge|Images de référence · sélectionner pour agrandir|Иллюстрации · нажмите для увеличения|Referans görseller · büyütmek için seçin|Imágenes de referencia · pulse para ampliar|Immagini di riferimento · selezionare per ingrandire",
     sources:"资料依据（中文原资料）|Sources (Chinese originals)|Sources (originaux chinois)|Источники (на китайском)|Kaynaklar (Çince asıllar)|Fuentes (originales en chino)|Fonti (originali in cinese)",
-    oldpdf:"查看旧版参数表（中文 PDF）|Legacy parameter table (Chinese PDF)|Tableau des anciens paramètres (PDF chinois)|Старая таблица параметров (PDF на китайском)|Eski parametre tablosu (Çince PDF)|Tabla de parámetros antiguos (PDF en chino)|Tabella parametri precedenti (PDF cinese)",
-    bapdf:"B-A 调节图解（中文 PDF）|B-A illustrated guide (Chinese PDF)|Guide illustré B-A (PDF chinois)|Настройка B-A (PDF на китайском)|B-A görsel kılavuzu (Çince PDF)|Guía ilustrada B-A (PDF en chino)|Guida illustrata B-A (PDF cinese)",
     hvld:"返回高压手册：按瓶型调试（中文）|HVLD manual: setup by container (Chinese)|Manuel HVLD : réglage par contenant (chinois)|Руководство HVLD: настройка по таре (китайский)|HVLD kılavuzu: kaba göre ayar (Çince)|Manual HVLD: ajuste por envase (chino)|Manuale HVLD: regolazione per contenitore (cinese)",
     board:"LED 电源卡板|LED power board|Carte d’alimentation LED|Плата питания светодиодов|LED besleme kartı|Tarjeta de alimentación LED|Scheda di alimentazione LED",
     lamp:"底部光源位置|Bottom light location|Position de la source inférieure|Расположение нижней подсветки|Alt ışığın konumu|Posición de la luz inferior|Posizione della luce inferiore",
@@ -35,7 +34,7 @@
     edge:"法兰边缘标记与包络框|Flange edge points and bounding box|Points du contour et cadre de bride|Точки контура фланца и рамка|Flanş kenar noktaları ve kutusu|Puntos del borde y marco de la brida|Punti del bordo e riquadro flangia",
     windows:"上、下亮度测量窗|Upper and lower brightness windows|Fenêtres de luminosité haute et basse|Верхнее и нижнее окна яркости|Üst ve alt parlaklık pencereleri|Ventanas superior e inferior de brillo|Finestre superiore e inferiore di luminosità"
   };
-  const groups = {optics:["particle","lyo","vial","flange","density"],equipment:["bfs","machine"],diag:["backlight","op","runtime","leak"],refs:["legacy"]};
+  const groups = {optics:["particle","lyo","vial","flange","density"],equipment:["machine"],diag:["backlight","op","runtime","leak"],refs:["legacy"]};
   const other = {backlight:"support",runtime:"support",leak:"support",op:"plc",legacy:"directory"};
   // Pictures sit under the step they illustrate (one-based). Each original is loaded once.
   const photos = {particle:{3:["particle-roi"]},vial:{3:["vial-cap"],4:["vial-crimp"]},backlight:{2:["board","lamp"]},op:{3:["tree","state"]},lyo:{2:["ba"],4:["correct","wrong","wall","cake"],5:["appear","cakeset","bb"]},flange:{1:["edge"]},density:{2:["windows"]}};
@@ -45,7 +44,7 @@
     vial:["[1, 2]","[1, 2]","[2]","[2]","[2]","[2]"],lyo:["[1]","[2] p. 1, §1–5","[2] p. 1, §6","[1]","[2, 3]"],
     flange:["[1]","[1]","[1]"],density:["[1] p. 1","[1] p. 1–2","[1] p. 3–4"],
     backlight:["[1] §1–2, 7","[1] §2–5","[1] §6–7"],op:["[1] p. 1, 5","[1] p. 1–4","[1] p. 5–8"],
-    bfs:["[1] p. 3, 6–7, 10","[1] p. 10–11","[1] p. 7, 9","[1] p. 8"],machine:["[1] §3","[1] §1; [2]","[1] §3, 5"],
+    machine:["[1] §3","[1] §1; [2]","[1] §3, 5"],
     runtime:["[1] §1, 6","[1] §2–4","[1] §6"],legacy:["[5]","[5]","[1] p. 2–3; [5]","[1] p. 1"],
     leak:["[1] p. 2–3","[1] p. 3–6","[1] p. 7–8"]};
   const sources = {
@@ -53,7 +52,7 @@
     particle:["粒子检测工位调试说明（2022-11-18）","粒子检测软件各个版本说明及部分调试建议","异物检测原理说明"],
     lyo:["冻干相机设定方法（中英版）","底光环光 B-A 相机调节方式","B-A、B-B、外观、粉饼侧面设置图；底部及外观／侧面光源参数记录"],
     vial:["西林瓶头部参数说明","头部相机从下朝上拍照的参数说明（专项版本）"],flange:["法兰检测调试说明"],density:["浓度检测原理说明"],
-    bfs:["BFS 灯检检漏一体机维保手册"],machine:["灯检机操作手册","灯检机调试"],runtime:["安装使用简要文档（历史环境）"],
+    machine:["灯检机操作手册","灯检机调试"],runtime:["安装使用简要文档（历史环境）"],
     legacy:["各版本异物检测参数列表（调试员用，同版 Word / PDF）","异物检测通用软件 20211028 参数说明","通用版软件参数简单说明","旧版软件检测参数调整指南（中英对照）","粒子检测软件各个版本说明及部分调试建议"],
     leak:["高压电源调试共享（现场案例，已匿名整理）"]
   };
@@ -63,15 +62,24 @@
   const go=(dest,cls)=>{const a=el("a",cls);a.href=dest;return a};
   const linkTopic=(id,cls)=>{const a=go("#guide-"+id,cls);a.dataset.guideTopic=id;return a};
   const main=document.querySelector(".site-main"), toc=document.querySelector("#guides-contents"), pages={};
+  // One grid sizes all cards against the longest translated title. Heading rows
+  // use their natural height. No measured pixels, fixed heights or clipped text.
+  for(const columns of [1,2,3]){
+    const tracks=Object.values(groups).map(ids=>"auto repeat("+Math.ceil(ids.length/columns)+", minmax(max-content, 1fr))");
+    toc.style.setProperty("--guide-rows-"+columns,tracks.join(" "));
+  }
   for(const [group,ids] of Object.entries(groups)){
-    const list=el("div","guide-list");toc.append(bind(el("h2"),group),list);
+    toc.append(bind(el("h2"),group));
     for(const id of ids){
-      list.append(linkTopic(id));const view=el("section","view guide-view");
+      const card=linkTopic(id,"guide-card");card.append(el("span","guide-card-title"));toc.append(card);
+      const view=el("section","view guide-view");
       view.id="guide-"+id;view.dataset.view=view.id;view.hidden=true;parents[view.id]=other[id]||"methods";
       const back=go("#"+parents[view.id],"field-back"),title=el("h1"),body=el("div","guide-body");
       const overview=el("details","guide-overview"),steps=el("ol","guide-steps"),stepTitle=bind(el("h2"),"procedure");
       overview.append(bind(el("summary"),"overview"),body);
-      view.append(back,title,stepTitle,steps);
+      const lesson=bind(go("lessons/"+id+"/index.html","lesson-primary"),"readLesson");
+      lesson.hreflang="zh-CN";
+      view.append(back,title,lesson,stepTitle,steps);
       const parts=[0,1,2].map(i=>{const b=el("div","guide-block"),num=el("b"),p=el("p");
         num.textContent="0"+(i+1);b.append(num,p);body.append(b);return p;});
       const procedure=window.guideProcedures[id].map((row,index)=>{
@@ -94,9 +102,6 @@
       }
       notes.append(bind(el("summary"),"notes"),noteBody);view.append(notes,overview);
       const links=el("div","guide-links");view.append(links);
-      if(id==="lyo"||id==="legacy"){
-        const a=go("guides/media/"+(id==="lyo"?"ba-guide":"legacy-params")+".pdf","guide-action");a.target="_blank";a.rel="noopener";links.append(bind(a,id==="lyo"?"bapdf":"oldpdf"));
-      }
       if(id==="legacy"||id==="particle"){const a=go("#parameters","guide-action");a.dataset.guideNav="nav-parameters";links.append(a)}
       if(id==="leak")links.append(bind(go("hvld/#setup","guide-action"),"hvld"));
       const details=el("details"),src=el("ol");for(const name of sources[id]){const li=el("li");li.textContent=name;src.append(li)}
@@ -118,7 +123,15 @@
     const i=Math.max(0,langs.indexOf(code)),lang=langs[i],tr=k=>L[k].split("|")[i];
     document.querySelector("#nav-methods").textContent=tr("methods");
     uilabels.forEach(n=>n.textContent=tr(n.dataset.guideLabel));
-    titleLinks.forEach(n=>n.textContent=topics[n.dataset.guideTopic][lang][0]);
+    titleLinks.forEach(n=>{
+      const id=n.dataset.guideTopic;
+      const cardTitle=n.querySelector(".guide-card-title");
+      (cardTitle||n).textContent=topics[id][lang][0];
+      if(cardTitle){
+        n.href=lang==="zh"?"lessons/"+id+"/index.html":"#guide-"+id;
+        if(lang==="zh")n.hreflang="zh-CN";else n.removeAttribute("hreflang");
+      }
+    });
     alts.forEach(n=>n.alt=tr(n.dataset.guideAlt));
     navs.forEach(n=>n.textContent=document.getElementById(n.dataset.guideNav).textContent);
     for(const [id,{back,title,parts,procedure,notes}] of Object.entries(pages)){
