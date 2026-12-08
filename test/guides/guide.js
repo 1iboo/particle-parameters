@@ -2,6 +2,13 @@
   "use strict";
   const langs = ["zh","en","fr","ru","tr","es","it"];
   const L = {
+    procedure:"详细调试步骤|Detailed field procedure|Procédure détaillée|Подробный порядок действий|Ayrıntılı saha adımları|Procedimiento detallado|Procedura dettagliata",
+    overview:"适用范围与注意事项|Scope and cautions|Champ d’application et précautions|Применимость и ограничения|Kapsam ve uyarılar|Alcance y precauciones|Ambito e precauzioni",
+    reference:"依据|Reference|Référence|Источник|Kaynak|Referencia|Riferimento",
+    notes:"查参数与判定细节（中文资料对照）|Parameter and decision notes (Chinese source material)|Détails des paramètres et critères (sources en chinois)|Примечания к параметрам и критериям (по-китайски)|Parametre ve karar notları (Çince kaynaklar)|Notas sobre parámetros y criterios (fuentes en chino)|Note su parametri e criteri (fonti in cinese)",
+    particleRoi:"旧版 IVS 外部参数：「区域调整」入口（不是所有版本的默认值）|Legacy IVS: region adjustment in external parameters; values are examples|Ancien IVS : réglage de zone dans les paramètres externes, valeurs illustratives|Старый IVS: настройка области во внешних параметрах; значения для примера|Eski IVS: harici parametrelerde bölge ayarı; değerler örnektir|IVS antiguo: ajuste de región en parámetros externos; valores ilustrativos|Vecchio IVS: regolazione area nei parametri esterni; valori di esempio",
+    vialCap:"顶光：铝盖检测与瓶头标记，数值仅为原例|Top light: aluminium cap and head markers; example values|Éclairage haut : capsule aluminium et repères, valeurs illustratives|Верхний свет: колпачок и метки; значения из примера|Üst ışık: alüminyum kapak ve baş işaretleri; örnek değerler|Luz superior: tapa de aluminio y marcas, valores del ejemplo|Luce superiore: cappuccio in alluminio e marcatori; valori di esempio",
+    vialCrimp:"底光：翻边检测菜单及图像，数值仅为原例|Bottom light: crimp menu and image; example values|Éclairage bas : menu et image du sertissage, valeurs illustratives|Нижний свет: меню и изображение завальцовки; пример значений|Alt ışık: kıvrım menüsü ve görüntü; örnek değerler|Luz inferior: menú e imagen del reborde, valores del ejemplo|Luce inferiore: menu e immagine della bordatura; valori di esempio",
     methods:"调试方法|Commissioning guides|Guides de réglage|Руководства по наладке|Devreye alma kılavuzları|Guías de puesta a punto|Guide alla messa a punto",
     lead:"按工位查成像与检测流程，或按现场现象查对应的排查步骤。|Find an imaging or inspection procedure by station, or start with a symptom.|Choisissez un poste de contrôle ou partez d’un symptôme observé.|Найдите процедуру по станции или начните с наблюдаемого симптома.|İstasyonun görüntüleme ve kontrol adımlarını seçin veya bir belirtiden başlayın.|Busque el procedimiento por estación o empiece por un síntoma.|Cercare la procedura per stazione o partire da un sintomo.",
     optics:"光学与检测工位|Optics and inspection stations|Optique et postes de contrôle|Оптика и станции контроля|Optik ve kontrol istasyonları|Óptica y estaciones de inspección|Ottica e stazioni di ispezione",
@@ -30,14 +37,24 @@
   };
   const groups = {optics:["particle","lyo","vial","flange","density"],equipment:["bfs","machine"],diag:["backlight","op","runtime","leak"],refs:["legacy"]};
   const other = {backlight:"support",runtime:"support",leak:"support",op:"plc",legacy:"directory"};
-  const photos = {backlight:["board","lamp"],op:["tree","state"],lyo:["correct","wrong","wall","cake","ba","bb","appear","cakeset"],flange:["edge"],density:["windows"]};
+  // Pictures sit under the step they illustrate (one-based). Each original is loaded once.
+  const photos = {particle:{3:["particle-roi"]},vial:{3:["vial-cap"],4:["vial-crimp"]},backlight:{2:["board","lamp"]},op:{3:["tree","state"]},lyo:{2:["ba"],4:["correct","wrong","wall","cake"],5:["appear","cakeset","bb"]},flange:{1:["edge"]},density:{2:["windows"]}};
+  const captions={"particle-roi":"particleRoi","vial-cap":"vialCap","vial-crimp":"vialCrimp"};
+  // References point to the numbered source list in each article; p. refers to physical PDF/slide pages.
+  const refs={particle:["[1] p. 5–7","[1] p. 3–4, 8","[1] p. 10–13, 17–19","[1] p. 12–13, 23–25; [2]","[1] p. 23–25; [2]","[1] p. 11, 15–16"],
+    vial:["[1, 2]","[1, 2]","[2]","[2]","[2]","[2]"],lyo:["[1]","[2] p. 1, §1–5","[2] p. 1, §6","[1]","[2, 3]"],
+    flange:["[1]","[1]","[1]"],density:["[1] p. 1","[1] p. 1–2","[1] p. 3–4"],
+    backlight:["[1] §1–2, 7","[1] §2–5","[1] §6–7"],op:["[1] p. 1, 5","[1] p. 1–4","[1] p. 5–8"],
+    bfs:["[1] p. 3, 6–7, 10","[1] p. 10–11","[1] p. 7, 9","[1] p. 8"],machine:["[1] §3","[1] §1; [2]","[1] §3, 5"],
+    runtime:["[1] §1, 6","[1] §2–4","[1] §6"],legacy:["[5]","[5]","[1] p. 2–3; [5]","[1] p. 1"],
+    leak:["[1] p. 2–3","[1] p. 3–6","[1] p. 7–8"]};
   const sources = {
     backlight:["底光不亮处理方法"],op:["检查模块是否为 OP 状态"],
     particle:["粒子检测工位调试说明（2022-11-18）","粒子检测软件各个版本说明及部分调试建议","异物检测原理说明"],
     lyo:["冻干相机设定方法（中英版）","底光环光 B-A 相机调节方式","B-A、B-B、外观、粉饼侧面设置图；底部及外观／侧面光源参数记录"],
     vial:["西林瓶头部参数说明","头部相机从下朝上拍照的参数说明（专项版本）"],flange:["法兰检测调试说明"],density:["浓度检测原理说明"],
     bfs:["BFS 灯检检漏一体机维保手册"],machine:["灯检机操作手册","灯检机调试"],runtime:["安装使用简要文档（历史环境）"],
-    legacy:["各版本异物检测参数列表（调试员用，同版 Word / PDF）","异物检测通用软件 20211028 参数说明","通用版软件参数简单说明","旧版软件检测参数调整指南（中英对照）"],
+    legacy:["各版本异物检测参数列表（调试员用，同版 Word / PDF）","异物检测通用软件 20211028 参数说明","通用版软件参数简单说明","旧版软件检测参数调整指南（中英对照）","粒子检测软件各个版本说明及部分调试建议"],
     leak:["高压电源调试共享（现场案例，已匿名整理）"]
   };
   const topics=window.handbookTopics, parents={methods:"home"};
@@ -52,26 +69,39 @@
       list.append(linkTopic(id));const view=el("section","view guide-view");
       view.id="guide-"+id;view.dataset.view=view.id;view.hidden=true;parents[view.id]=other[id]||"methods";
       const back=go("#"+parents[view.id],"field-back"),title=el("h1"),body=el("div","guide-body");
-      view.append(back,title,body);
+      const overview=el("details","guide-overview"),steps=el("ol","guide-steps"),stepTitle=bind(el("h2"),"procedure");
+      overview.append(bind(el("summary"),"overview"),body);
+      view.append(back,title,stepTitle,steps);
       const parts=[0,1,2].map(i=>{const b=el("div","guide-block"),num=el("b"),p=el("p");
         num.textContent="0"+(i+1);b.append(num,p);body.append(b);return p;});
-      if(photos[id]){
-        const gallery=el("div","guide-photos");view.append(bind(el("h2"),"photos"),gallery);
-        for(const key of photos[id]){
-          const figure=el("figure","guide-photo"),a=go("guides/media/"+key+".jpg"),img=el("img"),caption=bind(el("figcaption"),key);
-          a.target="_blank";a.rel="noopener";img.loading="lazy";img.decoding="async";img.dataset.guideAlt=key;
+      const procedure=window.guideProcedures[id].map((row,index)=>{
+        const li=el("li"),h=el("h3"),p=el("p"),cite=el("small","guide-step-source");
+        cite.append(bind(el("span"),"reference"),document.createTextNode(" "+refs[id][index]));li.append(h,p);
+        if(photos[id]?.[index+1]){
+          const gallery=el("div","guide-photos");li.append(gallery);
+          for(const key of photos[id][index+1]){
+          const label=captions[key]||key,figure=el("figure","guide-photo"),a=go("guides/media/"+key+".jpg"),img=el("img"),caption=bind(el("figcaption"),label);
+          a.target="_blank";a.rel="noopener";img.loading="lazy";img.decoding="async";img.dataset.guideAlt=label;
           a.dataset.guideImage=key;a.append(img);figure.append(a,caption);gallery.append(figure);
+          }
         }
+        li.append(cite);steps.append(li);return {h,p,row,labels:window.guideStepHeadings[id][index]};
+      });
+      const notes=el("details","guide-notes"),noteBody=el("dl");noteBody.lang="zh-CN";
+      for(const [name,text,ref] of window.guideSourceNotes[id]){
+        const term=el("dt"),dd=el("dd"),r=el("small","guide-step-source");
+        term.textContent=name;dd.append(document.createTextNode(text));r.textContent=ref;dd.append(r);noteBody.append(term,dd);
       }
+      notes.append(bind(el("summary"),"notes"),noteBody);view.append(notes,overview);
       const links=el("div","guide-links");view.append(links);
       if(id==="lyo"||id==="legacy"){
         const a=go("guides/media/"+(id==="lyo"?"ba-guide":"legacy-params")+".pdf","guide-action");a.target="_blank";a.rel="noopener";links.append(bind(a,id==="lyo"?"bapdf":"oldpdf"));
       }
       if(id==="legacy"||id==="particle"){const a=go("#parameters","guide-action");a.dataset.guideNav="nav-parameters";links.append(a)}
       if(id==="leak")links.append(bind(go("hvld/#setup","guide-action"),"hvld"));
-      const details=el("details"),src=el("ul");for(const name of sources[id]){const li=el("li");li.textContent=name;src.append(li)}
+      const details=el("details"),src=el("ol");for(const name of sources[id]){const li=el("li");li.textContent=name;src.append(li)}
       src.lang="zh-CN";details.append(bind(el("summary"),"sources"),src);view.append(details);main.append(view);
-      pages[id]={back,title,parts,view};
+      pages[id]={back,title,parts,view,procedure,notes};
     }
   }
   const attach=(target,id)=>document.querySelector(target).append(linkTopic(id,"guide-action"));
@@ -91,8 +121,10 @@
     titleLinks.forEach(n=>n.textContent=topics[n.dataset.guideTopic][lang][0]);
     alts.forEach(n=>n.alt=tr(n.dataset.guideAlt));
     navs.forEach(n=>n.textContent=document.getElementById(n.dataset.guideNav).textContent);
-    for(const [id,{back,title,parts}] of Object.entries(pages)){
+    for(const [id,{back,title,parts,procedure,notes}] of Object.entries(pages)){
       const [heading,...text]=topics[id][lang];title.textContent=heading;
+      procedure.forEach(({h,p,labels,row})=>{h.textContent=labels[i];p.textContent=row[i]});
+      if(notes.dataset.language!==lang){notes.open=lang==="zh";notes.dataset.language=lang}
       parts.forEach((p,j)=>p.textContent=text[j]);back.textContent="‹ "+document.getElementById("nav-"+parents["guide-"+id]).textContent;
     }
   }

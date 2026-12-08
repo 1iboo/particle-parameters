@@ -17,6 +17,21 @@
 .guide-photo img {width:100%;height:clamp(9rem,23vw,14rem);display:block;object-fit:contain;background:#f6f5f3}
 .guide-photo a {display:block;color:#8e111a}
 .guide-photo figcaption {font-size:.9rem;padding:.45rem}
+.guide-steps {list-style:decimal-leading-zero;padding-inline-start:2.3rem;margin:1rem 0 1.6rem;max-width:54rem}
+.guide-steps>li {padding:.8rem .3rem 1.1rem;border-block-end:1px solid #ddd8d5}
+.guide-steps>li::marker {color:#992830;font-weight:700;font-variant-numeric:tabular-nums}
+.guide-steps h3 {margin:0 0 .35rem;color:#28272b;line-height:1.35;font-size:1.14rem}
+.guide-steps p {margin:.3rem 0;line-height:1.7;color:#34343a}
+.guide-steps .guide-photos {margin-block:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.guide-steps .guide-photo:only-child {max-width:28rem}
+.guide-step-source {display:block;margin-top:.6rem;color:#59565c}
+.guide-overview {margin-block:1rem}
+.guide-overview>summary {cursor:pointer;font-weight:650}
+.guide-notes {margin-top:1.2rem;border-block:1px solid #ddd8d5}
+.guide-notes>summary {font-weight:700;cursor:pointer;min-height:44px;padding:.55rem .2rem}
+.guide-notes dl {max-width:54rem;margin:0 0 1rem}
+.guide-notes dt {font-weight:680;margin:.85rem 0 .2rem}
+.guide-notes dd {margin:0;line-height:1.65}
 .guide-list a:active,.guide-action:active {text-decoration:underline}
 .guide-view,.guides-index,.guide-list a,.guide-action {overflow-wrap:anywhere}
 @media(hover:hover) and (pointer:fine){.guide-list a:hover,.guide-photo a:hover {border-color:#ad121d}.guide-action:hover{text-decoration:underline}}
