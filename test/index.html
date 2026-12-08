@@ -558,6 +558,7 @@
       html:not(:lang(zh)) .site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
   </style>
+  <link rel="stylesheet" href="field-ui.css?v=1">
 </head>
 <body>
   <header class="site-header">
@@ -815,7 +816,7 @@
 
   <script src="registration-parameters.js"></script>
   <script src="advanced-parameters.js"></script>
-  <script src="workflow-prototype.js"></script>
+  <script src="workflow-prototype.js?v=field-1"></script>
   <script src="hvld/entry.js"></script>
   <script src="mysql-support.js"></script>
   <script src="drive-diagnostics-data.js"></script>
@@ -2677,6 +2678,28 @@
       intro: document.getElementById("registration-intro"),
       note: document.getElementById("registration-note")
     };
+    const parents = {directory:"home", support:"home", plc:"home", parameters:"directory", media:"directory", dl:"directory", defect:"directory", "drive-manuals":"plc"};
+    const readingStops = new Map();
+    let shownView = null, traversing = false;
+    const backLinks = new Map();
+    for (const id of ["parameters","media","dl","defect"]) {
+      const link = document.createElement("a");
+      link.href = "#directory";
+      link.className = "field-back";
+      document.getElementById(id).prepend(link);
+      backLinks.set(id, link);
+    }
+    // Record before the browser follows a fragment (and before it scrolls to it).
+    document.addEventListener("click", event => {
+      const link = event.target.closest?.("a[href]");
+      if (shownView && link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)
+        readingStops.set(shownView, {y:scrollY, link});
+    }, true);
+    window.addEventListener("scroll", () => {
+      if (shownView && (location.hash.slice(1) || "home") === shownView)
+        readingStops.set(shownView, {...readingStops.get(shownView), y:scrollY});
+    }, {passive:true});
+    window.addEventListener("popstate", event => { traversing = event.state?.handbookView != null; });
     function activateView() {
       const requested = location.hash.slice(1);
       const viewExists = views.some(view => view.dataset.view === requested);
@@ -2684,7 +2707,8 @@
       if (requested && requested !== current) history.replaceState(null, "", "#home");
       views.forEach(view => { view.hidden = view.dataset.view !== current; });
       navLinks.forEach(link => {
-        if (link.dataset.viewLink === current || (link.dataset.viewLink==="directory" && ["parameters","media","dl","defect"].includes(current))) link.setAttribute("aria-current", "page");
+        if (link.dataset.viewLink === current) link.setAttribute("aria-current", "page");
+        else if (parents[current] === link.dataset.viewLink && parents[current] !== "home") link.setAttribute("aria-current","location");
         else link.removeAttribute("aria-current");
       });
       const site = window.siteTranslations[select.value] || window.siteTranslations.zh;
@@ -2703,10 +2727,43 @@
               : current === "defect" ? `${(window.advancedPageTitles && window.advancedPageTitles[select.value]?.defect) || "Defect Detection Parameters"} | ${site.brand}`
                 : site.homeDocTitle;
       if(current==="directory") document.title=document.getElementById("directory-title").textContent+" | "+site.brand;
-      window.scrollTo({ top: 0, behavior: "auto" });
+      backLinks.forEach(link => { link.textContent = "‹ " + document.getElementById("nav-directory").textContent; });
+      if (shownView !== current) {
+        const old = shownView;
+        const stop = (traversing || parents[old] === current) && readingStops.get(current);
+        shownView = current;
+        if (history.state?.handbookView !== current)
+          history.replaceState({...history.state, handbookView:current}, "");
+        if (old) {
+          const target = stop?.link && document.getElementById(current).contains(stop.link) ? stop.link : document.querySelector("#" + current + " h1");
+          if (target) {
+            if (target.tagName === "H1") target.tabIndex = -1;
+            target.focus({preventScroll:true});
+          }
+        }
+        window.scrollTo({top:stop?.y || 0, behavior:"instant"});
+        if (!old && current==="support" && document.referrer) {
+          const from=new URL(document.referrer), guide=new URL("hvld/",location.href);
+          if(from.origin===guide.origin && [guide.pathname,guide.pathname+"index.html"].includes(from.pathname)){
+            const entry=document.querySelector('#support a[href="hvld/"]');
+            entry?.focus({preventScroll:true});
+            entry?.scrollIntoView({block:"center",behavior:"instant"});
+          }
+        }
+      }
+      traversing = false;
     }
 
     function renderLanguage(code) {
+      // Each language uses the same row order. Keep the reader on the same
+      // parameter even when longer translations change preceding row heights.
+      const view = shownView && document.getElementById(shownView);
+      const topEdge = () => Math.max(0,document.querySelector(".site-header").getBoundingClientRect().bottom);
+      const oldEdge = topEdge();
+      const row = view && scrollY > 0 && Array.from(view.querySelectorAll("tbody[id] tr")).find(el=>{
+        const r=el.getBoundingClientRect();return r.bottom>oldEdge && r.top<innerHeight;
+      });
+      const readingRow = row && {body:row.parentNode.id, index:row.sectionRowIndex, offset:row.getBoundingClientRect().top-oldEdge};
       const version = versions[code] || versions.zh;
       const site = window.siteTranslations[code] || window.siteTranslations.zh;
       document.documentElement.lang = site.htmlLang || version.htmlLang;
@@ -2764,6 +2821,13 @@
       if (siteElements.navDefect) siteElements.navDefect.textContent = advancedNav[1];
       localStorage.setItem("particle-parameter-language", code);
       activateView();
+      if (readingRow && view.id===shownView) {
+        const nextRow=document.getElementById(readingRow.body)?.rows[readingRow.index];
+        if (nextRow) {
+          const r=nextRow.getBoundingClientRect();
+          window.scrollBy({top:r.top-topEdge()-Math.max(1-r.height,readingRow.offset),behavior:"instant"});
+        }
+      }
     }
 
     select.addEventListener("change", event => renderLanguage(event.target.value));

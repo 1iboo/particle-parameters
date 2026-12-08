@@ -23,6 +23,7 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 #originals h3+.downloads{margin-top:0}
 </style>
 <link rel="stylesheet" href="preview.css?v=slides-swipe-1">
+<link rel="stylesheet" href="../field-ui.css?v=1">
 <header><div class="mast"><a class="mast-brand" href="../#home"><img src="../tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙"><span>东富龙灯检机问题排查手册</span></a><a href="../#support">‹ 返回问题排查</a></div></header>
 <div class="chapter"><small>06 / HVLD</small><h1>明森高压电源</h1><p>高压微孔检漏 · 现场使用与故障排查</p></div>
 <main><nav aria-label="手册栏目"><a href="#usage">使用与安全</a><a href="#setup">按瓶型调试</a><a href="#care">安装与维护</a><a href="#faults">故障码与保护动作</a><a href="#originals">原始资料</a></nav>
@@ -62,7 +63,7 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <article><h3>电缆与内部走线</h3><p>高压电缆不得打折、受压或被踩踏，手册规定弯曲半径不小于其外径的 4 倍。绝缘开裂、老化立即停用并安排更换。内部高压线按原设计悬空并与机壳、导体、信号及低压线束分隔；高压正负极不能并行捆扎。维修后复核原走线路径。</p></article>
 <article><h3>检查周期</h3><dl><dt>每班</dt><dd>核对显示、风扇、电极清洁度、异味异响及阳性/阴性验证。</dd><dt>每月 · 授权维护</dt><dd>隔离并确认放电后检查积尘、插头和连线松动、烧蚀或碳化；复核悬空与分隔走线。</dd><dt>每半年 · 授权维护</dt><dd>检查高压包鼓包、开裂、变色及放电痕迹；有条件时比较绝缘电阻历史趋势，显著下降应评估更换。</dd><dt>长期停用与重新启用</dt><dd>断开供电，清洁后干燥避光存放。手册建议长期存放期间每年至少安排一次维护性通电；按厂家及现场批准方案执行。重新启用时由低档分段确认稳定，再恢复正常使用。</dd><dt>运输</dt><dd>断电且放电完毕，采用原包装或可靠固定，避免震动和跌落。</dd></dl></article><footer>来源：使用注意事项第五～八章。</footer></section>
 <section id="faults" hidden><div class="panel"><h2>故障码速查</h2><p>适用：T126 系主板及配套显示板。按面板原样输入，默认按十六进制解释。</p>
-<label for="query">面板错误号或中文关键词</label><input id="query" autocomplete="off" placeholder="如 07、0C、19 或“漏电”">
+<label for="query">面板错误号或中文关键词</label><div class="field-search"><input id="query" type="search" autocomplete="off" enterkeyhint="search" placeholder="如 07、0C、19 或“漏电”"><button type="button" id="clear-query" hidden>清除</button></div>
 <small>面板 19 = 0x19 = 十进制 25；不是十进制 19。以下“含义”为手册解释，不一定是面板显示文字。</small></div>
 <details><summary>发生保护动作，但没有显示错误号？</summary><p>手册区分保护动作与上报故障：降额、短时关断等可先于报错发生。没有错误号不表示设备正常；记录现象、运行条件及后续报码，交授权人员核查。</p></details>
 <details><summary>七项保护动作：没有报码时设备可能在做什么？</summary><dl>
@@ -75,4 +76,4 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <dt>漏电初次响应</dt><dd>先停止当前输出，再按持续或间歇条件确认是否上报 0C。</dd></dl><p>这里的电流是固件保护条件，不是按产品验证的检漏电流判断阈值，也不是允许用户调整的参数。</p></details>
 <details><summary>怎样读面板、蜂鸣和故障记录？</summary><ol><li>先抄下或拍下面板错误号，按十六进制查。某些错误只见编号，没有文字；没有文字不等于没有故障。</li><li>下列条目的“面板文本”按手册列出的文本映射填写，实际显示以固件和实机为准。</li><li>手册所述蜂鸣：十进制编号 ≤15 时按编号短鸣，≥16 时长鸣约一秒。优先核对屏幕或记录，不仅凭蜂鸣判断。</li><li>错误页可能短暂显示后自动返回主界面。进入本机故障记录页核对最近记录与打火寿命计数；同码连续复发不一定重复写入。</li><li>主板上报码与显示板本地产生的记录来源不同。记录含故障发生时的现场信息；清除或重启前先保留错误号、运行工况和显示值。</li></ol></details>
 <p id="count" role="status"></p><div id="results"></div><footer>依据：《高压电源故障代码及处理一览表》，2026-11-26。锁存类故障须先查明原因，不以反复重启代替检修。</footer></section></main>
-<script src="faults.js"></script><script src="preview.js?v=slides-swipe-1"></script></html>
+<script src="faults.js?v=field-1"></script><script src="preview.js?v=slides-swipe-1"></script></html>

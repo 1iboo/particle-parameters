@@ -1,0 +1,76 @@
+/* Shared interaction layer. Parameter values, heading colors and name colors
+   belong to the manual itself, not to this stylesheet. */
+.field-gallery-tools {display:none}
+@media screen {
+  :root { --field-accent:#ad121d; }
+  :is(.view,main>section,.workflow-grid>*,.plc-entry-card>*,.manual-search-field,
+      .manual-card,.directory-grid>a>span,.downloads li>div,.viewer-head>div) { min-inline-size:0; }
+  :is(.directory-grid,.workflow-card,.manual-card,.diagnostic-title-group,.table-shell td,
+      .diagnostic-version,.manual-count,.section-copy,.plc-guide-card,.viewer-head,.field-back) {
+    overflow-wrap:anywhere;
+  }
+  .field-back,.plc-back-link,.mast>a:last-child,.workflow-card a.workflow-card-link {
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  .field-back {
+    color:var(--field-accent);font-weight:650;text-decoration:none;
+    margin-block-end:.4rem;padding-inline:.25rem;max-inline-size:100%;
+  }
+  .site-nav a[aria-current="location"] {color:#a70f19;background:#faeeee}
+  :is(a,button,summary,select,input):focus-visible {outline:3px solid var(--field-accent);outline-offset:2px}
+  .timeout-gallery a:focus-visible {outline-offset:-3px}
+  :is(.site-nav a,.directory-grid a,.handbook-route,.workflow-card-link,.field-back,.plc-back-link,
+      .diagnostic-examples button,.diagnostic-open-link,.primary-button,.secondary-button,
+      .manual-card-actions a,.file-actions > *,main>nav a,#office-preview button:not(:disabled),summary):active {
+    box-shadow:inset 0 0 0 2px currentColor;
+  }
+  .workflow-card summary,main details>summary {min-height:44px;align-content:center;cursor:pointer}
+  .diagnostic-examples button,.manual-card-actions a,.diagnostic-open-link,
+  main>nav a,.site-nav a {min-height:44px;align-content:center}
+  .diagnostic-examples button {min-width:44px}
+  .diagnostic-open-link {white-space:normal;overflow-wrap:anywhere}
+  :is(.manual-search-field input,.manual-search-field select,#query) {font-size:max(1rem,16px);max-width:100%;min-width:0}
+  main>nav a[aria-current],.site-nav a[aria-current] {font-weight:700}
+  :is(#originals,.view) a,button,summary,select {touch-action:manipulation}
+  .file-actions,.page-controls {max-inline-size:100%}
+  .field-search {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+  .field-search input {flex:1 1 12rem;min-height:44px}
+  .field-search button {min-height:44px;padding:0 .9rem;border:1px solid #aaa6a4;border-radius:.45rem;background:white;color:#28282c;font:inherit;cursor:pointer}
+  .viewer-head {padding-top:max(.5rem,env(safe-area-inset-top))}
+}
+@media screen and (hover:hover) and (pointer:fine) {
+  .field-back:hover,.plc-back-link:hover {text-decoration:underline;text-underline-offset:.18em}
+}
+@media screen and (max-width:760px) {
+  .site-main .view {overflow-wrap:anywhere}
+  .registration-layout {grid-template-columns:minmax(0,1fr)}
+  .registration-layout>*,.workflow-heading>*,.manual-search-heading>*,.manual-library-heading>* {min-width:0;max-width:100%}
+  .plc-view :is(.primary-button,.plc-back-link,.manual-count,.plc-version-warning strong) {white-space:normal;max-width:100%}
+  .view :is(.manual-search-controls,.workflow-heading,.manual-search-field) {min-width:0}
+  .workflow-card .timeout-gallery:has(a:nth-child(2)) {
+    flex-wrap:nowrap;min-inline-size:0;max-inline-size:100%;overflow-x:auto;
+    scroll-snap-type:x proximity;overscroll-behavior-x:contain;gap:.65rem;padding:.2rem .15rem .55rem;
+  }
+  .timeout-gallery:has(a:nth-child(2)) a {
+    flex:0 0 min(84%,20rem);width:auto;min-width:0;scroll-snap-align:start;
+  }
+  .view tbody {grid-template-columns:minmax(0,1fr)}
+  .viewer-tools {padding-inline:max(.5rem,env(safe-area-inset-left)) max(.5rem,env(safe-area-inset-right))}
+  .viewer-sheet {padding-bottom:max(.25rem,env(safe-area-inset-bottom))}
+  .field-gallery-tools {display:flex;align-items:center;justify-content:flex-end;gap:.55rem;margin-top:.15rem;font-variant-numeric:tabular-nums}
+  .field-gallery-tools button {min-width:44px;min-height:44px;font:600 1.35rem/1 system-ui;color:var(--field-accent);background:#fff;border:1px solid #c5c0be;border-radius:.5rem;cursor:pointer}
+  .field-gallery-tools button:disabled {color:#706c6d;background:#f3f2f1;cursor:default}
+  .field-gallery-tools button:not(:disabled):active {box-shadow:inset 0 0 0 2px currentColor}
+  main>nav a:last-child:nth-child(odd) {grid-column:1/-1}
+}
+@media screen and (max-width:350px) {
+  .site-nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .manual-search-card,.diagnostic-priority,.plc-guide-card,.manual-card {padding:14px}
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  .site-nav a,.handbook-route,.directory-grid a,.workflow-card-link,main>nav a {transition:none}
+}
+@media screen and (prefers-contrast:more) {
+  .site-nav a[aria-current],main>nav a[aria-current] {outline:2px solid currentColor;outline-offset:-2px}
+}
+@media print {.field-back,.field-search button {display:none}}

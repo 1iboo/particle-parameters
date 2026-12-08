@@ -52,6 +52,7 @@ const info={
 };
 const q=document.querySelector("#query"),out=document.querySelector("#results");
 function search(){
+ document.querySelector("#clear-query").hidden=!q.value;
  const s=q.value.trim(),hex=/^(?:0x)?([a-f\d]{1,2})$/i.exec(s);
  const found=rows.filter(([k,n,d])=>!s||(hex?k===hex[1].toUpperCase().padStart(2,"0"):(n+d+info[k].join("")).includes(s)));
  out.replaceChildren();document.querySelector("#count").textContent=found.length?"共 "+found.length+" 条":"未找到匹配项。请核对面板字符和固件版本。";
@@ -61,4 +62,5 @@ function search(){
  ["面板文本","触发条件","设备动作","恢复与现场注意"].forEach((label,i)=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=info[k][i]||"原表未列故障文字，按面板编号识别。";dl.append(dt,dd)});a.append(box);out.append(a)}
 }
 function route(){const sections=[...document.querySelectorAll("main>section")];const current=sections.find(s=>"#"+s.id===location.hash)||sections[0];sections.forEach(s=>s.hidden=s!==current);document.querySelectorAll("nav a").forEach(a=>{if(a.hash==="#"+current.id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+document.querySelector("#clear-query").addEventListener("click",()=>{q.value="";search();q.focus()});
 q.addEventListener("input",search);window.addEventListener("hashchange",route);search();route();

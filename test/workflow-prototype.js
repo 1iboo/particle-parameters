@@ -165,6 +165,10 @@
     "Se il timeout persiste｜Annotare velocità di linea, stazione, dimensioni delle immagini, fotogrammi per sequenza e hardware del PC. Dopo aver ridotto il numero o le dimensioni delle immagini o scelto l’elaborazione a mosaico, convalidare nuovamente i tempi e il rilevamento dei difetti."
   ]
 };
+  const trackSync = new WeakMap();
+  const trackObserver = typeof ResizeObserver === "function" ? new ResizeObserver(entries=>{
+    for(const {target} of entries) trackSync.get(target)?.();
+  }) : null;
   const renderTimeoutGuide = code => {
     const grid = document.querySelector("#support .workflow-grid");
     if (!grid) return;
@@ -183,6 +187,7 @@
     card.querySelector("summary").textContent = action;
     const photos = [[1,2],[3,4],[5],[6,7],[8],[]];
     const zoom = ({zh:"查看原图", en:"Open full-size image", fr:"Agrandir l’image", ru:"Открыть оригинал", tr:"Tam boyutta aç", es:"Ampliar imagen", it:"Apri a grandezza naturale"})[code] || "Open full-size image";
+    trackObserver?.disconnect();
     card.querySelector("ol").replaceChildren(...steps.map((step, index) => {
       const [heading, body] = step.split("｜");
       const li = document.createElement("li");
@@ -209,6 +214,39 @@
           gallery.append(link);
         });
         li.append(gallery);
+        if (photos[index].length > 1) {
+          const labels = ({zh:["上一张","下一张"],en:["Previous image","Next image"],fr:["Image précédente","Image suivante"],ru:["Предыдущее изображение","Следующее изображение"],tr:["Önceki görsel","Sonraki görsel"],es:["Imagen anterior","Imagen siguiente"],it:["Immagine precedente","Immagine successiva"]})[code] || ["Previous image","Next image"];
+          gallery.id = "step-illustrations-"+index;
+          const toolbar = document.createElement("div");
+          toolbar.className = "field-gallery-tools";
+          const stops = () => {
+            const start=gallery.firstElementChild.getBoundingClientRect().left;
+            const end=gallery.scrollWidth-gallery.clientWidth;
+            return Array.from(gallery.children,item=>Math.min(end,item.getBoundingClientRect().left-start));
+          };
+          const nearest = points => points.reduce((a,x,i)=>Math.abs(x-gallery.scrollLeft)<Math.abs(points[a]-gallery.scrollLeft)?i:a,0);
+          const buttons = labels.map((label,i)=>{
+            const button=document.createElement("button");button.type="button";
+            button.textContent=i?"›":"‹";button.setAttribute("aria-label",label);
+            button.setAttribute("aria-controls",gallery.id);
+            button.addEventListener("click",()=>{
+              const points=stops(), target=Math.max(0,Math.min(points.length-1,nearest(points)+(i?1:-1)));
+              gallery.scrollTo({left:points[target],behavior:"instant"});
+            });
+            return button;
+          });
+          const count=document.createElement("span");count.textContent="1 / "+gallery.children.length;
+          const sync=()=>{
+            const end=gallery.scrollWidth-gallery.clientWidth;
+            toolbar.hidden=end<2;
+            buttons[0].disabled=gallery.scrollLeft<2;buttons[1].disabled=end-gallery.scrollLeft<2;
+            count.textContent=(nearest(stops())+1)+" / "+gallery.children.length;
+          };
+          buttons[0].disabled=true;
+          trackSync.set(gallery,sync);trackObserver?.observe(gallery);
+          gallery.addEventListener("scroll",sync,{passive:true});
+          toolbar.append(buttons[0],count,buttons[1]);li.append(toolbar);
+        }
       }
       return li;
     }));
