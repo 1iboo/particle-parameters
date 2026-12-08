@@ -9,7 +9,7 @@
 #guides-contents {--guide-cols:1;display:grid;grid-template-columns:repeat(var(--guide-cols),minmax(0,1fr));grid-template-rows:var(--guide-rows-1);gap:.65rem .85rem}
 #guides-contents>h2 {grid-column:1/-1;min-width:0;margin:1.15rem 0 0;align-self:end}
 .guide-card {min-height:max(48px,3.5rem);min-width:0;display:grid;grid-template-columns:minmax(0,1fr) .55rem;align-items:center;gap:.9rem;color:#303036;text-decoration:none;font-weight:650;line-height:1.5;touch-action:manipulation}
-.guide-card-title {min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.guide-card-title {min-width:0;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
 .guide-card::after {content:"";width:.48rem;height:.48rem;border-block-start:2px solid #a71420;border-inline-end:2px solid #a71420;transform:rotate(45deg);justify-self:end}
 .guide-card:focus-visible {outline:3px solid #174f7a;outline-offset:2px}
 .guide-card:active {border-color:#9d202b;background:#f8eeee}
