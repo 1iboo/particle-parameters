@@ -559,6 +559,7 @@
     }
   </style>
   <link rel="stylesheet" href="field-ui.css?v=1">
+  <link rel="stylesheet" href="kvm-support.css">
   <link rel="stylesheet" href="guides/guide.css?v=guide-grid3-balanced">
 </head>
 <body>
@@ -728,6 +729,36 @@
       </div>
     </section>
 
+    <section id="support-kvm" class="view" data-view="support-kvm" aria-labelledby="kvm-title" hidden>
+      <a class="field-back" href="#support"></a>
+      <p class="workflow-kicker" data-kvm="category"></p>
+      <h1 id="kvm-title" data-kvm="title"></h1>
+      <h2 data-kvm="symptoms"></h2>
+      <p data-kvm="observation"></p>
+      <h2 data-kvm="causes"></h2>
+      <p data-kvm="hypothesis"></p>
+      <h2 data-kvm="timing"></h2>
+      <ul>
+        <li data-kvm="before"></li>
+        <li data-kvm="after"></li>
+      </ul>
+      <h2 data-kvm="checks"></h2>
+      <ol></ol>
+      <h2 data-kvm="action"></h2>
+      <p data-kvm="policy"></p>
+      <dl class="kvm-signals">
+        <div><dt><code>Display_PC1</code> <small>BOOL</small></dt><dd data-kvm="pc1"></dd></div>
+        <div><dt><code>Display_PC2</code> <small>BOOL</small></dt><dd data-kvm="pc2"></dd></div>
+      </dl>
+      <dl class="kvm-functions">
+        <div><dt data-kvm="pause"></dt><dd data-kvm="screen"></dd></div>
+        <div><dt data-kvm="keep"></dt><dd data-kvm="processing"></dd></div>
+      </dl>
+      <h2 data-kvm="notice"></h2>
+      <p data-kvm="verification"></p>
+      <a class="field-back" href="#support"></a>
+    </section>
+
     <section id="plc" class="view plc-view" data-view="plc" hidden>
       <div class="workflow-heading">
         <div>
@@ -826,6 +857,7 @@
   <script src="workflow-prototype.js?v=field-1"></script>
   <script src="hvld/entry.js"></script>
   <script src="mysql-support.js"></script>
+  <script src="kvm-support.js"></script>
   <script src="drive-diagnostics-data.js"></script>
   <script src="plc-manuals.js"></script>
   <script src="guides/topics.js?v=guide-grid3"></script>
@@ -2691,6 +2723,7 @@
     };
     const parents = {directory:"home", support:"home", plc:"home", parameters:"directory", media:"directory", dl:"directory", defect:"directory", "drive-manuals":"plc"};
     Object.assign(parents,window.fieldGuides.parents);
+    parents["support-kvm"] = "support";
     const readingStops = new Map();
     let shownView = null, traversing = false;
     const backLinks = new Map();
@@ -2740,7 +2773,7 @@
               : current === "defect" ? `${(window.advancedPageTitles && window.advancedPageTitles[select.value]?.defect) || "Defect Detection Parameters"} | ${site.brand}`
                 : site.homeDocTitle;
       if(current==="directory") document.title=document.getElementById("directory-title").textContent+" | "+site.brand;
-      if(current==="methods" || current.startsWith("guide-")) document.title=document.getElementById(current).querySelector("h1").textContent+" | "+site.brand;
+      if(current==="methods" || current.startsWith("guide-") || current==="support-kvm") document.title=document.getElementById(current).querySelector("h1").textContent+" | "+site.brand;
       backLinks.forEach(link => { link.textContent = "‹ " + document.getElementById("nav-directory").textContent; });
       if (shownView !== current) {
         const old = shownView;
@@ -2821,6 +2854,7 @@
       });
       tbody.replaceChildren(fragment);
       if (typeof window.renderWorkflowLanguage === "function") window.renderWorkflowLanguage(code);
+      if (typeof window.renderKvmLanguage === "function") window.renderKvmLanguage(code);
       if (typeof window.renderPlcLanguage === "function") window.renderPlcLanguage(code);
       Object.entries(siteElements).forEach(([key, element]) => {
         if (element && site[key]) element.textContent = site[key];
