@@ -13,10 +13,11 @@
   const el=(tag,s)=>Object.assign(document.createElement(tag),{textContent:s||""});
   const card=el("article"); card.className="workflow-card";card.style.gridColumn="1 / -1";
   const num=el("span","07");num.className="workflow-card-index";
-  const title=el("h2"),intro=el("p"),details=el("details"),summary=el("summary"),list=el("ol");
-  summary.className="workflow-card-link";summary.style.cursor="pointer";details.append(summary,list);card.append(num,title,intro,details);grid.append(card);
-  function update(){
-    const lang=document.documentElement.lang.split("-")[0],s=copy[lang]||copy.en;
+  const title=el("h2"),intro=el("p"),details=document.getElementById("support-mysql"),summary=el("a"),list=details.querySelector("ol");
+  summary.className="workflow-card-link";summary.href="#support-mysql";card.append(num,title,intro,summary);grid.append(card);
+  function update(lang){
+    const s=copy[lang]||copy.en;
+    details.querySelector("h1").textContent=s[0];details.querySelector("p").textContent=s[1];
     title.textContent=s[0];intro.textContent=s[1];summary.textContent=s[2];list.replaceChildren();
     const texts={
       zh:["核对设备网卡 IP。以下用 192.168.2.210 举例表示 PC1；请换成现场实际地址。","从 PC2 测试能否 Ping 通 PC1。Ping 不通不能单独证明数据库故障。","打开 CMD，进入 MySQL 客户端的 bin 目录。下方是截图中的安装路径。","连接 PC1。-h 后是 PC1 的 IP，-u 后是现场批准的数据库账号（把 APP_USER 换成实际账号），-p 表示随后输入密码。","在提示符输入现场密码。出现 mysql> 表示本次连接成功，不必改授权。若提示 Access denied 或 Host … is not allowed，转到 PC1 执行第 6 步；若超时或无法连接，先看下方端口检查。","在 PC1 的 MySQL bin 目录打开 CMD，以获准的本机管理员账号登录。示例中的 root 仅用于本机管理。","在 mysql> 提示符查询 User 和 Host。localhost 表示该条账号仅供本机连接，并非配置错误；核对应用账号是否有来自 PC2 的匹配记录。","由管理员按批准的数据库、账号和 PC2 实际来源 IP 配置授权。以下仅演示给已创建的专用账号授予指定库的只读权限，示例名和地址均须替换；不要把 root 的 Host 改为 %。","在 PC1 核对该账号的授权，再回 PC2 重做第 4～5 步。使用 GRANT 时权限会直接生效，不需要另执行 FLUSH PRIVILEGES，也不用重启电脑。","仍连不上：检查 TCP 端口和入站规则","在 PC2 的 PowerShell 执行第一条。若端口不通，在 PC1 确认 MySQL 服务及监听端口；确实被防火墙阻挡时，由管理员在 PC1 执行第二条，仅允许 PC2 的实际 IP。3306 是示例端口。"],
@@ -33,5 +34,5 @@
     for(let i=0;i<9;i++){const li=el("li");li.append(el("strong",i<5?"PC2":"PC1"),el("p",texts[i]));if(cmds[i])li.append(code(cmds[i]));list.append(li)}
     let extra=details.querySelector("aside");if(!extra){extra=el("aside");details.append(extra)}extra.replaceChildren(el("strong",texts[9]),el("p",texts[10]),code('Test-NetConnection -ComputerName 192.168.2.210 -Port 3306'),code('netsh advfirewall firewall add rule name="MySQL from PC2" dir=in action=allow protocol=TCP localport=3306 remoteip=PC2_IP'));
   }
-  update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  window.renderMysqlLanguage=update;
 })();

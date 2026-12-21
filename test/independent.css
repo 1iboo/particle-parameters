@@ -1,0 +1,29 @@
+/* Common navigation for the standalone manuals, not the source document itself. */
+@media screen {
+  body .doc-language {
+    order:3; display:block; flex:none; min-height:44px; max-width:min(110px,36vw);
+    margin:0; padding:0 3px; border:0; border-radius:7px; background:white;
+    color:#243951; font:400 1rem/1.4 system-ui,sans-serif; touch-action:manipulation;
+  }
+  .doc-path {
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    gap:2px 16px; box-sizing:border-box; width:min(calc(100% - 2 * var(--gutter,16px)),1120px);
+    margin:4px auto 0; color:#536275; font:500 .875rem/1.4 system-ui,sans-serif;
+  }
+  .doc-path .reader-back {
+    display:inline-flex; align-items:center; gap:.4em; min-height:44px; flex-shrink:0;
+    color:#344256; font-size:1rem; font-weight:630; text-decoration:none; touch-action:manipulation;
+  }
+  .doc-path .reader-back::before {content:"‹"; color:#b71220; font-size:1.35rem; line-height:1}
+  .doc-path.doc-end {margin-block:18px max(18px,env(safe-area-inset-bottom)); border-top:1px solid #dce2eb}
+  .doc-path .reader-back:active {color:#b71220}
+  .doc-path a:focus-visible,body .doc-language:focus-visible {outline:2px solid #315d8d; outline-offset:2px}
+  .doc-path+.reader-shell {padding-top:.45rem}
+  main:has(+.doc-end) {padding-bottom:0}
+  @media (hover:hover) and (pointer:fine){.doc-path .reader-back:hover {color:#b71220}}
+  @media (max-width:480px){
+    .doc-path {gap:0 .5rem; font-size:.8rem}
+    .doc-path .reader-back {font-size:.92rem}
+  }
+}
+@media print {.doc-path,.doc-language{display:none!important}}

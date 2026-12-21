@@ -29,10 +29,10 @@
     zh:['筛选本模块参数','没有匹配的参数','清除筛选'],
     en:['Filter this module','No matching parameters','Clear filter'],
     fr:['Filtrer les paramètres','Aucun paramètre trouvé','Effacer le filtre'],
-    ru:['Поиск по параметрам модуля','Нет подходящих параметров','Сбросить фильтр'],
-    tr:['Modül parametrelerini filtrele','Eşleşen parametre yok','Filtreyi temizle'],
-    es:['Filtrar parámetros del módulo','No hay parámetros coincidentes','Borrar filtro'],
-    it:['Filtra i parametri del modulo','Nessun parametro trovato','Cancella filtro']
+    ru:['Поиск параметров','Нет подходящих параметров','Сбросить фильтр'],
+    tr:['Parametreleri filtrele','Eşleşen parametre yok','Filtreyi temizle'],
+    es:['Filtrar parámetros','No hay parámetros coincidentes','Borrar filtro'],
+    it:['Filtra parametri','Nessun parametro trovato','Cancella filtro']
   };
   const compactLabels={
     en:['Particles','Registration','DL','Defects'],
@@ -156,11 +156,33 @@
     return 1;
   }
   const empty=$('.no-issues',support);
-  const reset=()=>{
-    for(const [i,b] of Array.from(tabs.children).entries())b.setAttribute('aria-pressed',String(!i));
+  let selected=0;
+  // Keep searches useful across language changes, including translated guide titles.
+  const normalize=s=>s.normalize('NFKD').toLowerCase().replace(/[\s._\p{M}-]+/gu,'');
+  const corpus=Object.values(window.manualSearchData.locales).flatMap(d=>d.rows);
+  const searchable=cards.map(card=>{
+    const dest=card.querySelector('a').getAttribute('href').replace('hvld/index.html','hvld/');
+    const topic=card.querySelector('a').dataset.guideTopic;
+    const records=corpus.filter(r=>r.url.replace('hvld/index.html','hvld/')===dest);
+    return normalize(records.map(r=>[r.name,r.body,r.alias].join(' ')).join(' ')+
+      (topic?Object.values(window.handbookTopics[topic]).map(t=>t[0]).join(' '):''));
+  });
+  function apply(selectedIndex,query){
+    selected=selectedIndex;
+    lookup.value=query;
+    const key=normalize(query);
+    for(const [i,b] of Array.from(tabs.children).entries())b.setAttribute('aria-pressed',String(i===selected));
+    cards.forEach((card,i)=>{
+      card.hidden=selected!==0?category(card)!==selected:
+        !(normalize(card.textContent).includes(key)||searchable[i].includes(key));
+    });
+    empty.hidden=cards.some(c=>!c.hidden);
+  }
+  lookup.addEventListener('input',()=>apply(0,lookup.value));
+  window.issueList={
+    read:()=>({category:selected,query:lookup.value}),
+    restore:state=>apply(state.category,state.query)
   };
-  // Typing and incoming global search links always operate on the whole issues list.
-  lookup.addEventListener('input',reset);
   function render(){
     moduleViews.forEach(update=>update());
     $('.workflow-heading h1',support).textContent=title('support');
@@ -169,14 +191,10 @@
       const b=el('button','',s);b.type='button';
       const subset=cards.filter(c=>!i||category(c)===i);
       b.append(el('small','',String(subset.length)));
-      b.onclick=()=>{
-        lookup.value='';empty.hidden=true;
-        for(const c of cards)c.hidden=!subset.includes(c);
-        for(const btn of tabs.children)btn.setAttribute('aria-pressed',String(btn===b));
-      };
+      b.onclick=()=>apply(i,'');
       tabs.append(b);
     });
-    reset();
+    apply(selected,lookup.value);
   }
   const drive=$('#drive-manuals'),priority=$('.diagnostic-priority',drive);
   $('.diagnostic-examples',drive).after(priority);

@@ -9,14 +9,16 @@
   const brand=make('a','reader-id');brand.href='../../index.html#home';brand.setAttribute('aria-label','东富龙灯检机问题排查手册首页');
   const logo=document.querySelector('body > .brand img') || make('img');
   logo.src='../../tofflon-logo.png';logo.alt='东富龙';logo.width=130;brand.append(logo);
-  const back=make('a','reader-back','返回调试方法');back.href='../../index.html#methods';
-  bar.append(brand,back);
+  bar.append(brand);
   const tools=document.querySelector('.find-tools');if(tools)bar.append(tools);
   top.append(bar);document.body.prepend(top);
   const oldBrand=document.querySelector('body > header.brand');
   if(oldBrand)oldBrand.hidden=true;
-  for(const a of main.querySelectorAll(':scope > header a')) if(a.hash==='#methods')a.hidden=true;
-  for(const n of main.querySelectorAll(':scope > header nav')) if(!n.querySelector('a:not([hidden])'))n.hidden=true;
+  // The shared document toolbar owns the return path. Keep related reading links.
+  for(const a of main.querySelectorAll('a[href*="index.html#methods"],a[href*="index.html#guide-"]'))a.hidden=true;
+  for(const n of main.querySelectorAll('header nav,footer')){
+    if(n.querySelector('a[hidden]')&&!n.querySelector('a:not([hidden])'))n.hidden=true;
+  }
   const shell=make('div','reader-shell'), side=make('div','reader-rail'), toc=make('details','reader-toc');
   const summary=make('summary','reader-label','本篇目录'), nav=make('nav','reader-links'), list=make('ol');
   nav.setAttribute('aria-label','本篇章节');nav.append(list);toc.append(summary,nav);side.append(toc);

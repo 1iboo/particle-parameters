@@ -1,13 +1,13 @@
 (() => {
   const data=window.manualSearchData, $=s=>document.querySelector(s);
   const root=new URL('./',document.currentScript.src);
-  const langMenu=$('#language-select'),home=$('#home .handbook-intro input');
+  const home=$('#home .handbook-intro input');
   const params=new URLSearchParams(location.search);
   const words={
     zh:['全局搜索','搜故障、参数、教程或报警码','试试这些关键词','搜索结果','没有匹配项，请换个关键词。','更多结果','关闭','检测超时','噪声抑制'],
     en:['Search manual','Search issues, parameters, guides or codes','Try a search','Results','No matches. Try a different term.','More results','Close','Timeout','Noise suppression'],
     fr:['Recherche globale','Panne, paramètre, guide ou code','Suggestions','Résultats','Aucun résultat. Essayez un autre terme.','Plus de résultats','Fermer','Délai','Bruit'],
-    ru:['Поиск по руководству','Проблема, параметр, инструкция или код','Примеры','Результаты','Ничего не найдено. Измените запрос.','Ещё результаты','Закрыть','Тайм-аут','Шум'],
+    ru:['Поиск','Проблема, параметр или код','Примеры','Результаты','Ничего не найдено. Измените запрос.','Ещё результаты','Закрыть','Тайм-аут','Шум'],
     tr:['Kılavuzda ara','Sorun, parametre, kılavuz veya kod','Öneriler','Sonuçlar','Sonuç yok. Başka bir sözcük deneyin.','Daha fazla sonuç','Kapat','Zaman aşımı','Gürültü'],
     es:['Buscar en el manual','Fallo, parámetro, guía o código','Sugerencias','Resultados','Sin resultados. Pruebe otra palabra.','Más resultados','Cerrar','Tiempo de espera','Ruido'],
     it:['Cerca nel manuale','Guasto, parametro, guida o codice','Suggerimenti','Risultati','Nessun risultato. Prova un altro termine.','Altri risultati','Chiudi','Timeout','Rumore']
@@ -48,16 +48,16 @@
     }
   });
   function localize(){
-    const chosen=langMenu?.value||localStorage.getItem('particle-parameter-language');
+    const chosen=$('#language-select')?.value||localStorage.getItem('particle-parameter-language');
     language=Object.hasOwn(words,chosen)?chosen:'zh';
     strings=words[language];index=null;
     opener.lastChild.textContent=strings[0];
     opener.title=strings[0]+' (Ctrl / ⌘ K)';
     opener.setAttribute('aria-label',strings[0]);panel.setAttribute('aria-label',strings[0]);
     close.textContent=strings[6];
-    input.placeholder=strings[1];input.setAttribute('aria-label',strings[1]);
+    input.placeholder=strings[0];input.setAttribute('aria-label',strings[1]);
     if(home){
-      home.placeholder=strings[1];home.setAttribute('aria-label',strings[1]);
+      home.placeholder=matchMedia('(max-width:480px)').matches?strings[0]:strings[1];home.setAttribute('aria-label',strings[1]);
       render(home,$('.matches'));
     }
   }
@@ -128,6 +128,8 @@
   }
   function go(e,r){
     if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    const url=home&&r.url.startsWith('#')?r.url:e.currentTarget.href;
+    window.dispatchEvent(new CustomEvent('manual-result',{detail:{url,link:e.currentTarget}}));
     panel.close();
     if(!home || !r.url.startsWith('#'))return;
     e.preventDefault();
@@ -221,8 +223,10 @@
   }
   localize();
   bind(input,list);
+  document.addEventListener('change',e=>{if(e.target.id==='language-select')localize()});
   if(home){
-    bind(home,$('.matches'));langMenu.addEventListener('change',localize);
+    bind(home,$('.matches'));
+    matchMedia('(max-width:480px)').addEventListener('change',localize);
     if(params.has('find')){
       const hit=resultsForId(params.get('find'));
       if(hit && hit.url===location.hash)requestAnimationFrame(()=>locate(hit));

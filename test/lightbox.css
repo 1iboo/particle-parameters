@@ -1,0 +1,34 @@
+@media screen {
+  main [data-lightbox], main [data-lightbox] img {cursor:zoom-in}
+  main button[data-lightbox] {
+    display:block; width:fit-content; max-width:100%; min-width:44px; min-height:44px;
+    padding:0; margin:0; background:none; border:0; box-shadow:none; line-height:0;
+  }
+  main [data-lightbox]:focus-visible {outline:3px solid #27689e; outline-offset:-3px}
+  html:has(#manual-lightbox[open]) {overflow:hidden; scrollbar-gutter:stable}
+  #manual-lightbox {
+    position:fixed; inset:0; margin:0; width:100%; height:100vh; height:100dvh;
+    max-width:none; max-height:none; box-sizing:border-box; overflow:hidden;
+    border:none; border-radius:0; background:#101923; color:white;
+    padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+  }
+  #manual-lightbox[open] {display:grid; grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr)}
+  #manual-lightbox::backdrop {background:#101923}
+  #manual-lightbox .picture-bar {display:flex; align-items:center; padding:6px 10px; gap:6px; background:#182538}
+  #manual-lightbox button {
+    display:grid; place-items:center; margin:0; padding:0; width:44px; height:44px;
+    border:0; border-radius:8px; background:#293950; color:white; cursor:pointer;
+    font:400 1.6rem/1 system-ui,sans-serif; touch-action:manipulation; user-select:none;
+  }
+  #manual-lightbox [data-close] {margin-inline-start:auto; font-size:1.9rem}
+  #manual-lightbox button:disabled {opacity:.45; cursor:default}
+  #manual-lightbox :focus-visible {outline:2px solid white; outline-offset:-3px}
+  #manual-lightbox button:enabled:active {background:#526175}
+  @media(hover:hover) and (pointer:fine) {
+    #manual-lightbox button:enabled:hover {background:#455975}
+  }
+  #manual-lightbox .picture-scroll {overflow:auto; overscroll-behavior:contain; background:#101923}
+  #manual-lightbox .picture-surface {display:grid; place-items:center; width:max-content; min-width:100%; min-height:100%}
+  #manual-lightbox img {display:block; max-width:none; max-height:none; height:auto; margin:0; border:0; border-radius:0}
+}
+@media print {#manual-lightbox {display:none}}

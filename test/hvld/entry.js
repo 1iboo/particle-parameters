@@ -14,8 +14,7 @@
     es:["Fuente de alta tensión Mingsen (HVLD)","Tensión de consigna: 0–22 kV. Consulte los códigos de fallo.","Abrir el manual (chino)"],
     it:["Alimentatore ad alta tensione Mingsen (HVLD)","Tensione impostata: 0–22 kV. Ricerca per codice di guasto.","Apri il manuale (cinese)"]
   };
-  const update=()=>{const s=labels[document.documentElement.lang.split("-")[0]]||labels.en;
+  window.renderPowerEntry=code=>{const s=labels[code]||labels.en;
     ["h2","p","a"].forEach((tag,i)=>card.querySelector(tag).textContent=s[i]);};
-  update();grid.append(card);
-  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  grid.append(card);
 })();

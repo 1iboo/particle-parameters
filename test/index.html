@@ -558,13 +558,15 @@
       html:not(:lang(zh)) .site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
   </style>
-  <link rel="stylesheet" href="field-ui.css?v=1">
+  <link rel="stylesheet" href="field-ui.css?v=nav-20261221">
   <link rel="stylesheet" href="kvm-support.css">
   <link rel="stylesheet" href="guides/guide.css?v=guide-grid3-balanced">
 <link rel="stylesheet" href="manual.css">
   <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="search.css">
-<link rel="stylesheet" href="inside.css"></head>
+<link rel="stylesheet" href="inside.css?v=nav-20261221">
+<link rel="stylesheet" href="issues.css?v=nav-20261221">
+<link rel="stylesheet" href="lightbox.css?v=nav-20261221"></head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" data-view-link="home" aria-label="返回首页">
@@ -708,6 +710,7 @@
           <span class="workflow-card-index">01</span>
           <h2 data-workflow-i18n="supportPermissionTitle">权限确认失败</h2>
           <p data-workflow-i18n="supportPermissionCopy">核对设备编号和相机 SN，记录离线软件版本和错误提示，再联系技术支持。</p>
+          <a class="workflow-card-link" href="#support-access"></a>
         </article>
         <article class="workflow-card">
           <span class="workflow-card-index">02</span>
@@ -728,6 +731,16 @@
       </div>
     </section>
 
+    <section id="support-access" class="view issue-detail" data-view="support-access" hidden>
+      <h1 data-workflow-i18n="supportPermissionTitle"></h1>
+      <ol></ol>
+    </section>
+    <section id="support-timeout" class="view issue-detail" data-view="support-timeout" hidden>
+      <h1></h1><p></p><ol></ol>
+    </section>
+    <section id="support-mysql" class="view issue-detail" data-view="support-mysql" hidden>
+      <h1></h1><p></p><ol></ol>
+    </section>
     <section id="support-kvm" class="view" data-view="support-kvm" aria-labelledby="kvm-title" hidden>
       <a class="field-back" href="#support"></a>
       <p class="workflow-kicker" data-kvm="category"></p>
@@ -853,16 +866,16 @@
 
   <script src="registration-parameters.js"></script>
   <script src="advanced-parameters.js"></script>
-  <script src="workflow-prototype.js?v=field-1"></script>
-  <script src="hvld/entry.js"></script>
-  <script src="mysql-support.js"></script>
+  <script src="workflow-prototype.js?v=nav-20261221"></script>
+  <script src="hvld/entry.js?v=nav-20261221"></script>
+  <script src="mysql-support.js?v=nav-20261221"></script>
   <script src="kvm-support.js"></script>
   <script src="drive-diagnostics-data.js"></script>
   <script src="plc-manuals.js"></script>
   <script src="guides/topics.js?v=guide-grid3"></script>
   <script src="guides/procedures.js?v=guide-grid3"></script>
   <script src="guides/source-notes.js?v=guide-grid3"></script>
-  <script src="guides/guide.js?v=guide-grid3"></script>
+  <script src="guides/guide.js?v=nav-20261221"></script>
   <script>
     const versions = {
   "zh": {
@@ -2722,7 +2735,7 @@
     };
     const parents = {directory:"home", support:"home", plc:"home", parameters:"directory", media:"directory", dl:"directory", defect:"directory", "drive-manuals":"plc"};
     Object.assign(parents,window.fieldGuides.parents);
-    parents["support-kvm"] = "support";
+    for (const id of ["support-kvm","support-access","support-timeout","support-mysql"]) parents[id]="support";
     const readingStops = new Map();
     let shownView = null, traversing = false;
     // Record before the browser follows a fragment (and before it scrolls to it).
@@ -2765,7 +2778,7 @@
               : current === "defect" ? `${(window.advancedPageTitles && window.advancedPageTitles[select.value]?.defect) || "Defect Detection Parameters"} | ${site.brand}`
                 : site.homeDocTitle;
 
-      if(current==="methods" || current.startsWith("guide-") || current==="support-kvm") document.title=document.getElementById(current).querySelector("h1").textContent+" | "+site.brand;
+      if(current==="methods" || current.startsWith("guide-") || current.startsWith("support-")) document.title=document.getElementById(current).querySelector("h1").textContent+" | "+site.brand;
 
       if (shownView !== current) {
         const old = shownView;
@@ -2846,6 +2859,8 @@
       });
       tbody.replaceChildren(fragment);
       if (typeof window.renderWorkflowLanguage === "function") window.renderWorkflowLanguage(code);
+      window.renderMysqlLanguage(code);
+      window.renderPowerEntry(code);
       if (typeof window.renderKvmLanguage === "function") window.renderKvmLanguage(code);
       if (typeof window.renderPlcLanguage === "function") window.renderPlcLanguage(code);
       Object.entries(siteElements).forEach(([key, element]) => {
@@ -2878,9 +2893,12 @@
     if (savedLanguage && versions[savedLanguage]) { select.value = savedLanguage; }
     renderLanguage(select.value);
   </script>
-  <script src="manual.js"></script>
-<script src="search-data.js"></script>
-<script src="search.js"></script>
-<script src="inside.js"></script>
+  <script src="manual.js?v=nav-20261221"></script>
+<script src="search-data.js?v=nav-20261221"></script>
+<script src="search.js?v=nav-20261221"></script>
+<script src="inside.js?v=nav-20261221"></script>
+<script src="compact.js?v=nav-20261221"></script>
+<script src="trail.js?v=nav-20261221"></script>
+<script src="lightbox.js?v=nav-20261221"></script>
 </body>
 </html>

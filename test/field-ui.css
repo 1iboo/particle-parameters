@@ -47,7 +47,7 @@
   .registration-layout>*,.workflow-heading>*,.manual-search-heading>*,.manual-library-heading>* {min-width:0;max-width:100%}
   .plc-view :is(.primary-button,.plc-back-link,.manual-count,.plc-version-warning strong) {white-space:normal;max-width:100%}
   .view :is(.manual-search-controls,.workflow-heading,.manual-search-field) {min-width:0}
-  .workflow-card .timeout-gallery:has(a:nth-child(2)) {
+  #support-timeout .timeout-gallery:has(a:nth-child(2)) {
     flex-wrap:nowrap;min-inline-size:0;max-inline-size:100%;overflow-x:auto;
     scroll-snap-type:x proximity;overscroll-behavior-x:contain;gap:.65rem;padding:.2rem .15rem .55rem;
   }

@@ -1,4 +1,5 @@
-/* Standalone high-voltage chapter. Do not style the preview or search dialog. */
+@import url("independent.css");
+/* Standalone high-voltage chapter. */
 @media screen {
   body {
     --red:#b71220; --ink:#182538; --copy:#344256; --muted:#536275;
@@ -11,22 +12,20 @@
   body>header .mast, body>.chapter, body>main {
     width:min(calc(100% - var(--gutter) * 2),1120px);max-width:none;margin-inline:auto;padding-inline:0;
   }
-  body>header .mast {display:flex;flex-wrap:wrap;gap:0 clamp(10px,1.6vw,24px);min-height:64px;padding-block:6px}
+  body>header .mast {display:flex;flex-wrap:wrap;gap:0 clamp(10px,1.6vw,24px);min-height:64px;padding-block:max(6px,env(safe-area-inset-top)) 6px}
   .mast .mast-brand {order:0;display:flex;align-items:center;gap:14px;min-height:44px;min-width:0}
   .mast .mast-brand img {width:clamp(108px,14vw,154px);height:auto}
   .mast .mast-brand span {color:var(--ink);font-size:.95rem;font-weight:650;line-height:1.45;border-color:var(--line)}
-  .mast>a:not(.mast-brand) {order:1;margin-inline-start:auto;display:inline-flex;align-items:center;
-    min-height:44px;padding:4px 8px;color:var(--copy);font-size:.94rem;font-weight:600;line-height:1.4}
-  .mast .find-tools {order:2;float:none;margin:0}
+  .mast .find-tools {order:2;float:none;margin:0 0 0 auto}
   .mast a:focus-visible,main>nav a:focus-visible,main summary:focus-visible,.file-actions>:focus-visible,#faults .field-search>:focus-visible {
     outline:3px solid var(--red);outline-offset:2px;
   }
-  body>.chapter {padding-block:clamp(24px,4vw,46px) 0}
+  body>.chapter {padding-block:10px 0}
   .chapter small {color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em}
   .chapter h1 {color:var(--ink);margin:.25rem 0 .3rem;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;letter-spacing:-.02em}
   .chapter p {margin:0;color:var(--muted);font-size:1rem}
   body>main {padding-block:clamp(16px,2.4vw,26px) max(3rem,env(safe-area-inset-bottom,0px))}
-  main>nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
+  main>nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;grid-auto-rows:1fr;
     padding:4px;margin:0 0 clamp(16px,2vw,24px);border:1px solid var(--line);border-radius:12px;background:white}
   main>nav a {display:grid;place-items:center;min-width:0;min-height:44px;padding:.4rem .3rem;
     border:0;border-radius:8px;background:transparent;color:var(--copy);font-weight:600;line-height:1.4;overflow-wrap:anywhere;
@@ -87,16 +86,30 @@
 }
 @media screen and (max-width:760px) {
   main>nav {grid-template-columns:repeat(6,minmax(0,1fr))}
-  main>nav>a {grid-column:span 2}
+  main>nav>a {grid-column:span 2;font-size:.92rem;padding-inline:2px;text-wrap:balance}
   main>nav>a:nth-child(n+4),main>nav>a:last-child:nth-child(odd) {grid-column:span 3}
 }
-@media screen and (max-width:680px) {
+@media screen and (max-width:980px) {
   .mast .mast-brand {flex-direction:row;align-items:center;gap:0}
   .mast .mast-brand span {position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
   body>header .mast {min-height:56px;gap:4px}
-  .mast>a:not(.mast-brand) {padding-inline:.35rem;font-size:.9rem}
+  .mast .mast-brand img {max-width:32vw}
 }
 @media screen and (max-width:500px) {
+  /* Give longer translations a half row rather than splitting words mid-syllable. */
+  main>nav[lang]:not(:lang(zh))>a:nth-child(n) {grid-column:span 3}
+  main>nav[lang]:not(:lang(zh))>a:last-child {grid-column:1/-1}
   #originals .downloads li {align-items:flex-start;flex-direction:column}
   #originals .file-actions {align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #originals .file-actions :is(a,button) {padding-inline:.25rem;font-size:.93rem;overflow-wrap:anywhere}
+  .page-controls {justify-content:space-between;width:100%;gap:3px}
+  #office-preview .page-controls :is(button,select) {padding-inline:.3rem}
+  #office-preview .viewer-head {flex-wrap:nowrap;gap:8px}
+  #office-preview .viewer-head h2 {font-size:1rem;line-height:1.25}
+  #preview-close {flex:none}
+}
+@media screen and (max-height:480px) {
+  #office-preview .viewer-head small {display:none}
+  #office-preview .viewer-head h2 {font-size:1rem}
+  #office-preview .viewer-tools,#office-preview .viewer-head {padding-block:3px}
 }

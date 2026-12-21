@@ -42,25 +42,10 @@
   empty.hidden=true;sub.after(empty);
   let strings;
 
-  const clean=s=>s.normalize('NFKD').toLowerCase().replace(/[\s._\p{M}-]+/gu,'');
-  function doFilter(){
-    const key=clean(filter.value);
-    for (const c of cards) c.hidden=!clean(text(c)).includes(key);
-    empty.hidden=cards.some(c=>!c.hidden);
-  }
-  filter.addEventListener('input',doFilter);
   function link(e){
     const a=el('a','item-link');a.href=e.url;
     a.append(el('span','',e.name));
     a.insertAdjacentHTML('beforeend',icon('arrow'));
-    if(e.target)a.addEventListener('click',event=>{
-      if(event.metaKey||event.ctrlKey||event.shiftKey)return;
-      if(e.url==='#support'){filter.value='';doFilter()}
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      const detail=$('details',e.target); if(detail)detail.open=true;
-      e.target.scrollIntoView({block:detail?'start':'center',behavior:'instant'});
-      e.target.classList.add('located');
-    }))});
     return a;
   }
   window.addEventListener('hashchange',()=>all('.located').forEach(n=>n.classList.remove('located')));
@@ -82,11 +67,11 @@
     query.placeholder=({zh:strings[0],en:'Search the manual',fr:'Rechercher',it:'Cerca nel manuale',es:'Buscar en el manual',ru:'Поиск по руководству',tr:'Kılavuzda ara'})[field.value];
     query.setAttribute('aria-label',strings[0]);
     filter.placeholder=strings[7];filter.setAttribute('aria-label',strings[7]);
-    empty.textContent=strings[5];contents();doFilter();
+    empty.textContent=strings[5];contents();
 
     const issues=cards.map(c=>{
-      const a=$(':scope > .workflow-card-link',c),detail=$('details',c);
-      return {name:text($('h2',c)),url:detail||!a?'#support':a.getAttribute('href'),target:detail||!a?c:null};
+      const a=$(':scope > a',c);
+      return {name:text($('h2',c)),url:a?.getAttribute('href')||'#support'};
     });
     const guides=tags.map(a=>({name:text(a),url:a.getAttribute('href')}));
     picks.replaceChildren();

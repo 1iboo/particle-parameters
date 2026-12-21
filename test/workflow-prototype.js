@@ -178,17 +178,21 @@
       card.className = "workflow-card";
       card.dataset.timeoutGuide = "";
       card.style.gridColumn = "1 / -1";
-      card.innerHTML = '<span class="workflow-card-index">05</span><h2></h2><p></p><details><summary class="workflow-card-link" style="cursor:pointer"></summary><ol></ol></details>';
+      card.innerHTML = '<span class="workflow-card-index">05</span><h2></h2><p></p><a class="workflow-card-link" href="#support-timeout"></a>';
       grid.appendChild(card);
     }
     const [title, lead, action, ...steps] = timeoutGuide[code] || timeoutGuide.zh;
     card.querySelector("h2").textContent = title;
     card.querySelector("p").textContent = lead;
-    card.querySelector("summary").textContent = action;
+    card.querySelector("a").textContent = action;
+    const article = document.getElementById("support-timeout");
+    article.querySelector("h1").textContent = title;
+    article.querySelector("p").textContent = lead;
+    grid.querySelector('a[href="#support-access"]').textContent = action;
     const photos = [[1,2],[3,4],[5],[6,7],[8],[]];
     const zoom = ({zh:"查看原图", en:"Open full-size image", fr:"Agrandir l’image", ru:"Открыть оригинал", tr:"Tam boyutta aç", es:"Ampliar imagen", it:"Apri a grandezza naturale"})[code] || "Open full-size image";
     trackObserver?.disconnect();
-    card.querySelector("ol").replaceChildren(...steps.map((step, index) => {
+    article.querySelector("ol").replaceChildren(...steps.map((step, index) => {
       const [heading, body] = step.split("｜");
       const li = document.createElement("li");
       const label = document.createElement("strong");
@@ -252,8 +256,20 @@
     }));
   };
   let code = "zh";
+  const access = {
+    zh:["核对设备编号和相机 SN。","记录离线软件版本和完整错误提示。","将以上信息提供给技术支持。"],
+    en:["Verify the machine ID and camera serial number.","Record the offline software version and the full error message.","Send these details to technical support."],
+    fr:["Vérifiez le numéro de la machine et le numéro de série de la caméra.","Notez la version du logiciel hors ligne et le message d’erreur complet.","Transmettez ces informations au support technique."],
+    ru:["Проверьте номер машины и серийный номер камеры.","Запишите версию автономного ПО и полный текст ошибки.","Передайте эти данные в службу технической поддержки."],
+    tr:["Makine numarasını ve kameranın seri numarasını doğrulayın.","Çevrimdışı yazılımın sürümünü ve hata mesajının tamamını kaydedin.","Bu bilgileri teknik destek ekibine iletin."],
+    it:["Verificare il numero della macchina e il numero di serie della telecamera.","Annotare la versione del software offline e il messaggio di errore completo.","Inviare questi dati all’assistenza tecnica."],
+    es:["Compruebe el número del equipo y el número de serie de la cámara.","Anote la versión del software sin conexión y el mensaje de error completo.","Envíe estos datos al servicio técnico."]
+  };
   window.renderWorkflowLanguage = lang => {
     code = translations[lang] ? lang : "zh";
+    document.querySelector("#support-access ol").replaceChildren(...access[code].map(text=>{
+      const step=document.createElement("li");step.textContent=text;return step;
+    }));
     renderTimeoutGuide(code);
     document.querySelectorAll("[data-workflow-i18n]").forEach(el => {
       const value = translations[code][el.dataset.workflowI18n];

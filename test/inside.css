@@ -1,4 +1,22 @@
 @media screen{
+  /* Keep search and the language picker available without pushing translated
+     navigation onto a second or third row of the header. */
+  .site-header :is(a,button,select){touch-action:manipulation}
+  .site-header .site-language-control select{font-size:max(1rem,16px)}
+  @media(min-width:761px){
+    .site-header .site-nav{flex-wrap:nowrap}
+    html:not(:lang(zh)) .site-header .site-nav a{
+      min-width:auto;max-width:25%;padding-inline:2px;font-size:.94rem;
+      overflow-wrap:break-word;text-wrap:balance;hyphens:auto
+    }
+  }
+  @media(min-width:1021px){
+    html:not(:lang(zh)) .site-header{flex-wrap:nowrap}
+    html:not(:lang(zh)) .site-actions{flex-wrap:nowrap;min-width:0;gap:14px}
+    html:not(:lang(zh)) .site-header .site-nav{min-width:0;gap:8px;justify-content:center;flex:1}
+    html:not(:lang(zh)) .site-actions>.find-trigger{margin:0}
+    html:not(:lang(zh)) .site-actions>.find-trigger span{display:none}
+  }
   /* The same type scale and action colour across the reading surfaces. */
   .site-main .view:not(#home) {color:var(--navy);overflow-wrap:anywhere}
   .site-main .view:not(#home) :is(.section-copy,.workflow-lead){
@@ -22,7 +40,7 @@
     border-bottom:1px solid #d7dfea;overflow-x:auto;overscroll-behavior-inline:contain;
   }
   .ref-modules a{
-    display:flex;align-items:center;justify-content:center;flex:none;min-height:48px;
+    display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:48px;
     padding:8px 4px 11px;color:#46566c;font:550 1.04rem/1.4 system-ui,sans-serif;
     border-bottom:3px solid transparent;text-decoration:none;white-space:nowrap;
   }
@@ -54,7 +72,8 @@
   .site-main .reference .table-meta{padding:12px 18px;color:var(--muted);font-size:.92rem;background:white;border-bottom:1px solid var(--border)}
   .site-main .reference .table-meta strong{font-weight:550;color:#44556b}
   .site-main .reference .table-shell table{table-layout:fixed;width:100%}
-  .site-main .reference .table-shell :is(th,td){overflow-wrap:anywhere;line-height:1.65}
+  /* The fixed-width range column must wrap in landscape and in longer locales. */
+  .site-main .reference .table-shell :is(th,td){white-space:normal;overflow-wrap:anywhere;line-height:1.65}
   .site-main .reference .table-shell tr.located,.site-main .reference .table-shell tr:focus{outline:2px solid #ce8e48;outline-offset:-2px}
   @media(min-width:761px){
     .site-main .reference .table-shell table :is(td,th){padding:13px 17px;border:0;border-bottom:1px solid #e6ebf1;font-size:.965rem;color:#394a60}
@@ -63,7 +82,7 @@
     .site-main .reference .table-shell table tbody tr:last-child td{border-bottom:0}
     .site-main .reference .table-shell table td:first-child{font-weight:650;color:var(--navy)}
     .site-main .reference .table-shell table tr>:first-child{width:24%}
-    .site-main .reference .table-shell table tr>:nth-child(2):not(:last-child){width:19%;font-variant-numeric:tabular-nums}
+    .site-main .reference .table-shell table tr>:nth-child(2):not(:last-child){width:21%;font-variant-numeric:tabular-nums}
     .site-main .reference .table-shell #registration-module-rows tr td:first-child{width:33%}
   }
 
@@ -98,7 +117,7 @@
     font:550 .95rem/1.4 system-ui,sans-serif;padding:6px 14px;cursor:pointer;
     background:transparent;border:1px solid transparent;border-radius:10px;color:#43566e;overflow-wrap:anywhere
   }
-  #support .issue-tabs small{font-size:.8rem;font-variant-numeric:tabular-nums}
+  #support .issue-tabs small{flex:none;font-size:.8rem;font-variant-numeric:tabular-nums}
   #support .issue-tabs [aria-pressed=true]{background:#243951;color:white}
   #support .workflow-card>details[open]{background:#f6f8fb;border-radius:10px;padding:1.1rem}
   #support .workflow-card>details[open] li{padding:.5rem .25rem;margin:0;line-height:1.75}
@@ -154,6 +173,8 @@
     .site-main .reference .table-shell table tbody tr:hover{background:#f6f9fc}
   }
   @media(max-width:1020px){
+    #support .issue-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
+    #support .issue-tabs button{padding:5px 7px;text-wrap:balance;hyphens:auto}
     .ref-modules .ref-short{display:inline}
     .ref-modules .ref-full{display:none}
     #drive-manuals .diagnostic-priority{grid-template-columns:minmax(0,1fr)}
@@ -162,20 +183,35 @@
     #drive-manuals .manual-search-query{grid-column:1/-1}
   }
   @media(max-width:760px){
-    html:not(:lang(zh)) .site-header .site-nav{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:0 10px}
-    html:not(:lang(zh)) .site-header .site-nav a{flex:0 1 auto;width:auto;max-width:100%;min-width:min-content;padding-inline:2px;overflow-wrap:normal;hyphens:auto}
+    html:lang(zh) .site-header .site-nav a{min-width:44px}
+    html:not(:lang(zh)) .site-header{padding-block:calc(6px + env(safe-area-inset-top)) 6px;min-height:56px}
+    html:not(:lang(zh)) .site-header .site-menu{
+      display:grid;place-items:center;order:2;width:44px;height:44px;padding:0;
+      border:0;border-radius:9px;color:var(--navy);background:transparent;cursor:pointer
+    }
+    html:not(:lang(zh)) .site-header .site-menu:is([aria-expanded=true],:active){color:var(--red);background:var(--alternate)}
+    html:not(:lang(zh)) .site-menu[aria-expanded=false]+.site-nav{display:none}
+    html:not(:lang(zh)) .site-header .site-nav{
+      display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--border)
+    }
+    html:not(:lang(zh)) .site-header .site-nav a{
+      padding:8px;justify-content:start;text-align:left;font-size:1rem;hyphens:auto
+    }
+    html:not(:lang(zh)) .site-header .site-nav a[aria-current]{background:var(--alternate)}
+    html:not(:lang(zh)) .site-header .site-nav a[aria-current]::after{display:none}
     #plc .plc-entry-grid{grid-template-columns:minmax(0,1fr);gap:12px}
     .site-main .reference .table-meta{background:none;padding:4px 1px 10px;border:0}
     .site-main .reference .table-shell{overflow:visible;border:none;box-shadow:none;background:none}
     .site-main .reference .table-shell table tr{border:1px solid var(--border);border-radius:12px;background:#fff}
     .site-main .reference .table-shell table tr td:last-child{font-size:.97rem}
-    .site-main .reference .ref-modules{margin-bottom:1.15rem;gap:18px}
-    .site-main .ref-modules a{min-height:44px;font-size:.96rem;padding:6px 0 9px}
-    .site-main .reference .ref-modules{justify-content:space-between;gap:8px}
-    .site-main .ref-modules a{font-size:clamp(.88rem,4vw,1rem)}
+    .site-main .reference .ref-modules{margin-bottom:1.15rem;justify-content:space-between;gap:4px}
+    .site-main .ref-modules a{min-height:44px;padding:6px 0 9px;font-size:clamp(.88rem,4vw,1rem)}
     @media(max-width:350px){
       html:lang(zh) .site-header .site-nav a{font-size:.825rem}
-      .site-main .ref-modules a{font-size:.835rem}
+      html:lang(zh) #support .issue-tabs button{font-size:.84rem}
+      .site-main .ref-modules a{font-size:.82rem}
+      .site-header .brand img{width:clamp(70px,28vw,97px)}
+      .site-header{gap:2px;padding-inline:max(env(safe-area-inset-left),12px) max(env(safe-area-inset-right),12px)}
     }
     .site-main .reference .app-header{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:14px}
     .site-main .ref-filter{width:100%}
@@ -187,10 +223,20 @@
     .site-main .guide-steps>li::before{position:static;float:left;margin:0 .75rem .6rem 0;width:31px;height:31px}
     .site-main .guide-steps p{clear:both}
     #support .issue-tabs{gap:4px}
-    html:lang(zh) #support .issue-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-    html:lang(zh) #support .issue-tabs button{padding-inline:2px;flex-wrap:wrap}
+    html:lang(zh) #support .issue-tabs button{padding-inline:2px}
     #support .issue-tabs button{padding:5px 9px;font-size:.92rem;background:white;border-color:var(--border);gap:4px}
     #support .issue-tabs [aria-pressed=true]{background:#243951}
+    @media(max-width:540px){
+      html:not(:lang(zh)) #support .issue-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    /* A wrapped issue title belongs alongside its number, not under it. */
+    #support .workflow-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+    #support .workflow-card-index{margin:0;grid-area:1/1}
+    #support .workflow-card>h2{grid-area:1/2;align-self:center}
+    #support .workflow-card>p{grid-area:2/1/3/-1;margin:4px 0 0}
+    #support .workflow-card>a:only-of-type,#support .workflow-card:has(a+a)>a:is(:first-of-type,:last-of-type){
+      grid-column:1/-1;grid-row:auto;justify-self:start;text-align:left;justify-content:start
+    }
     #support .workflow-card>details[open]{padding:12px}
     #plc .plc-entry-grid .plc-entry-card,#plc .plc-entry-grid .guide-action,#plc .plc-guide-card{padding:16px;gap:10px}
     #plc .plc-entry-grid .guide-action{flex-direction:row;align-items:center;font-size:1rem}
@@ -201,3 +247,4 @@
     #drive-manuals .diagnostic-examples{gap:6px;flex-wrap:wrap}
   }
 }
+.site-menu{display:none}
