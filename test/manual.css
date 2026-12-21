@@ -120,7 +120,12 @@ body {font-family:inherit;line-height:1.55}
 #support .workflow-card>.guide-action{width:auto}
 #support .workflow-card:has(a+a)>a:first-of-type{grid-row:1}
 #support .workflow-card:has(a+a)>a:last-of-type{grid-row:2}
-#support .workflow-card:has(a+a)>a{min-height:34px}
+/* Keep the description next to the heading when either action wraps. */
+#support .workflow-card:has(>a+a)>h2{align-self:end}
+#support .workflow-card:has(>a+a)>p{align-self:start}
+@media (min-width:761px) and (pointer:fine){
+  #support .workflow-card:has(>a+a)>a:is(.workflow-card-link,.guide-action){min-height:24px;line-height:1.45}
+}
 #support-kvm {max-width:54rem;padding-inline:var(--gutter);padding-top:18px}
 #support-kvm .workflow-kicker{margin-top:.5rem}
 #support-kvm h2{font-size:1.23rem}
