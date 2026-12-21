@@ -69,6 +69,7 @@
     const {rows,plc}=data.locales[language];
     const main=rows.map((r,i)=>{
       const item={...r,id:String(i),alias:[r.alias,data.locales.zh.rows[i].name,data.locales.en.rows[i].name].join(' ')};
+      if(r.url==='#plc')item.group=plc;
       if(r.url==='#drive-manuals'&&!r.selector){
         item.body='Rexroth IndraDrive · MPx-02 / MPx-03 / HMV · MPx-16 / MPx-17 / MPx-18';
       }

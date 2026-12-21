@@ -15,13 +15,13 @@
     return s;
   }
   const groups={
-    zh:['全部','软件与通信','相机与图像','检测超时','PLC','高压检漏'],
-    en:['All','Software & connections','Cameras & imaging','Inspection timeouts','PLC','HVLD'],
-    fr:['Tous','Logiciels et connexion','Caméras et images','Délais dépassés','PLC','HVLD'],
-    es:['Todo','Software y conexión','Cámaras e imágenes','Tiempo de espera','PLC','HVLD'],
-    it:['Tutti','Software e connessioni','Telecamere e immagini','Timeout di ispezione','PLC','HVLD'],
-    tr:['Tümü','Yazılım ve bağlantı','Kamera ve görüntü','Kontrol zaman aşımı','PLC','HVLD'],
-    ru:['Все','ПО и связь','Камеры и изображения','Тайм-ауты контроля','ПЛК','HVLD']
+    zh:['全部','软件与通信','相机与图像','检测超时','高压检漏'],
+    en:['All','Software & connections','Cameras & imaging','Inspection timeouts','HVLD'],
+    fr:['Tous','Logiciels et connexion','Caméras et images','Délais dépassés','HVLD'],
+    es:['Todo','Software y conexión','Cámaras e imágenes','Tiempo de espera','HVLD'],
+    it:['Tutti','Software e connessioni','Telecamere e immagini','Timeout di ispezione','HVLD'],
+    tr:['Tümü','Yazılım ve bağlantı','Kamera ve görüntü','Kontrol zaman aşımı','HVLD'],
+    ru:['Все','ПО и связь','Камеры и изображения','Тайм-ауты контроля','HVLD']
   };
 
   const title=id=>$('#nav-'+id).textContent;
@@ -151,8 +151,7 @@
   function category(card){
     if(card.matches('[data-timeout-guide],.kvm-entry'))return 3;
     if($('[data-workflow-i18n="supportCameraTitle"]',card))return 2;
-    if($('a[href="#plc"]',card))return 4;
-    if($('a[href^="hvld/"]',card))return 5;
+    if($('a[href^="hvld/"]',card))return 4;
     return 1;
   }
   const empty=$('.no-issues',support);
@@ -180,8 +179,9 @@
   }
   lookup.addEventListener('input',()=>apply(0,lookup.value));
   window.issueList={
-    read:()=>({category:selected,query:lookup.value}),
-    restore:state=>apply(state.category,state.query)
+    read:()=>({tab:selected,query:lookup.value}),
+    // Older history entries used 4 for PLC and 5 for HVLD.
+    restore:state=>apply(state.tab??[0,1,2,3,0,4][state.category]??0,state.query)
   };
   function render(){
     moduleViews.forEach(update=>update());

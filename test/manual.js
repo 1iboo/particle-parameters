@@ -36,6 +36,7 @@
     $('i',a).innerHTML=icon('arrow');
   }
   const cards=all('.workflow-card',support), tags=all('.guide-card',$('#guides-contents'));
+  cards.forEach((card,i)=>$('.workflow-card-index',card).textContent=String(i+1).padStart(2,'0'));
   const sub=$('.workflow-heading',support);
   sub.insertAdjacentHTML('beforeend',input());
   const filter=$('input',sub),empty=el('p','no-issues');
@@ -69,13 +70,15 @@
     filter.placeholder=strings[7];filter.setAttribute('aria-label',strings[7]);
     empty.textContent=strings[5];contents();
 
-    const issues=cards.map(c=>{
+    const issues=new Map(cards.map(c=>{
       const a=$(':scope > a',c);
-      return {name:text($('h2',c)),url:a?.getAttribute('href')||'#support'};
-    });
+      const url=a?.getAttribute('href')||'#support';
+      return [url.replace('hvld/index.html','hvld/'),{name:text($('h2',c)),url}];
+    }));
+    const featured=['#support-kvm','#support-timeout','#support-mysql','hvld/'].map(url=>issues.get(url)).filter(Boolean);
     const guides=tags.map(a=>({name:text(a),url:a.getAttribute('href')}));
     picks.replaceChildren();
-    for(const [label,url,items] of [[strings[1],'#support',[issues[7],issues[4],issues[6],issues[5]]],
+    for(const [label,url,items] of [[strings[1],'#support',featured],
       [strings[2],'#methods',guides.slice(0,4)]]){
       const column=el('section'),head=el('div','pick-head'),a=el('a','',strings[3]);
       a.href=url;a.insertAdjacentHTML('beforeend',icon('arrow'));
