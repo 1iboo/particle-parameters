@@ -60,13 +60,24 @@
     font-weight:400;text-align:left;line-height:1.5;white-space:normal;
     color:#192535;overflow-wrap:anywhere;touch-action:manipulation;
   }
-  .find-hit+.find-hit{border-top:1px solid #edf0f4}
+  :is(.find-hit,.find-topic)+:is(.find-hit,.find-topic){border-top:1px solid #edf0f4}
+  :is(#manual-search,.matches) .find-related{
+    margin:-6px 12px 8px;padding:0;border:none;background:none;box-shadow:none;
+  }
+  :is(#manual-search,.matches) .find-related summary{
+    display:list-item;min-height:44px;box-sizing:border-box;padding:10px 2px;
+    color:#a8111e;font:600 .9rem/1.6 system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere;
+  }
+  :is(#manual-search,.matches) .find-related a.find-hit{
+    min-height:44px;padding:8px 12px;border-inline-start:2px solid #e0e5ed;border-radius:0 8px 8px 0;
+  }
+  .find-related .find-name{font-size:.96rem;font-weight:550}
   .find-hit small{font-size:.81rem;color:#5c6a7d}
   .find-name{font-size:1.06rem;font-weight:650}
   .find-snippet{font-size:.925rem;color:#495b71;line-height:1.55}
   .find-hit mark{background:#ffebdf;color:#99212a;border-radius:2px}
   #manual-search .find-more,.matches .find-more{display:flex;width:100%;margin-top:6px;background:#f2f5f9}
-  .find-trigger:focus-visible,#manual-search :is(a,button):focus-visible{outline:2px solid #1b609d}
+  .find-trigger:focus-visible,#manual-search :is(a,button,summary):focus-visible,.find-related summary:focus-visible{outline:2px solid #1b609d}
   :is(.find-trigger,#manual-search button,.find-more,.find-hit):active{background:#e6ecf6}
   @media(prefers-reduced-motion:no-preference){
     :is(.find-trigger,#manual-search button,.find-more):active{transform:scale(.97)}

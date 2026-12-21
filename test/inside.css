@@ -119,6 +119,12 @@
   }
   #support .issue-tabs small{flex:none;font-size:.8rem;font-variant-numeric:tabular-nums}
   #support .issue-tabs [aria-pressed=true]{background:#243951;color:white}
+  #support .access-checks summary{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;min-height:44px;color:var(--red);font-weight:650;cursor:pointer;list-style:none}
+  #support .access-checks summary::-webkit-details-marker{display:none}
+  #support .access-checks:not([open]) summary::after{content:'↓'}
+  #support .access-checks[open] summary{justify-content:flex-start}
+  #support .access-checks[open] ol{margin-block:0}
+  @media(max-width:760px){#support .access-checks summary{justify-content:flex-start}}
   #support .workflow-card>details[open]{background:#f6f8fb;border-radius:10px;padding:1.1rem}
   #support .workflow-card>details[open] li{padding:.5rem .25rem;margin:0;line-height:1.75}
   #support .workflow-card>details[open] li::marker{color:var(--red);font-weight:650}
@@ -184,6 +190,11 @@
   }
   @media(max-width:760px){
     html:lang(zh) .site-header .site-nav a{min-width:44px}
+    .site-header .plc-nav-detail{white-space:pre}
+    @media(max-width:375px){
+      html:lang(zh) .site-header .plc-nav-detail{display:none}
+      html:lang(zh) .site-header .site-nav a{flex:none}
+    }
     html:not(:lang(zh)) .site-header{padding-block:calc(6px + env(safe-area-inset-top)) 6px;min-height:56px}
     html:not(:lang(zh)) .site-header .site-menu{
       display:grid;place-items:center;order:2;width:44px;height:44px;padding:0;
@@ -236,8 +247,10 @@
     html:lang(zh) #support .issue-tabs button{padding-inline:2px}
     #support .issue-tabs button{padding:5px 9px;font-size:.92rem;background:white;border-color:var(--border);gap:4px}
     #support .issue-tabs [aria-pressed=true]{background:#243951}
+    /* Two columns leave space for translated labels and their counts. */
     @media(max-width:540px){
-      html:not(:lang(zh)) #support .issue-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #support .issue-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #support .issue-tabs button{min-height:44px;overflow-wrap:anywhere;touch-action:manipulation}
     }
     /* A wrapped issue title belongs alongside its number, not under it. */
     #support .workflow-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
@@ -248,6 +261,8 @@
       grid-column:1/-1;grid-row:auto;justify-self:start;text-align:left;justify-content:start
     }
     #support .workflow-card>details[open]{padding:12px}
+    #support .workflow-card>details,#support .workflow-card>details[open]{grid-column:1/-1;grid-row:auto;text-align:left}
+    #support .workflow-card>details summary{min-height:44px;touch-action:manipulation}
     #plc .plc-entry-grid .plc-entry-card,#plc .plc-entry-grid .guide-action,#plc .plc-guide-card{padding:16px;gap:10px}
     #plc .plc-entry-grid .guide-action{flex-direction:row;align-items:center;font-size:1rem}
     #plc .plc-entry-grid .guide-action::before{flex:none}

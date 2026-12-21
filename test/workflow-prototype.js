@@ -11,7 +11,7 @@
     "supportStartupTitle": "离线软件无法启动",
     "supportStartupCopy": "检查Release目录是否完整、x64依赖文件是否齐全，并记录错误提示。",
     "supportCameraTitle": "相机或图像异常",
-    "supportCameraCopy": "记录相机连接状态、SN、图像表现和发生时间，便于后续定位。"
+    "supportCameraCopy": undefined
   },
   "en": {
     "navSupport": "Troubleshooting",
@@ -23,7 +23,7 @@
     "supportStartupTitle": "Offline software will not start",
     "supportStartupCopy": "Check that the Release folder is complete, the x64 dependencies are present, and record the error.",
     "supportCameraTitle": "Camera or image issue",
-    "supportCameraCopy": "Record the connection state, SN, image symptoms, and time of occurrence."
+    "supportCameraCopy": undefined
   },
   "fr": {
     "navSupport": "Dépannage",
@@ -35,7 +35,7 @@
     "supportStartupTitle": "Le logiciel hors ligne ne démarre pas",
     "supportStartupCopy": "Vérifiez le dossier Release, les dépendances x64 et notez le message d’erreur.",
     "supportCameraTitle": "Anomalie caméra ou image",
-    "supportCameraCopy": "Notez la connexion, le SN, le symptôme d’image et l’heure du problème."
+    "supportCameraCopy": undefined
   },
   "ru": {
     "navSupport": "Устранение неполадок",
@@ -47,7 +47,7 @@
     "supportStartupTitle": "Автономное ПО не запускается",
     "supportStartupCopy": "Проверьте папку Release, зависимости x64 и запишите сообщение об ошибке.",
     "supportCameraTitle": "Ошибка камеры или изображения",
-    "supportCameraCopy": "Запишите состояние подключения, SN, проявление ошибки и время."
+    "supportCameraCopy": undefined
   },
   "tr": {
     "navSupport": "Sorun giderme",
@@ -59,7 +59,7 @@
     "supportStartupTitle": "Çevrimdışı yazılım başlamıyor",
     "supportStartupCopy": "Release klasörünü, x64 bağımlılıklarını kontrol edin ve hatayı kaydedin.",
     "supportCameraTitle": "Kamera veya görüntü sorunu",
-    "supportCameraCopy": "Bağlantı durumunu, SN’yi, görüntü belirtisini ve zamanı kaydedin."
+    "supportCameraCopy": undefined
   },
   "it": {
     "navSupport": "Risoluzione problemi",
@@ -71,7 +71,7 @@
     "supportStartupTitle": "Il software offline non si avvia",
     "supportStartupCopy": "Controlla la cartella Release, le dipendenze x64 e registra il messaggio di errore.",
     "supportCameraTitle": "Problema di telecamera o immagine",
-    "supportCameraCopy": "Registra connessione, SN, sintomo dell’immagine e ora del problema."
+    "supportCameraCopy": undefined
   },
   "es": {
     "navSupport": "Solución de problemas",
@@ -83,7 +83,7 @@
     "supportStartupTitle": "El software sin conexión no se inicia",
     "supportStartupCopy": "Comprueba la carpeta Release, las dependencias x64 y registra el mensaje de error.",
     "supportCameraTitle": "Problema de cámara o imagen",
-    "supportCameraCopy": "Registra la conexión, el SN, el síntoma de imagen y la hora del problema."
+    "supportCameraCopy": undefined
   }
 };
   const timeoutGuide = {
@@ -188,7 +188,7 @@
     const article = document.getElementById("support-timeout");
     article.querySelector("h1").textContent = title;
     article.querySelector("p").textContent = lead;
-    grid.querySelector('a[href="#support-access"]').textContent = action;
+    grid.querySelector('.access-checks summary').textContent = action;
     const photos = [[1,2],[3,4],[5],[6,7],[8],[]];
     const zoom = ({zh:"查看原图", en:"Open full-size image", fr:"Agrandir l’image", ru:"Открыть оригинал", tr:"Tam boyutta aç", es:"Ampliar imagen", it:"Apri a grandezza naturale"})[code] || "Open full-size image";
     trackObserver?.disconnect();
@@ -267,7 +267,8 @@
   };
   window.renderWorkflowLanguage = lang => {
     code = translations[lang] ? lang : "zh";
-    document.querySelector("#support-access ol").replaceChildren(...access[code].map(text=>{
+    // Search and saved links still use the standalone checklist.
+    for(const list of document.querySelectorAll("#support-access ol, .access-checks ol"))list.replaceChildren(...access[code].map(text=>{
       const step=document.createElement("li");step.textContent=text;return step;
     }));
     renderTimeoutGuide(code);
@@ -276,6 +277,6 @@
       if(value) el.textContent = value;
     });
   };
-  window.getWorkflowViewTitle = view => view === "support" ? translations[code].supportTitle : "";
+  window.getWorkflowViewTitle = view => view === "support" ? translations[code].navSupport : "";
   window.renderWorkflowLanguage("zh");
 })();

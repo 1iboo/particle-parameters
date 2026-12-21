@@ -86,14 +86,27 @@
   const sequence='Image sequence acquisition|Acquisition de séquences d’images|Получение серий изображений|Görüntü dizisi alma|Adquisición de secuencias de imágenes|Acquisizione di sequenze di immagini';
   const roi='Setting the inspection region|Définition de la zone d’inspection|Настройка области контроля|Kontrol bölgesi ayarı|Ajuste del área de inspección|Impostazione dell’area di ispezione';
   const errors='Common faults|Anomalies courantes|Частые неисправности|Sık karşılaşılan sorunlar|Fallos frecuentes|Anomalie comuni';
+  // The Chinese search index contains the original slide titles without subtitles.
+  const particleSubtitles={
+    10:'样品术语与文件路径|sample terminology and file paths|terminologie des échantillons et chemins des fichiers|термины для образцов и пути к файлам|numune terimleri ve dosya yolları|terminología de las muestras y rutas de archivos|terminologia dei campioni e percorsi dei file',
+    11:'各相机的保存模式|per-camera save modes|modes d’enregistrement par caméra|режимы сохранения для каждой камеры|kamera başına kayıt modları|modos de guardado por cámara|modalità di salvataggio per telecamera',
+    13:'位置与大小|position and size|position et dimensions|положение и размер|konum ve boyut|posición y tamaño|posizione e dimensioni',
+    14:'常见错误示例|common mistakes|exemples d’erreurs fréquentes|типичные ошибки|sık yapılan hatalar|errores habituales|errori comuni',
+    15:'查看运行日志|checking the log|consultation du journal|просмотр журнала работы|çalışma günlüğünü inceleme|consulta del registro|consultazione del registro',
+    16:'识别错误类型|identifying error types|identification des types d’erreur|определение типа ошибки|hata türlerini belirleme|identificación de tipos de error|identificazione dei tipi di errore'
+  };
+  const withSubtitle=(base,slide)=>{
+    const [, ...details]=particleSubtitles[slide].split('|');
+    return base.split('|').map((title,i)=>title+(codes[i]==='fr'?' : ':': ')+details[i]).join('|');
+  };
   group('particle',particle,[particle, contents,
     'Vial spinning and rapid stopping to create relative motion|Rotation et arrêt rapide du flacon pour créer un mouvement relatif|Вращение и резкая остановка флакона для создания относительного движения|Bağıl hareket için flakonu döndürme ve hızla durdurma|Giro y parada rápida del vial para generar movimiento relativo|Rotazione e arresto rapido del flaconcino per creare moto relativo',
     'How the software identifies particles|Critères de détection du logiciel|Как программа выявляет частицы|Yazılımın parçacık tespit yöntemi|Cómo identifica el software las partículas|Come il software identifica le particelle',
     topics[1],focus,focus,
     'How machine settings affect particle inspection|Influence des réglages de la machine sur le contrôle des particules|Влияние параметров машины на контроль частиц|Makine ayarlarının parçacık kontrolüne etkisi|Efecto de los ajustes de la máquina en la inspección de partículas|Influenza dei parametri della macchina sull’ispezione particellare',
-    topics[3],sequence,sequence,
+    topics[3],withSubtitle(sequence,10),withSubtitle(sequence,11),
     'External parameters|Paramètres externes|Внешние параметры|Harici parametreler|Parámetros externos|Parametri esterni',
-    roi,roi,errors,errors
+    withSubtitle(roi,13),withSubtitle(roi,14),withSubtitle(errors,15),withSubtitle(errors,16)
   ]);
   group('particle-principle','Principles of foreign particle detection|Principes de détection des particules étrangères|Принципы выявления посторонних частиц|Yabancı parçacık tespit prensipleri|Principios de detección de partículas extrañas|Principi di rilevamento delle particelle estranee',[
     'Detection principle|Principe de détection|Принцип обнаружения|Tespit prensibi|Principio de detección|Principio di rilevamento',
@@ -193,7 +206,11 @@
 
   // Keep the source note and the translated search card tied to the same chapter.
   window.lessonSearchRows=code=>{
-    if(code==='zh')return window.manualSearchData.extra.filter(row=>row.url.startsWith('lessons/'));
+    if(code==='zh')return window.manualSearchData.extra.filter(row=>row.url.startsWith('lessons/')).map(row=>{
+      const slide=row.url.match(/^lessons\/particle\/index\.html#slide-(\d+)$/)?.[1];
+      const subtitle=particleSubtitles[slide]?.split('|')[0];
+      return subtitle?{...row,name:row.name.split('：')[0]+'：'+subtitle}:row;
+    });
     const t=tr(code);
     return Object.entries(groups).flatMap(([id,g])=>g.chapters.map((name,i)=>({
       group:t(g.title),name:t(name),
@@ -281,7 +298,8 @@
     };
     if(captions[id])main.querySelectorAll(id==='backlight'?'figcaption':'figcaption > strong').forEach((node,i)=>bind(node,captions[id][i]));
     chapters.forEach((chapter,i)=>{
-      const name=group.chapters[i];
+      // Slides 6 and 7 share a single article, but both anchors remain in the search index.
+      const name=group.chapters[id==='particle'?Number(chapter.dataset.slide)-1:i];
       bind(links[i],name);
       bind(chapter.querySelector('h1,h2'),name);
       bind(chapter.querySelector('.source'),t=>source(id,i,t));
@@ -361,6 +379,7 @@
     document.addEventListener('change',e=>{if(e.target.id==='language-select')render();},true);
     render();
   };
+  const focusExcerpt='pylon Viewer · Trigger mode, live view and comparison of cameras at one station|pylon Viewer · Mode de déclenchement, image en direct et comparaison des caméras d’un même poste|pylon Viewer · Режим запуска, изображение в реальном времени и сравнение камер одной станции|pylon Viewer · Tetikleme modu, canlı görüntü ve aynı istasyondaki kameraları karşılaştırma|pylon Viewer · Modo de disparo, imagen en directo y comparación de cámaras de una misma estación|pylon Viewer · Modalità di trigger, immagine in diretta e confronto delle telecamere della stessa stazione';
   // Short searchable descriptions, scoped to one chapter. Do not use untranslated
   // source paragraphs as the visible excerpts in another language.
   const excerpts={
@@ -435,8 +454,7 @@
       'Spin, delay and triggering|Rotation, temporisation et déclenchement|Вращение, задержка и запуск съёмки|Dönüş, gecikme ve tetikleme|Giro, retardo y disparo|Rotazione, ritardo e attivazione',
       'Image contrast and movement|Contraste de l’image et mouvement|Контраст изображения и движение|Görüntü kontrastı ve hareket|Contraste de imagen y movimiento|Contrasto dell’immagine e movimento',
       'Field of view, sharpness and reflections|Champ de vision, netteté et reflets|Поле зрения, резкость и блики|Görüş alanı, netlik ve yansımalar|Campo de visión, nitidez y reflejos|Campo visivo, nitidezza e riflessi',
-      'pylon Viewer · Live image and trigger mode|pylon Viewer · Image en direct et mode de déclenchement|pylon Viewer · Текущее изображение и режим запуска|pylon Viewer · Canlı görüntü ve tetikleme modu|pylon Viewer · Imagen en directo y modo de disparo|pylon Viewer · Immagine in diretta e modalità di attivazione',
-      'Comparing cameras at one station|Comparaison des caméras d’un même poste|Сравнение камер одной станции|Aynı istasyondaki kameraları karşılaştırma|Comparación de cámaras en una estación|Confronto delle telecamere della stessa stazione',
+      focusExcerpt,focusExcerpt,
       'Vial spin position, delay and exposure timing|Position de rotation, temporisation et instant d’exposition|Положение вращения флакона, задержка и момент съёмки|Flakon dönüş konumu, gecikme ve pozlama zamanı|Posición de giro del vial, retardo y momento de exposición|Posizione di rotazione, ritardo e istante di esposizione',
       'From sequence capture to recipe storage|De l’acquisition à l’enregistrement de la recette|От захвата серии до сохранения рецепта|Dizi alımından reçete kaydına|De la captura de secuencias al guardado de la receta|Dall’acquisizione al salvataggio della ricetta',
       'Sample terminology and Knapp samples|Terminologie des échantillons et échantillons Knapp|Определения и образцы Кнаппа|Numune terimleri ve Knapp numuneleri|Terminología y muestras Knapp|Terminologia e campioni Knapp',

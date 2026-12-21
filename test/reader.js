@@ -52,12 +52,20 @@
   }
   function update(){
     pending=false;
-    const line=wide.matches?70:Math.max(0,summary.getBoundingClientRect().bottom)+12;
+    // Match the CSS anchor landing position, allowing one pixel for scroll rounding.
+    const anchorLine=parseFloat(getComputedStyle(chapters[0]).scrollMarginTop)||0;
+    const line=Math.max(anchorLine+1,wide.matches?70:summary.getBoundingClientRect().bottom+12);
     let idx=0;for(let i=1;i<chapters.length && chapters[i].getBoundingClientRect().top<=line;i++)idx=i;
-    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)idx=chapters.length-1;
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){
+      // Several short sections may share the same final scroll position.
+      const requested=links.findIndex(a=>a.hash===location.hash);
+      idx=requested>=0 && chapters[requested].getBoundingClientRect().top>=anchorLine-1
+        ?requested:chapters.length-1;
+    }
     select(idx);
   }
   const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update);}};
+  window.addEventListener('hashchange',schedule);
   document.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
   if(window.ResizeObserver)new ResizeObserver(schedule).observe(main);
   nav.addEventListener('click',ev=>{

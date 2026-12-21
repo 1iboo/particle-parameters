@@ -3,13 +3,13 @@
   const all=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
   const field=$('#language-select'), support=$('#support');
   const labels={
-    zh:['搜索故障、工位或参数名','常见问题','调试方法','查看全部','搜索结果','未找到匹配项，请换个关键词。','本页目录','筛选问题','清除','搜索'],
-    en:['Search issues, stations or parameters','Common issues','Field guides','View all','Results','No matches. Try a different term.','On this page','Filter issues','Clear','Search'],
-    fr:['Rechercher une panne, un poste ou un paramètre','Problèmes courants','Guides de réglage','Tout voir','Résultats','Aucun résultat. Essayez un autre terme.','Sur cette page','Filtrer les problèmes','Effacer','Rechercher'],
-    es:['Buscar fallos, estaciones o parámetros','Problemas frecuentes','Guías de ajuste','Ver todo','Resultados','Sin resultados. Pruebe otra palabra.','En esta página','Filtrar problemas','Borrar','Buscar'],
-    it:['Cerca guasti, stazioni o parametri','Problemi frequenti','Guide alla regolazione','Vedi tutto','Risultati','Nessun risultato. Prova un altro termine.','In questa pagina','Filtra problemi','Cancella','Cerca'],
-    ru:['Поиск по неполадкам, станциям и параметрам','Частые проблемы','Руководства по наладке','Показать все','Результаты','Ничего не найдено. Измените запрос.','На этой странице','Поиск по проблемам','Очистить','Найти'],
-    tr:['Sorun, istasyon veya parametre ara','Sık karşılaşılan sorunlar','Ayar kılavuzları','Tümünü gör','Sonuçlar','Sonuç yok. Başka bir sözcük deneyin.','Bu sayfada','Sorunları filtrele','Temizle','Ara']
+    zh:['搜索故障、工位或参数名','常见问题','常用调试教程','查看全部','搜索结果','未找到匹配项，请换个关键词。','本页目录','筛选问题','清除','搜索'],
+    en:['Search issues, stations or parameters','Common issues','Popular commissioning guides','View all','Results','No matches. Try a different term.','On this page','Filter issues','Clear','Search'],
+    fr:['Rechercher une panne, un poste ou un paramètre','Problèmes courants','Guides de réglage courants','Tout voir','Résultats','Aucun résultat. Essayez un autre terme.','Sur cette page','Filtrer les problèmes','Effacer','Rechercher'],
+    es:['Buscar fallos, estaciones o parámetros','Problemas frecuentes','Guías de ajuste más consultadas','Ver todo','Resultados','Sin resultados. Pruebe otra palabra.','En esta página','Filtrar problemas','Borrar','Buscar'],
+    it:['Cerca guasti, stazioni o parametri','Problemi frequenti','Guide alla regolazione più consultate','Vedi tutto','Risultati','Nessun risultato. Prova un altro termine.','In questa pagina','Filtra problemi','Cancella','Cerca'],
+    ru:['Поиск по неполадкам, станциям и параметрам','Частые проблемы','Часто используемые инструкции по наладке','Показать все','Результаты','Ничего не найдено. Измените запрос.','На этой странице','Поиск по проблемам','Очистить','Найти'],
+    tr:['Sorun, istasyon veya parametre ara','Sık karşılaşılan sorunlar','Sık kullanılan ayar kılavuzları','Tümünü gör','Sonuçlar','Sonuç yok. Başka bir sözcük deneyin.','Bu sayfada','Sorunları filtrele','Temizle','Ara']
   };
   const paths={
     support:'M4 5h16v11H4z M2 12h5l2-4 3 6 2-4 2 2h6 M9 20h6 M12 16v4',

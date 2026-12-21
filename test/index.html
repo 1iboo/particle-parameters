@@ -563,8 +563,8 @@
   <link rel="stylesheet" href="guides/guide.css?v=guide-grid3-balanced">
 <link rel="stylesheet" href="manual.css">
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="search.css">
-<link rel="stylesheet" href="inside.css?v=nav-20261221-2">
+<link rel="stylesheet" href="search.css?v=organize-1">
+<link rel="stylesheet" href="inside.css?v=organize-1">
 <link rel="stylesheet" href="issues.css?v=nav-20261221">
 <link rel="stylesheet" href="lightbox.css?v=nav-20261221">
 <link rel="stylesheet" href="trail.css?v=lang-20261221"></head>
@@ -616,7 +616,7 @@
         </a>
         <a class="handbook-route" href="#plc" data-view-link="plc">
           <small aria-hidden="true">03 / AUTOMATION</small><strong id="home-plc-button" data-plc-i18n="homePlcButton">PLC 问题排查</strong>
-          <span id="home-tip-2"></span><i aria-hidden="true">↗</i>
+          <span id="home-tip-2" data-plc-i18n="plcLead"></span><i aria-hidden="true">↗</i>
         </a>
         <a class="handbook-route" href="#methods"><small aria-hidden="true">04 / FIELD GUIDES</small><strong data-guide-label="methods">调试方法</strong><span data-guide-label="lead"></span><i aria-hidden="true">↗</i></a>
       </div>
@@ -710,8 +710,7 @@
         <article class="workflow-card">
           <span class="workflow-card-index">01</span>
           <h2 data-workflow-i18n="supportPermissionTitle">权限确认失败</h2>
-          <p data-workflow-i18n="supportPermissionCopy">核对设备编号和相机 SN，记录离线软件版本和错误提示，再联系技术支持。</p>
-          <a class="workflow-card-link" href="#support-access"></a>
+          <details class="access-checks"><summary></summary><ol></ol></details>
         </article>
         <article class="workflow-card">
           <span class="workflow-card-index">02</span>
@@ -721,7 +720,8 @@
         <article class="workflow-card">
           <span class="workflow-card-index">03</span>
           <h2 data-workflow-i18n="supportCameraTitle">相机或图像异常</h2>
-          <p data-workflow-i18n="supportCameraCopy">记录相机连接状态、SN、图像表现和发生时间，便于后续定位。</p>
+          <p data-workflow-i18n="supportCameraCopy">先区分相机无图和底部光源异常。</p>
+          <a class="workflow-card-link" href="#support-camera" data-guide-label="camera"></a>
         </article>
       </div>
     </section>
@@ -861,18 +861,18 @@
 
   <script src="registration-parameters.js"></script>
   <script src="advanced-parameters.js"></script>
-  <script src="workflow-prototype.js?v=nav-20261221"></script>
-  <script src="hvld/entry.js?v=lang-20261221"></script>
+  <script src="workflow-prototype.js?v=organize-1"></script>
+  <script src="hvld/entry.js?v=organize-1"></script>
   <script src="mysql-support.js?v=nav-20261221"></script>
   <script src="kvm-support.js"></script>
   <script src="drive-diagnostics-data.js"></script>
   <script src="drive-i18n.js?v=lang-20261221"></script>
-  <script src="plc-manuals.js?v=lang-20261221"></script>
+  <script src="plc-manuals.js?v=organize-1"></script>
   <script src="guides/topics.js?v=body-1"></script>
-  <script src="guides/procedures.js?v=guide-grid3"></script>
+  <script src="guides/procedures.js?v=organize-1"></script>
   <script src="guides/source-notes.js?v=guide-grid3"></script>
   <script src="guides/notes-i18n.js?v=lang-20261221"></script>
-  <script src="guides/guide.js?v=methods-20261221"></script>
+  <script src="guides/guide.js?v=organize-1"></script>
   <script>
     const versions = {
   "zh": {
@@ -2892,12 +2892,12 @@
     if (savedLanguage && versions[savedLanguage]) { select.value = savedLanguage; }
     renderLanguage(select.value);
   </script>
-  <script src="manual.js?v=issues-20261221"></script>
+  <script src="manual.js?v=organize-1"></script>
 <script src="search-data.js?v=nav-20261221"></script>
-<script src="lessons/i18n.js?v=lang-20261221"></script>
-<script src="hvld/text.js?v=lang-20261221"></script>
-<script src="search.js?v=issues-20261221"></script>
-<script src="inside.js?v=methods-20261221"></script>
+<script src="lessons/i18n.js?v=organize-1"></script>
+<script src="hvld/text.js?v=organize-1"></script>
+<script src="search.js?v=organize-1"></script>
+<script src="inside.js?v=organize-1"></script>
 <script src="compact.js?v=nav-20261221"></script>
 <script src="trail.js?v=lang-20261221"></script>
 <script src="lightbox.js?v=nav-20261221"></script>

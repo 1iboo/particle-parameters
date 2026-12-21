@@ -4,7 +4,7 @@
   const card = document.createElement("article");
   card.className = "workflow-card";
   card.style.gridColumn = "1 / -1";
-  card.innerHTML = '<span class="workflow-card-index">06</span><h2></h2><p></p><a class="workflow-card-link" href="hvld/"></a>';
+  card.innerHTML = '<span class="workflow-card-index"></span><h2></h2><p></p><a class="workflow-card-link" href="hvld/"></a>';
   const labels = {
     zh:["明森高压电源（HVLD 微孔检漏）","设定电压 0～22 kV；按面板故障码查询设备状态。","查看使用说明与故障码"],
     en:["Mingsen high-voltage power supply (HVLD)","Voltage setting: 0–22 kV. Look up panel fault codes.","Open manual"],

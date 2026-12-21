@@ -108,6 +108,14 @@ function search(){
   a.append(box);out.append(a);
  }
 }
-function route(){const sections=[...document.querySelectorAll("main>section")];const current=sections.find(s=>"#"+s.id===location.hash)||sections[0];sections.forEach(s=>s.hidden=s!==current);document.querySelectorAll("nav a").forEach(a=>{if(a.hash==="#"+current.id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+function route(){
+ const target=document.getElementById(location.hash.slice(1));
+ const current=target?.closest("main > section")||document.getElementById("usage");
+ document.querySelectorAll("main > section").forEach(section=>section.hidden=section!==current);
+ document.querySelectorAll("main > nav a").forEach(a=>{
+  if(a.hash==="#"+current.id)a.setAttribute("aria-current","page");
+  else a.removeAttribute("aria-current");
+ });
+}
 document.querySelector("#clear-query").addEventListener("click",()=>{q.value="";search();q.focus()});
 q.addEventListener("input",search);window.addEventListener("hashchange",route);search();route();

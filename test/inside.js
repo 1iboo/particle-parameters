@@ -14,13 +14,13 @@
     return s;
   }
   const groups={
-    zh:['全部','软件与通信','相机与图像','检测超时','高压检漏'],
-    en:['All','Software & connections','Cameras & imaging','Inspection timeouts','HVLD'],
-    fr:['Tous','Logiciels et connexion','Caméras et images','Délais dépassés','HVLD'],
-    es:['Todo','Software y conexión','Cámaras e imágenes','Tiempo de espera','HVLD'],
-    it:['Tutti','Software e connessioni','Telecamere e immagini','Timeout di ispezione','HVLD'],
-    tr:['Tümü','Yazılım ve bağlantı','Kamera ve görüntü','Kontrol zaman aşımı','HVLD'],
-    ru:['Все','ПО и связь','Камеры и изображения','Тайм-ауты контроля','HVLD']
+    zh:['全部','软件启动与授权','相机与光源','检测超时','高压检漏','数据库与通信'],
+    en:['All','Startup & authorization','Cameras & lighting','Inspection timeouts','HVLD','Database & communication'],
+    fr:['Tous','Démarrage et autorisation','Caméras et éclairage','Délais dépassés','HVLD','Base de données et communication'],
+    es:['Todo','Inicio y autorización','Cámaras e iluminación','Tiempo de espera','HVLD','Base de datos y comunicación'],
+    it:['Tutti','Avvio e autorizzazione','Telecamere e illuminazione','Timeout di ispezione','HVLD','Database e comunicazione'],
+    tr:['Tümü','Başlatma ve yetkilendirme','Kamera ve aydınlatma','Kontrol zaman aşımı','HVLD','Veritabanı ve iletişim'],
+    ru:['Все','Запуск и авторизация','Камеры и освещение','Тайм-ауты контроля','HVLD','База данных и связь']
   };
 
   const title=id=>$('#nav-'+id).textContent;
@@ -149,6 +149,7 @@
   $('.workflow-heading',support).after(tabs);
   const cards=all('.workflow-card',support);
   function category(card){
+    if($('a[href="#support-mysql"]',card))return 5;
     if(card.matches('[data-timeout-guide],.kvm-entry'))return 3;
     if($('[data-workflow-i18n="supportCameraTitle"]',card))return 2;
     if($('a[href^="hvld/"]',card))return 4;
@@ -158,22 +159,27 @@
   let selected=0;
   // Keep searches useful across language changes, including translated guide titles.
   const normalize=s=>s.normalize('NFKD').toLowerCase().replace(/[\s._\p{M}-]+/gu,'');
-  const corpus=Object.values(window.manualSearchData.locales).flatMap(d=>d.rows);
+  const corpus=Object.values(window.manualSearchData.locales).flatMap(d=>window.manualRuntimeBodies(d.rows));
   const searchable=cards.map(card=>{
-    const dest=card.querySelector('a').getAttribute('href').replace('hvld/index.html','hvld/');
-    const topic=card.querySelector('a').dataset.guideTopic;
-    const records=corpus.filter(r=>r.url.replace('hvld/index.html','hvld/')===dest);
-    return normalize(records.map(r=>[r.name,r.body,r.alias].join(' ')).join(' ')+
-      (topic?Object.values(window.handbookTopics[topic]).map(t=>t[0]).join(' '):''));
+    const canonical=url=>url.replace('hvld/index.html','hvld/');
+    const links=all('a[href]',card);
+    const targets=new Set(links.map(a=>canonical(a.getAttribute('href'))));
+    if($('.access-checks',card))targets.add('#support-access');
+    const records=corpus.filter(r=>{
+      const url=canonical(window.manualSearchRoute(r).url);
+      return targets.has(url);
+    });
+    const titles=links.flatMap(a=>Object.values(window.handbookTopics[a.dataset.guideTopic]||{}).map(t=>t[0]));
+    return normalize([...records.map(r=>[r.name,r.body,r.alias].join(' ')),...titles].join(' '));
   });
   function apply(selectedIndex,query){
     selected=selectedIndex;
     lookup.value=query;
-    const key=normalize(query);
+    const terms=query.trim().split(/\s+/).map(normalize).filter(Boolean);
     for(const [i,b] of Array.from(tabs.children).entries())b.setAttribute('aria-pressed',String(i===selected));
     cards.forEach((card,i)=>{
-      card.hidden=selected!==0?category(card)!==selected:
-        !(normalize(card.textContent).includes(key)||searchable[i].includes(key));
+      const text=normalize(card.textContent)+searchable[i];
+      card.hidden=selected!==0?category(card)!==selected:!terms.every(key=>text.includes(key));
     });
     empty.hidden=cards.some(c=>!c.hidden);
   }

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>粒子检测工位调试说明 · 图文教程 | 东富龙灯检机问题排查手册</title>
 <link rel="stylesheet" href="workshop.css">
-<link rel="stylesheet" href="../../search.css">
+<link rel="stylesheet" href="../../search.css?v=organize-1">
 <link rel="stylesheet" href="../../reader.css?v=nav-20261221">
 <link rel="stylesheet" href="../../trail.css?v=lang-20261221"></head>
 <body>
@@ -51,19 +51,13 @@
   <p>粒子检测工位依靠机器视觉的方式对图像序列进行分析，图像序列的质量对检测效果影响巨大。确立一个适当的光学检测条件是获得可靠检测效果的前提和基础。</p><dl class="pairs"><dt>要尽量保证样品药液部分在相机视野的中间部分：</dt><dd>调整相机或主轴高度</dd><dt>要避免出现画面模糊：</dt><dd>调整相机焦距</dd><dt>过曝或过暗：</dt><dd>调整相机光圈或曝光时间</dd><dt>图像液面反光过于强烈：</dt><dd>调整相机角度</dd><dt>图像中有光斑光带</dt><dd>增加遮罩、遮光板</dd></dl>
 </article>
 <article id="slide-6" data-slide="6" aria-labelledby="title-6">
-  <header class="page-head"><div class="meta"><span>06 / 16</span><span>2.光学条件调整</span></div>
+  <header class="page-head"><div class="meta"><span>06–07 / 16</span><span>2.光学条件调整</span></div>
   <h2 id="title-6">相机焦距与曝光调节</h2></header>
 
-  <figure><a class="figure-link" href="figures/pic-04.webp" target="_blank" rel="noopener" aria-label="pylon Viewer 设置及原图标注，查看大图"><img src="figures/pic-04.webp" width="1261" height="978" alt="pylon Viewer 设置及原图标注" loading="lazy" decoding="async"></a><figcaption><p>1、打开pylon Viewer找到对应相机，按照右图方法更改触发方式并查看实时图片；</p>
-<p>2、将光圈调整到最大，在pylon Viewer中减小曝光，这时再调整焦距，调到最清晰后锁死焦距；</p>
-<p>3、尽量缩小光圈并同时调整曝光，通常使曝光时间在600至1200之间结束；</p>
-<p>4、对比同一工位各个相机的成像效果，尽可能保持一致；</p></figcaption></figure>
-</article>
-<article id="slide-7" data-slide="7" aria-labelledby="title-7">
-  <header class="page-head"><div class="meta"><span>07 / 16</span><span>2.光学条件调整</span></div>
-  <h2 id="title-7">相机焦距与曝光调节</h2></header>
-
-  <figure><a class="figure-link" href="figures/pic-05.webp" target="_blank" rel="noopener" aria-label="相机实时图和曝光设置标注，查看大图"><img src="figures/pic-05.webp" width="888" height="652" alt="相机实时图和曝光设置标注" loading="lazy" decoding="async"></a><figcaption><p>1、打开pylon Viewer找到对应相机，按照右图方法更改触发方式并查看实时图片；</p>
+  <figure>
+    <a class="figure-link" href="figures/pic-04.webp" target="_blank" rel="noopener" aria-label="pylon Viewer 设置及原图标注，查看大图"><img src="figures/pic-04.webp" width="1261" height="978" alt="pylon Viewer 设置及原图标注" loading="lazy" decoding="async"></a>
+    <a id="slide-7" class="figure-link" style="margin-top:.85rem;scroll-margin-top:calc(var(--return-height, 3.5rem) + .8rem)" href="figures/pic-05.webp" target="_blank" rel="noopener" aria-label="相机实时图和曝光设置标注，查看大图"><img src="figures/pic-05.webp" width="888" height="652" alt="相机实时图和曝光设置标注" loading="lazy" decoding="async"></a>
+    <figcaption><p>1、打开pylon Viewer找到对应相机，按照右图方法更改触发方式并查看实时图片；</p>
 <p>2、将光圈调整到最大，在pylon Viewer中减小曝光，这时再调整焦距，调到最清晰后锁死焦距；</p>
 <p>3、尽量缩小光圈并同时调整曝光，通常使曝光时间在600至1200之间结束；</p>
 <p>4、对比同一工位各个相机的成像效果，尽可能保持一致；</p></figcaption></figure>
@@ -82,7 +76,7 @@
 </article>
 <article id="slide-10" data-slide="10" aria-labelledby="title-10">
   <header class="page-head"><div class="meta"><span>10 / 16</span><span>4.检测参数调试</span></div>
-  <h2 id="title-10">采集序列</h2></header>
+  <h2 id="title-10">采集序列：样品术语与文件路径</h2></header>
 
   <p>统一名词解释：</p>
 <p>合格品：客户明确说明\Knapp合格样品\人工确认过无异物的产品；</p>
@@ -97,7 +91,7 @@
 </article>
 <article id="slide-11" data-slide="11" aria-labelledby="title-11">
   <header class="page-head"><div class="meta"><span>11 / 16</span><span>4.检测参数调试</span></div>
-  <h2 id="title-11">采集序列</h2></header>
+  <h2 id="title-11">采集序列：各相机的保存模式</h2></header>
 
   <figure><a class="figure-link" href="figures/pic-06.webp" target="_blank" rel="noopener" aria-label="IVS 保存序列设置位置，查看大图"><img src="figures/pic-06.webp" width="1280" height="1024" alt="IVS 保存序列设置位置" loading="lazy" decoding="async"></a><figcaption><p>粒子工位保存序列须每个相机单独设置，相关参数位置如右图所示。</p><p>保存检测模式选择，可选参数及对应含义：</p><p>０：不保存；</p><p>１：保存good（机检结果合格）序列；</p><p>２：保存false（机检结果不良）序列；</p><p>３：保存所有序列。</p></figcaption></figure>
 </article>
@@ -109,7 +103,7 @@
 </article>
 <article id="slide-13" data-slide="13" aria-labelledby="title-13">
   <header class="page-head"><div class="meta"><span>13 / 16</span><span>4.检测参数调试</span></div>
-  <h2 id="title-13">检测区域设定</h2></header>
+  <h2 id="title-13">检测区域设定：位置与大小</h2></header>
 
   <figure><a class="figure-link" href="figures/pic-07.webp" target="_blank" rel="noopener" aria-label="IVS 区域调整入口，查看大图"><img src="figures/pic-07.webp" width="325" height="304" alt="IVS 区域调整入口" loading="lazy" decoding="async"></a><figcaption><p>点击区域调整，利用箭头调整区域的位置与大小。</p>
 <p>要求：上包含液面，下包含瓶底，左右超出瓶子两侧。</p>
@@ -117,19 +111,19 @@
 </article>
 <article id="slide-14" data-slide="14" aria-labelledby="title-14">
   <header class="page-head"><div class="meta"><span>14 / 16</span></div>
-  <h2 id="title-14">检测区域设定</h2></header>
+  <h2 id="title-14">检测区域设定：常见错误示例</h2></header>
 
   <figure><a class="figure-link" href="figures/pic-08.webp" target="_blank" rel="noopener" aria-label="检测框示例一，图中标注没有包括液位，查看大图"><img src="figures/pic-08.webp" width="768" height="400" alt="检测框示例一，图中标注没有包括液位" loading="lazy" decoding="async"></a><figcaption><p>没有包括液位</p></figcaption></figure><figure><a class="figure-link" href="figures/pic-09.webp" target="_blank" rel="noopener" aria-label="检测框示例二，图中标注过大，查看大图"><img src="figures/pic-09.webp" width="775" height="436" alt="检测框示例二，图中标注过大" loading="lazy" decoding="async"></a><figcaption><p>过大</p></figcaption></figure><figure><a class="figure-link" href="figures/pic-10.webp" target="_blank" rel="noopener" aria-label="原稿中的第三幅检测框示例，查看大图"><img src="figures/pic-10.webp" width="768" height="400" alt="原稿中的第三幅检测框示例" loading="lazy" decoding="async"></a></figure>
 </article>
 <article id="slide-15" data-slide="15" aria-labelledby="title-15">
   <header class="page-head"><div class="meta"><span>15 / 16</span><span>4.检测参数调试</span></div>
-  <h2 id="title-15">常见异常情况</h2></header>
+  <h2 id="title-15">常见异常情况：查看运行日志</h2></header>
 
   <figure><a class="figure-link" href="figures/pic-11.webp" target="_blank" rel="noopener" aria-label="软件运行异常时的原界面，查看大图"><img src="figures/pic-11.webp" width="1280" height="1024" alt="软件运行异常时的原界面" loading="lazy" decoding="async"></a><figcaption><p>出现右侧情况时，可以通过查看软件路径下的log11.txt文件，确认异常原因</p></figcaption></figure>
 </article>
 <article id="slide-16" data-slide="16" aria-labelledby="title-16">
   <header class="page-head"><div class="meta"><span>16 / 16</span><span>4.检测参数调试</span></div>
-  <h2 id="title-16">常见异常情况</h2></header>
+  <h2 id="title-16">常见异常情况：识别错误类型</h2></header>
 
   <p>出现右侧情况时，可以通过查看软件路径下的log11.txt文件，确认异常原因</p><dl class="logs"><dt>配方读取错误：</dt><dd><code>#2022-07-20 17:38:43[968ms]: readInterParaFromXml try is error C:/ParaXml/1.5/04/paraInter.xml</code></dd><dt>检测进程错误：</dt><dd><code>#2022-07-20 17:38:53[471ms]: image process error , program may exit</code></dd><dt>存图错误：</dt><dd><code>#2022-06-25 10:43:27[821ms]: image save error, program may exit</code></dd><dt>检测超时：</dt><dd><code>#2022-06-25 13:35:03[695ms]: g_hMutex timeout in  mainThrad dwResultReturned</code></dd></dl><p>前两种均属于配方错误，可以通过更改配方参数解决。后两种情况请联系软件人员。</p>
 </article>
@@ -137,13 +131,13 @@
 </main>
 <script src="../../search-data.js?v=nav-20261221"></script>
 <script src="../../drive-i18n.js?v=lang-20261221"></script>
-<script src="../../hvld/text.js?v=lang-20261221"></script>
+<script src="../../hvld/text.js?v=organize-1"></script>
 <link rel="stylesheet" href="../body.css?v=body-1">
-<script src="body.js?v=body-1"></script>
-<script src="../i18n.js?v=body-1"></script>
-<script src="../../search.js?v=lang-20261221"></script>
-<script src="../../reader.js?v=lang-20261221"></script>
-<script src="../../independent.js?v=body-1"></script>
+<script src="body.js?v=organize-1"></script>
+<script src="../i18n.js?v=organize-1"></script>
+<script src="../../search.js?v=organize-1"></script>
+<script src="../../reader.js?v=organize-1"></script>
+<script src="../../independent.js?v=organize-1"></script>
 <script src="../../trail.js?v=lang-20261221"></script>
 <link rel="stylesheet" href="../../lightbox.css?v=nav-20261221">
 <script src="../../lightbox.js?v=nav-20261221"></script>

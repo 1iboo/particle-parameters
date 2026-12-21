@@ -70,7 +70,7 @@
     const nav=$('main > nav');
     nav.lang=$('#office-preview').lang=$('#originals').lang=lang;
     shell.lang=$('.chapter').lang=lang;
-    note.textContent='06 / HVLD';
+    note.textContent='HVLD';
     window.renderHvld(lang);
     nav.setAttribute('aria-label',choose('手册栏目|Sections|Rubriques|Разделы|Bölümler|Secciones|Sezioni'));
     const labels={

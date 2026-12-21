@@ -24,10 +24,10 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 </style>
 <link rel="stylesheet" href="preview.css?v=slides-swipe-1">
 <link rel="stylesheet" href="../field-ui.css?v=nav-20261221">
-<link rel="stylesheet" href="../search.css">
+<link rel="stylesheet" href="../search.css?v=organize-1">
 <link rel="stylesheet" href="../trail.css?v=lang-20261221">
 <link rel="stylesheet" href="../power.css?v=nav-20261221"><header><div class="mast"><a class="mast-brand" href="../index.html#home"><img src="../tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙"><span>东富龙灯检机问题排查手册</span></a><a data-trail-back href="../index.html#support">‹ 返回问题排查</a></div></header>
-<div class="chapter"><small>06 / HVLD</small><h1>明森高压电源</h1><p>高压微孔检漏 · 现场使用与故障排查</p></div>
+<div class="chapter"><h1>明森高压电源</h1><p>高压微孔检漏 · 现场使用与故障排查</p></div>
 <main><nav aria-label="手册栏目"><a href="#usage">使用与安全</a><a href="#setup">按瓶型调试</a><a href="#care">安装与维护</a><a href="#faults">故障码与保护动作</a><a href="#originals">原始资料</a></nav>
 <section id="originals" hidden><article><h2>原始资料</h2><p>在线预览可逐页翻看和放大；需要原始文件时，请选择「下载原件」。</p><p class="meta">本项目设定电压范围仍为 0～22 kV。资料中提及的设备设计上限不等于项目允许设定值。</p>
 <h3 id="originals-manuals">使用与维修手册</h3>
@@ -55,12 +55,13 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <details><summary data-hv="usage.23">运行、停机及连续剔废（第三章、§4.7、第七章）</summary><ul><li data-hv="usage.24">生产前确认瓶体外壁、电极和标签干燥清洁。连续剔废或误剔明显增加时先停线，核对带水、污染、湿度、电极偏移和批次异常，不直接认定为整批坏瓶。</li><li data-hv="usage.25">观察面板电流、异常拉弧和电源温升。持续顶在限流值、反复报警或打火频繁时停止运行并记录；避免频繁启停、输出短路或直接跳到高压档。</li><li data-hv="usage.26">输出期间禁止按键设置和切换菜单。停机、降压按该机型批准的停机流程执行，不在放电时手动改参。复位前先排除原因；反复出现同一故障应报修。</li><li data-hv="usage.27">每批记录检测电压、剔废数量和运行时间；异常时另记显示值、错误号、瓶型与电极状态。外接试验负载仅供授权人员按厂家规范核对阻值、耐压及功率裕量。</li></ul></details>
 <footer data-hv="usage.28">来源：使用注意事项（2026-11-17），第一～四、七、八章。与随机说明书或现场规程不一致时采用较严格要求。</footer></section>
 <section id="setup" hidden><h2 data-hv="setup.0">按瓶型调试</h2><p data-hv="setup.1">更换瓶型、装量、药液或电极后，重新核对位置、电压和判断阈值。以下是对验证项目的说明，不代替批准的产品验证方案。</p>
-<article><h3 data-hv="setup.2">现场案例 · 单工位与连线结果不同</h3><p data-hv="setup.3">按样品编号对照单工位和连线记录，区分覆盖问题与样品重复性问题。该案例不是本电源的制造商手册。</p><a href="../index.html#guide-leak" data-hv="setup.4">查看匿名案例与记录要点 →</a></article>
 <article><h3 data-hv="setup.5">1 · 确认漏点覆盖与电极位置</h3><p data-hv="setup.6">先列出瓶头、瓶颈、瓶身、瓶底、封口和接缝等高风险部位。圆柱瓶按设备设计自转实现全周扫描；不能旋转的 BFS、软袋采用不同方向、翻面或多工位组合。确认药液能浸润待检部位，夹具轨迹不刮瓶、不悬空，接收极接触稳定。</p></article>
 <article><h3 data-hv="setup.7">2 · 选择与包装匹配的电极</h3><dl><dt data-hv="setup.8">滚筒电极＋瓶体自转</dt><dd data-hv="setup.9">适用于安瓿、西林瓶等硬质圆柱瓶，核对整个圆周的覆盖。</dd><dt data-hv="setup.10">毛刷电极</dt><dd data-hv="setup.11">适用于软袋、BFS 等，关注焊缝、管口和贴面覆盖；按本机及瓶型规定校核间距。</dd><dt data-hv="setup.12">梳齿电极</dt><dd data-hv="setup.13">用于瓶口、管口和边缘接缝等局部部位。</dd><dt data-hv="setup.14">薄片或板式接收极</dt><dd data-hv="setup.15">保持接收面平整清洁、与瓶底或袋底可靠接触，避免基线漂移。</dd></dl><p data-hv="setup.16">刷丝、齿尖的设计形状与支架毛刺、烧蚀尖点不同。不得自行弯折、裁剪或修磨电极；严重磨损按规定更换并重新验证。</p></article>
 <article><h3 data-hv="setup.17">3 · 用阳性和阴性样品确定电压</h3><p data-hv="setup.18">准备已知孔径、不同漏孔部位的阳性样品及合格阴性样品。仅在项目范围内按批准的验证程序分档记录两组检测电流，选能稳定区分两组的最低电压。重复检查阴性瓶的瓶壁和封口未被检测过程损伤。将结果与产品规格绑定，不跨品种照搬。</p></article>
 <article><h3 data-hv="setup.19">4 · 确定电流判断阈值</h3><ol><li data-hv="setup.20">手册建议至少取 10 瓶阴性样品，记录检测电流，计算均值 μ、标准差 σ。</li><li data-hv="setup.21">手册给出的候选阈值为大于 μ＋3σ，或按“阴性样品最大值＋极差”取整。该值须经混合试验确认，不能替代验证。</li><li data-hv="setup.22">阳性与阴性混合测试至少 3 次：本次验证样品应全部正确剔除或通过。按漏孔部位和孔径记录最小检出限、阈值及电压，写入该规格报告。</li></ol></article>
-<article><h3 data-hv="setup.23">5 · 开机、换规格及运行复核</h3><p data-hv="setup.24">每班开机、换规格后，验证已知阳性和阴性样品；导电模拟样品应被剔除，绝缘模拟样品应通过，同时观察实际剔除动作。验证通过并记录后方可生产。模拟功能确认不能替代产品灵敏度验证。</p><p data-hv="setup.25">手册建议检测环境为 45%～65% RH；超过 80% RH 时读数可能偏大。瓶壁水滴、湿标签可令读数偏高甚至拉弧；长期运行的静电积累可使基线漂移。先核查外壁干燥、接地和样品基线，勿直接改阈值掩盖漂移。</p></article><footer data-hv="setup.26">来源：使用注意事项 §2.1～2.3、第三章、§4.1～4.7。</footer></section>
+<article><h3 data-hv="setup.23">5 · 开机、换规格及运行复核</h3><p data-hv="setup.24">每班开机、换规格后，验证已知阳性和阴性样品；导电模拟样品应被剔除，绝缘模拟样品应通过，同时观察实际剔除动作。验证通过并记录后方可生产。模拟功能确认不能替代产品灵敏度验证。</p><p data-hv="setup.25">手册建议检测环境为 45%～65% RH；超过 80% RH 时读数可能偏大。瓶壁水滴、湿标签可令读数偏高甚至拉弧；长期运行的静电积累可使基线漂移。先核查外壁干燥、接地和样品基线，勿直接改阈值掩盖漂移。</p></article><footer data-hv="setup.26">来源：使用注意事项 §2.1～2.3、第三章、§4.1～4.7。</footer>
+<article><h3 data-hv="setup.2">现场案例 · 单工位与连线结果不同</h3><p data-hv="setup.3">按样品编号对照单工位和连线记录，区分覆盖问题与样品重复性问题。该案例不是本电源的制造商手册。</p><a href="../index.html#guide-leak" data-hv="setup.4">查看匿名案例与记录要点 →</a></article>
+</section>
 <section id="care" hidden><h2 data-hv="care.0">安装与维护</h2><article class="warn"><h3 data-hv="care.1">授权检修与残余高压</h3><p data-hv="care.2">停电不等于已放电。检修、清洁、更换部件前，须由授权人员按批准规程隔离、断电，按手册至少等待 5 分钟，并确认高压端完全放电；等待时间不能代替确认。保持防护、联锁和警示标识有效，按现场要求使用适用的绝缘防护用品。</p></article>
 <article><h3 data-hv="care.3">安装环境与供电</h3><p data-hv="care.4">手册建议环境温度 0～40 ℃、环境湿度不超过 70% RH；区别于调试页所列检测环境建议区间。避免热源、日晒和易燃易爆环境。保证散热通道畅通，清理风扇滤网，注意通风及臭氧抽排。清洗或潮湿后应充分干燥。</p><p data-hv="care.5">电源外壳和高压回路须可靠接地，按铭牌核对供电，优先独立回路，避免与大功率电机或焊机共线。运行期间禁止搬动设备。</p></article>
 <article><h3 data-hv="care.6">电缆与内部走线</h3><p data-hv="care.7">高压电缆不得打折、受压或被踩踏，手册规定弯曲半径不小于其外径的 4 倍。绝缘开裂、老化立即停用并安排更换。内部高压线按原设计悬空并与机壳、导体、信号及低压线束分隔；高压正负极不能并行捆扎。维修后复核原走线路径。</p></article>
@@ -68,8 +69,8 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <section id="faults" hidden><div class="panel"><h2 data-hv="faults.0">故障码速查</h2><p data-hv="faults.1">适用：T126 系主板及配套显示板。按面板原样输入，默认按十六进制解释。</p>
 <label for="query">面板错误号或中文关键词</label><div class="field-search"><input id="query" type="search" autocomplete="off" enterkeyhint="search" placeholder="如 07、0C、19 或“漏电”"><button type="button" id="clear-query" hidden>清除</button></div>
 <small data-hv="faults.2">面板 19 = 0x19 = 十进制 25；不是十进制 19。以下“含义”为手册解释，不一定是面板显示文字。</small></div>
-<details><summary data-hv="faults.3">发生保护动作，但没有显示错误号？</summary><p data-hv="faults.4">手册区分保护动作与上报故障：降额、短时关断等可先于报错发生。没有错误号不表示设备正常；记录现象、运行条件及后续报码，交授权人员核查。</p></details>
-<details><summary data-hv="faults.5">七项保护动作：没有报码时设备可能在做什么？</summary><dl>
+<details><summary data-hv="faults.3">发生保护动作，但没有显示错误号？</summary><p data-hv="faults.4">手册区分保护动作与上报故障：降额、短时关断等可先于报错发生。没有错误号不表示设备正常；记录现象、运行条件及后续报码，交授权人员核查。</p>
+<h3 data-hv="faults.5">七项保护动作</h3><dl>
 <dt data-hv="faults.6">L1 降额</dt><dd data-hv="faults.7">电流达到约 1.0 A 时限制输出继续上调。</dd>
 <dt data-hv="faults.8">L2 间歇保护</dt><dd data-hv="faults.9">约 1.5 A 持续满足确认条件，暂停输出、冷却后缓慢恢复；累计到锁存条件可转为 07。</dd>
 <dt data-hv="faults.10">L4 快速关断</dt><dd data-hv="faults.11">约 2.2 A 时快速关断并计入保护累计；不是单独的面板码。</dd>
@@ -79,13 +80,13 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <dt data-hv="faults.18">漏电初次响应</dt><dd data-hv="faults.19">先停止当前输出，再按持续或间歇条件确认是否上报 0C。</dd></dl><p data-hv="faults.20">这里的电流是固件保护条件，不是按产品验证的检漏电流判断阈值，也不是允许用户调整的参数。</p></details>
 <details><summary data-hv="faults.21">怎样读面板、蜂鸣和故障记录？</summary><ol><li data-hv="faults.22">先抄下或拍下面板错误号，按十六进制查。某些错误只见编号，没有文字；没有文字不等于没有故障。</li><li data-hv="faults.23">下列条目的“面板文本”按手册列出的文本映射填写，实际显示以固件和实机为准。</li><li data-hv="faults.24">手册所述蜂鸣：十进制编号 ≤15 时按编号短鸣，≥16 时长鸣约一秒。优先核对屏幕或记录，不仅凭蜂鸣判断。</li><li data-hv="faults.25">错误页可能短暂显示后自动返回主界面。进入本机故障记录页核对最近记录与打火寿命计数；同码连续复发不一定重复写入。</li><li data-hv="faults.26">主板上报码与显示板本地产生的记录来源不同。记录含故障发生时的现场信息；清除或重启前先保留错误号、运行工况和显示值。</li></ol></details>
 <p id="count" role="status"></p><div id="results"></div><footer data-hv="faults.27">依据：《高压电源故障代码及处理一览表》，2026-11-26。锁存类故障须先查明原因，不以反复重启代替检修。</footer></section></main>
-<script src="text.js?v=lang-20261221"></script>
-<script src="faults.js?v=lang-20261221"></script>
+<script src="text.js?v=organize-1"></script>
+<script src="faults.js?v=organize-1"></script>
 <script src="preview.js?v=lang-20261221"></script>
 <script src="../search-data.js?v=nav-20261221"></script>
 <script src="../drive-i18n.js?v=lang-20261221"></script>
-<script src="../lessons/i18n.js?v=lang-20261221"></script>
-<script src="../search.js?v=lang-20261221"></script>
-<script src="../independent.js?v=lang-20261221"></script>
+<script src="../lessons/i18n.js?v=organize-1"></script>
+<script src="../search.js?v=organize-1"></script>
+<script src="../independent.js?v=organize-1"></script>
 <script src="../trail.js?v=lang-20261221"></script>
 </html>

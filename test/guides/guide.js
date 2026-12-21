@@ -14,10 +14,20 @@
     methods:"调试方法|Commissioning guides|Guides de réglage|Руководства по наладке|Devreye alma kılavuzları|Guías de puesta a punto|Guide alla messa a punto",
     lead:"按工位查看成像与检测方法，查阅整机操作和历史版本资料。|Browse imaging and inspection procedures by station, machine operation guides and legacy references.|Consultez les méthodes d’imagerie et de contrôle par poste, les guides de conduite et la documentation des anciennes versions.|Здесь собраны инструкции по съёмке и контролю на каждой станции, эксплуатации машины и работе с прежними версиями.|İstasyonlara göre görüntüleme ve kontrol yöntemlerini, makine kullanım kılavuzlarını ve eski sürüm belgelerini inceleyin.|Consulte los métodos de captura e inspección por estación, el manejo de la máquina y la documentación de versiones anteriores.|Consultare le procedure di acquisizione e controllo per stazione, le istruzioni per l’uso della macchina e la documentazione delle versioni precedenti.",
     optics:"光学与检测工位|Optics and inspection stations|Optique et postes de contrôle|Оптика и станции контроля|Optik ve kontrol istasyonları|Óptica y estaciones de inspección|Ottica e stazioni di ispezione",
-    equipment:"机型与整机操作|Machine types and operation|Machines et conduite|Машины и эксплуатация|Makine tipleri ve kullanım|Tipos de máquina y operación|Tipi di macchina e conduzione",
+    equipment:"整机操作与调试|Machine operation and commissioning|Utilisation et mise en service|Эксплуатация и наладка машины|Makine kullanımı ve devreye alma|Operación y puesta en marcha|Uso e messa in servizio",
+    machine:"整机操作：开机、建批与剔废核对|Operation: startup, batch creation and reject checks|Utilisation : démarrage, création de lot et contrôle de l’éjection|Эксплуатация: запуск, создание партии и проверка отбраковки|Kullanım: başlatma, parti oluşturma ve ret kontrolü|Operación: arranque, creación de lotes y verificación del rechazo|Uso: avvio, creazione del lotto e verifica degli scarti",
+    commissioning:"整机调试：机械对中、相位与相机调整|Commissioning: alignment, timing and camera setup|Mise en service : alignement, calage et réglage des caméras|Наладка: центровка, фазы и настройка камер|Devreye alma: hizalama, zamanlama ve kamera ayarı|Puesta en marcha: alineación, sincronización y ajuste de cámaras|Messa in servizio: allineamento, fasatura e regolazione delle telecamere",
+    camera:"相机连接与采集|Camera connection & acquisition|Connexion et acquisition caméra|Подключение камеры и захват изображений|Kamera bağlantısı ve görüntü alma|Conexión de la cámara y adquisición de imágenes|Collegamento della telecamera e acquisizione immagini",
+    troubleshooting:"排查步骤|Troubleshooting steps|Étapes de dépannage|Порядок диагностики|Sorun giderme adımları|Pasos de diagnóstico|Procedura di diagnosi",
+    handover:"排查与记录要点|Checks and records|Vérifications et informations à relever|Что проверить и записать|Kontroller ve kayıtlar|Comprobaciones y registros|Verifiche e dati da annotare",
+    environment:"运行库安装示例（旧版）|Runtime installation example (legacy)|Exemple d’installation des bibliothèques (ancienne version)|Пример установки библиотек (старая версия)|Çalışma zamanı kurulumu (eski sürüm)|Ejemplo de instalación de bibliotecas (versión anterior)|Esempio di installazione delle librerie (versione precedente)",
+    basler:"Basler 连接图文教程|Illustrated Basler connection guide|Connexion Basler en images|Подключение Basler в иллюстрациях|Resimli Basler bağlantı kılavuzu|Guía ilustrada de conexión de Basler|Guida illustrata al collegamento Basler",
     refs:"历史版本参考|Legacy versions|Anciennes versions|Архивные версии|Eski sürümler|Versiones anteriores|Versioni precedenti",
     photos:"对照图 · 点图查看大图|Reference images · select to enlarge|Images de référence · sélectionner pour agrandir|Иллюстрации · нажмите для увеличения|Referans görseller · büyütmek için seçin|Imágenes de referencia · pulse para ampliar|Immagini di riferimento · selezionare per ingrandire",
     sources:"资料依据（中文原资料）|Sources (Chinese originals)|Sources (originaux chinois)|Источники (на китайском)|Kaynaklar (Çince asıllar)|Fuentes (originales en chino)|Fonti (originali in cinese)",
+    vialGeneral:"西林瓶头部参数说明|Vial head parameters|Paramètres de la tête du flacon|Параметры головной части флакона|Flakon başı parametreleri|Parámetros de la cabeza del vial|Parametri della testa del flacone",
+    vialUp:"下方斜拍专项版|Oblique view from below|Vue oblique par le dessous|Съёмка снизу под углом|Alttan eğik çekim|Vista oblicua desde abajo|Ripresa obliqua dal basso",
+    vialVersions:"请按相机安装方式和软件版本选择。两份原稿对水针模式下的「相对差值门槛」描述不同，请分别核对。|Select the guide for the camera position and software version. The two sources describe the relative difference threshold differently for liquid injectables.|Choisissez selon la position de la caméra et la version du logiciel. Les deux documents décrivent différemment le seuil de différence relative en mode injectable liquide.|Выберите вариант по положению камеры и версии ПО. Описание порога относительной разности для жидких инъекционных препаратов в двух источниках различается.|Kameranın konumuna ve yazılım sürümüne göre seçin. İki belgede sıvı enjeksiyon modundaki bağıl fark eşiği farklı açıklanmıştır.|Elija según la posición de la cámara y la versión del software. Las dos fuentes describen de forma distinta el umbral de diferencia relativa para inyectables líquidos.|Scegliere in base alla posizione della telecamera e alla versione del software. Le due fonti descrivono in modo diverso la soglia di differenza relativa per gli iniettabili liquidi.",
     hvld:"高压手册：按瓶型调试|HVLD manual: setup by container type|Manuel HVLD : réglage par type de contenant|Руководство HVLD: настройка по типу ёмкости|HVLD kılavuzu: kap tipine göre ayar|Manual HVLD: ajuste por tipo de envase|Manuale HVLD: regolazione per tipo di contenitore",
     board:"LED 电源卡板|LED power board|Carte d’alimentation LED|Плата питания светодиодов|LED besleme kartı|Tarjeta de alimentación LED|Scheda di alimentazione LED",
     lamp:"底部光源位置|Bottom light location|Position de la source inférieure|Расположение нижней подсветки|Alt ışığın konumu|Posición de la luz inferior|Posizione della luce inferiore",
@@ -34,7 +44,7 @@
     edge:"法兰边缘标记与包络框|Flange edge points and bounding box|Points du contour et cadre de bride|Точки контура фланца и рамка|Flanş kenar noktaları ve kutusu|Puntos del borde y marco de la brida|Punti del bordo e riquadro flangia",
     windows:"上、下亮度测量窗|Upper and lower brightness windows|Fenêtres de luminosité haute et basse|Верхнее и нижнее окна яркости|Üst ve alt parlaklık pencereleri|Ventanas superior e inferior de brillo|Finestre superiore e inferiore di luminosità"
   };
-  const groups = {optics:["particle","lyo","vial","flange","density"],equipment:["machine"],refs:["legacy"]};
+  const groups = {optics:["particle","lyo","vial","flange","density"],equipment:["machine","commissioning"],refs:["legacy"]};
   const other = {backlight:"support",runtime:"support",leak:"support",op:"plc",legacy:"methods"};
   // Pictures sit under the step they illustrate (one-based). Each original is loaded once.
   const photos = {particle:{3:["particle-roi"]},vial:{3:["vial-cap"],4:["vial-crimp"]},backlight:{2:["board","lamp"]},op:{3:["tree","state"]},lyo:{2:["ba"],4:["correct","wrong","wall","cake"],5:["appear","cakeset","bb"]},flange:{1:["edge"]},density:{2:["windows"]}};
@@ -71,7 +81,10 @@
   for(const [group,ids] of Object.entries(groups)){
     toc.append(bind(el("h2"),group));
     for(const id of ids){
-      const card=linkTopic(id,"guide-card");card.append(el("span","guide-card-title"));toc.append(card);
+      const card=id==="commissioning"?go("lessons/machine/index.html#section-9","guide-card"):linkTopic(id,"guide-card");
+      const label=el("span","guide-card-title");
+      if(id==="commissioning")bind(label,id);
+      card.append(label);toc.append(card);
     }
   }
   // Troubleshooting and PLC topics keep their own routes outside this directory.
@@ -79,10 +92,19 @@
     const view=el("section","view guide-view");
     view.id="guide-"+id;view.dataset.view=view.id;view.hidden=true;parents[view.id]=other[id]||"methods";
     const back=go("#"+parents[view.id],"field-back"),title=el("h1"),body=el("div","guide-body");
-    const overview=el("details","guide-overview"),steps=el("ol","guide-steps"),stepTitle=bind(el("h2"),"procedure");
+    const diagnosis=other[id]==="support"||other[id]==="plc";
+    const overview=el("details","guide-overview"),steps=el("ol","guide-steps"),stepTitle=bind(el("h2"),diagnosis?"troubleshooting":"procedure");
     overview.append(bind(el("summary"),"overview"),body);
     const lesson=bind(go("lessons/"+id+"/index.html","lesson-primary"),"readLesson");
+    if(id==="machine")lesson.hash="section-1";
+    if(id==="runtime"){lesson.hash="ms";bind(lesson,"environment")}
     view.append(back,title,lesson,stepTitle,steps);
+    if(id==="vial"){
+      const editions=el("div","guide-links");
+      lesson.before(bind(el("p"),"vialVersions"),editions);
+      lesson.hash="vial";
+      editions.append(bind(lesson,"vialGeneral"),bind(go("lessons/vial/index.html#up","guide-action"),"vialUp"));
+    }
     const parts=[0,1,2].map(i=>{const b=el("div","guide-block"),num=el("b"),p=el("p");
       num.textContent="0"+(i+1);b.append(num,p);body.append(b);return p;});
     const procedure=window.guideProcedures[id].map((row,index)=>{
@@ -99,12 +121,30 @@
       li.append(cite);steps.append(li);return {h,p,row,labels:window.guideStepHeadings[id][index]};
     });
     const notes=el("details","guide-notes"),noteBody=el("dl");
-    notes.append(bind(el("summary"),"notes"),noteBody);view.append(notes,overview);
+    notes.append(bind(el("summary"),diagnosis?"handover":"notes"),noteBody);view.append(notes,overview);
     const links=el("div","guide-links");view.append(links);
+    if(id==="machine")links.append(bind(go("lessons/machine/index.html#section-9","guide-action"),"commissioning"));
+    if(id==="runtime"){
+      // The first and third checks apply to a running program with no images.
+      // Move the nodes so the same translated checklist never appears twice.
+      const camera=el("section","view guide-view");
+      camera.id=camera.dataset.view="support-camera";
+      camera.hidden=true;parents[camera.id]="support";
+      const capture=el("ol","guide-steps");
+      capture.append(steps.firstElementChild,steps.lastElementChild);
+      camera.append(go("#support","field-back"),bind(el("h1"),"camera"),
+        bind(go("lessons/runtime/index.html#basler","lesson-primary"),"basler"),
+        bind(el("h2"),"troubleshooting"),capture);
+      const related=el("div","guide-links");
+      related.append(linkTopic("backlight","guide-action"));
+      camera.append(related);main.append(camera);
+      links.append(bind(go("#support-camera","guide-action"),"camera"));
+    }
     if(id==="legacy"||id==="particle"){const a=go("#parameters","guide-action");a.dataset.guideNav="nav-parameters";links.append(a)}
     if(id==="leak")links.append(bind(go("hvld/#setup","guide-action"),"hvld"));
     const details=el("details"),src=el("ol");for(const name of sources[id]){const li=el("li");li.textContent=name;src.append(li)}
     src.lang="zh-CN";details.append(bind(el("summary"),"sources"),src);view.append(details);main.append(view);
+    if(id==="runtime")document.getElementById("support-camera").append(details.cloneNode(true));
     pages[id]={back,title,parts,view,procedure,notes};
   }
   const attach=(target,id)=>document.querySelector(target).append(linkTopic(id,"guide-action"));
@@ -124,16 +164,12 @@
     titleLinks.forEach(n=>{
       const id=n.dataset.guideTopic;
       const cardTitle=n.querySelector(".guide-card-title");
-      (cardTitle||n).textContent=topics[id][lang][0];
-      if(cardTitle){
-        n.href=lang==="zh"?"lessons/"+id+"/index.html":"#guide-"+id;
-        if(lang==="zh")n.hreflang="zh-CN";else n.removeAttribute("hreflang");
-      }
+      (cardTitle||n).textContent=id==="machine"?tr("machine"):topics[id][lang][0];
     });
     alts.forEach(n=>n.alt=tr(n.dataset.guideAlt));
     navs.forEach(n=>n.textContent=document.getElementById(n.dataset.guideNav).textContent);
     for(const [id,{back,title,parts,procedure,notes}] of Object.entries(pages)){
-      const [heading,...text]=topics[id][lang];title.textContent=heading;
+      const [heading,...text]=topics[id][lang];title.textContent=id==="machine"?tr("machine"):heading;
       procedure.forEach(({h,p,labels,row})=>{h.textContent=labels[i];p.textContent=row[i]});
       if(notes.dataset.language!==lang){
         const body=notes.querySelector("dl");
@@ -145,7 +181,6 @@
           r.textContent=ref.replace("本站项目范围",tr("project")).replaceAll("；",lang==="zh"?"；":"; ");
           dd.append(detail,r);body.append(dt,dd);
         });
-        if(!notes.dataset.language)notes.open=lang==="zh";
         notes.dataset.language=lang;
       }
       parts.forEach((p,j)=>p.textContent=text[j]);back.textContent="‹ "+document.getElementById("nav-"+parents["guide-"+id]).textContent;
