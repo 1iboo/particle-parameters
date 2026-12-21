@@ -1,14 +1,18 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>异物检测原理说明 | 东富龙灯检机问题排查手册</title><link rel="stylesheet" href="../lesson.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><title>异物检测原理说明 | 东富龙灯检机问题排查手册</title><link rel="stylesheet" href="../lesson.css"><link rel="stylesheet" href="../../search.css">
+<link rel="stylesheet" href="../../reader.css"></head>
 <body><main>
 <header><nav><a href="../../index.html#methods">‹ 调试方法</a><a href="../particle/index.html">粒子检测工位调试说明</a></nav><h1>异物检测原理说明</h1><p class="note">本文是另一份软件说明。保存模式的编号与 2022 年工位培训稿不同，请以设备所用软件版本为准。</p></header>
-<section><h2>异物检测原理</h2>
+<section id="section-1"><h2>异物检测原理</h2>
 <figure><a href="result.webp"><img src="result.webp" width="1062" height="1240" alt="并排显示的两幅瓶底图像，合格品为绿框，不良品为红框"></a><figcaption><strong>图 1 异物检测效果图</strong><p>利用机器视觉方法对注射剂内异物进行识别检测，控制电机带动产品高速旋转时骤停，工业相机在药液还在转动时连续拍照获取多帧图像，通过建立动态模型分析异物轨迹、形态、大小，并可根据产品属性自主选定检测区域及检测参数。如图 1 所示，绿框表示机检合格品，红框表示机检不良品。</p></figcaption></figure></section>
-<section><h2>检测参数说明</h2>
+<section id="section-2"><h2>检测参数说明</h2>
 <figure><a href="settings.webp"><img src="settings.webp" width="1360" height="671" alt="异物检测工位中的设置窗口" loading="lazy"></a><figcaption><strong>图 2 异物检测参数</strong><p>打开异物检测工位进行参数设置如图 2 所示。</p></figcaption></figure>
 <figure><a href="roi.webp"><img src="roi.webp" width="502" height="890" alt="瓶身上的红色预设检测框和绿色搜索框" loading="lazy"></a><figcaption><strong>图 3 调整检测区域</strong><p>1. 区域调整：检测前需要选择待检测区域，通过预先划定检测区域的宽高和左右偏移量等参数，使预设检测区域包含真正的待检测的区域。如图 3 所示，红色的大矩形即为事先划定的检测区域，绿色矩形为算法自动搜寻的瓶身区域。</p></figcaption></figure>
 <p>2. 单帧异物：设定单帧图像异物检测数目闸值上限，计数原理为排除前景中气泡，反光亮点等噪声干扰后，前景中异物数目。若单帧图像中检测到的异物个数大于或等于设定值，则该帧图像认为含有异物。</p>
 <p>3. 图像张数：序列图像中符合单帧异物数目的图片张数，大于设定值即判定为序列不合格。</p>
 <p>4. 检测敏感度：该值用于选择异物检测预设的敏感度模式。</p>
 <p>5. 保存检测模式：总共有三种模式选择(0, 1, 2), 0 表示只保存算法判定为合格品的图像序列，1 表示只保存算法判定为不合格品的序列，2 表示保存所有检测序列。</p></section>
-<footer><a href="../../index.html#methods">返回调试方法目录</a></footer></main></body></html>
+<footer><a href="../../index.html#methods">返回调试方法目录</a></footer></main><script src="../../search-data.js"></script>
+<script src="../../search.js"></script>
+<script src="../../reader.js"></script>
+</body></html>

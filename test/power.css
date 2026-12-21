@@ -1,0 +1,102 @@
+/* Standalone high-voltage chapter. Do not style the preview or search dialog. */
+@media screen {
+  body {
+    --red:#b71220; --ink:#182538; --copy:#344256; --muted:#536275;
+    --line:#dce2eb; --wash:#f5f7fa; --gutter:clamp(16px,4vw,48px);
+    margin:0; background:var(--wash); color:var(--copy);
+    font:1rem/1.65 system-ui,"Segoe UI","Microsoft YaHei UI",sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  body>header {background:white;color:var(--ink);border:0;border-bottom:1px solid var(--line)}
+  body>header .mast, body>.chapter, body>main {
+    width:min(calc(100% - var(--gutter) * 2),1120px);max-width:none;margin-inline:auto;padding-inline:0;
+  }
+  body>header .mast {display:flex;flex-wrap:wrap;gap:0 clamp(10px,1.6vw,24px);min-height:64px;padding-block:6px}
+  .mast .mast-brand {order:0;display:flex;align-items:center;gap:14px;min-height:44px;min-width:0}
+  .mast .mast-brand img {width:clamp(108px,14vw,154px);height:auto}
+  .mast .mast-brand span {color:var(--ink);font-size:.95rem;font-weight:650;line-height:1.45;border-color:var(--line)}
+  .mast>a:not(.mast-brand) {order:1;margin-inline-start:auto;display:inline-flex;align-items:center;
+    min-height:44px;padding:4px 8px;color:var(--copy);font-size:.94rem;font-weight:600;line-height:1.4}
+  .mast .find-tools {order:2;float:none;margin:0}
+  .mast a:focus-visible,main>nav a:focus-visible,main summary:focus-visible,.file-actions>:focus-visible,#faults .field-search>:focus-visible {
+    outline:3px solid var(--red);outline-offset:2px;
+  }
+  body>.chapter {padding-block:clamp(24px,4vw,46px) 0}
+  .chapter small {color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em}
+  .chapter h1 {color:var(--ink);margin:.25rem 0 .3rem;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;letter-spacing:-.02em}
+  .chapter p {margin:0;color:var(--muted);font-size:1rem}
+  body>main {padding-block:clamp(16px,2.4vw,26px) max(3rem,env(safe-area-inset-bottom,0px))}
+  main>nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
+    padding:4px;margin:0 0 clamp(16px,2vw,24px);border:1px solid var(--line);border-radius:12px;background:white}
+  main>nav a {display:grid;place-items:center;min-width:0;min-height:44px;padding:.4rem .3rem;
+    border:0;border-radius:8px;background:transparent;color:var(--copy);font-weight:600;line-height:1.4;overflow-wrap:anywhere;
+    touch-action:manipulation}
+  main>nav a[aria-current] {color:var(--red);background:#fcecee;box-shadow:inset 0 -2px var(--red)}
+  /* A native #faults / #originals jump must leave the chapter navigation in view. */
+  main>section {color:var(--copy);min-width:0;scroll-margin-block-start:min(22rem,45vh)}
+  main>section>h2, main>section>article h2, #faults .panel h2 {
+    margin:0 0 .4rem;color:var(--ink);font-size:clamp(1.27rem,2.1vw,1.6rem);line-height:1.35;letter-spacing:-.015em;
+  }
+  main>section>p {margin:.45rem 0 1rem}
+  main>section>article, main>section>details, main>section>.panel, #results>article {
+    padding:clamp(16px,2.2vw,26px);margin:0 0 .75rem;border:1px solid var(--line);
+    border-radius:12px;background:white;box-shadow:none;
+  }
+  main>section h3,#originals article>h3 {color:var(--ink);font-size:1.07rem;line-height:1.45}
+  main>section :is(article,details,.panel)>:first-child {margin-top:0}
+  main>section :is(article,details,.panel)>:last-child {margin-bottom:0}
+  main>section :is(article,details,.panel)>:is(p,ul,ol,dl) {max-width:88ch}
+  main>section :is(article,details,.panel) p {margin:.45rem 0}
+  main>section :is(ul,ol):not(.downloads){padding-inline-start:1.4rem}
+  main>section :is(dt,.code) {color:var(--ink);font-weight:650}
+  main>section dd {margin:0 0 .65rem}
+  main>section :is(small,.meta,footer) {color:var(--muted)}
+  main>section>footer {padding:.6rem 0 0;border-top:1px solid var(--line);font-size:.93rem}
+  main>section a:not(.file-actions a) {color:var(--red);text-underline-offset:.17em}
+  main>section>article.warn {border-color:#ebd2a1;border-inline-start:4px solid #a65a06;background:#fff8e9;color:#533913}
+  main>section>.warn h3 {color:#784407}
+  main>section .limit {color:var(--red);font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.3;font-variant-numeric:tabular-nums}
+  main>section>details,#results article>details {padding:0}
+  main>section details>summary {padding:.64rem clamp(16px,2.2vw,26px);min-height:44px;color:var(--ink);font-weight:650}
+  main>section details>summary::marker {color:#6b7889}
+  main>section details[open]>:not(summary) {margin-inline:clamp(16px,2.2vw,26px)}
+  main>section details[open]>:last-child {margin-bottom:1rem}
+  main>section details[open]>summary {margin-bottom:.4rem;border-bottom:1px solid var(--line)}
+  #faults label {display:block;margin-block:1rem .3rem;color:var(--ink);font-size:.95rem;font-weight:650}
+  #faults .field-search {display:flex;align-items:stretch;flex-wrap:nowrap;gap:.45rem;max-width:44rem;margin-bottom:.45rem}
+  #faults #query {flex:1 1 0;min-width:0;min-height:44px;padding:.55rem .8rem;border:1px solid #8492a4;
+    border-radius:8px;background:white;color:var(--ink);font-size:max(1rem,16px)}
+  #clear-query,.file-actions>* {touch-action:manipulation}
+  #clear-query {margin:0;padding:0 .75rem;border:1px solid var(--line);border-radius:8px;background:white;color:var(--copy)}
+  #faults #count {color:var(--muted);font-size:.93rem}
+  #results>article>small {font-size:.83rem}
+  #results article>details {border:1px solid var(--line);background:var(--wash);margin:.75rem 0 0}
+  #originals .downloads {max-width:none}
+  #originals .downloads li {gap:.6rem 1rem;padding:.82rem 0;border-color:var(--line)}
+  #originals .downloads strong {color:var(--ink);font-size:1rem}
+  #originals .file-actions {gap:.4rem}
+  #originals .file-actions :is(a,button) {justify-content:center;min-height:44px;margin:0;
+    padding:.57rem .9rem;border:1px solid var(--line);border-radius:8px;color:var(--copy);background:white;font-weight:600}
+  #originals .file-actions button {border-color:var(--red);background:var(--red);color:white}
+  main>nav a:active, main summary:active, .mast>a:active, #originals .file-actions>:active {box-shadow:inset 0 0 0 2px currentColor}
+}
+@media screen and (hover:hover) and (pointer:fine) {
+  main>nav a:not([aria-current]):hover, main summary:hover {background:#f0f3f7}
+  #originals .file-actions a:hover {border-color:#8592a3}
+  #originals .file-actions button:hover {background:#95101c}
+}
+@media screen and (max-width:760px) {
+  main>nav {grid-template-columns:repeat(6,minmax(0,1fr))}
+  main>nav>a {grid-column:span 2}
+  main>nav>a:nth-child(n+4),main>nav>a:last-child:nth-child(odd) {grid-column:span 3}
+}
+@media screen and (max-width:680px) {
+  .mast .mast-brand {flex-direction:row;align-items:center;gap:0}
+  .mast .mast-brand span {position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  body>header .mast {min-height:56px;gap:4px}
+  .mast>a:not(.mast-brand) {padding-inline:.35rem;font-size:.9rem}
+}
+@media screen and (max-width:500px) {
+  #originals .downloads li {align-items:flex-start;flex-direction:column}
+  #originals .file-actions {align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}

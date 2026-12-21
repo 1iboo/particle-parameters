@@ -35,7 +35,7 @@
     windows:"上、下亮度测量窗|Upper and lower brightness windows|Fenêtres de luminosité haute et basse|Верхнее и нижнее окна яркости|Üst ve alt parlaklık pencereleri|Ventanas superior e inferior de brillo|Finestre superiore e inferiore di luminosità"
   };
   const groups = {optics:["particle","lyo","vial","flange","density"],equipment:["machine"],diag:["backlight","op","runtime","leak"],refs:["legacy"]};
-  const other = {backlight:"support",runtime:"support",leak:"support",op:"plc",legacy:"directory"};
+  const other = {backlight:"support",runtime:"support",leak:"support",op:"plc",legacy:"methods"};
   // Pictures sit under the step they illustrate (one-based). Each original is loaded once.
   const photos = {particle:{3:["particle-roi"]},vial:{3:["vial-cap"],4:["vial-crimp"]},backlight:{2:["board","lamp"]},op:{3:["tree","state"]},lyo:{2:["ba"],4:["correct","wrong","wall","cake"],5:["appear","cakeset","bb"]},flange:{1:["edge"]},density:{2:["windows"]}};
   const captions={"particle-roi":"particleRoi","vial-cap":"vialCap","vial-crimp":"vialCrimp"};
@@ -116,7 +116,7 @@
   }
   document.querySelector("#support a[href='hvld/']").closest("article").append(linkTopic("leak","guide-action"));
   attach("#plc .plc-entry-grid","op");
-  document.querySelector("#directory .directory-grid").append(linkTopic("legacy"));
+
   const titleLinks=[...document.querySelectorAll("[data-guide-topic]")], uilabels=[...document.querySelectorAll("[data-guide-label]")];
   const alts=[...document.querySelectorAll("[data-guide-alt]")], navs=[...document.querySelectorAll("[data-guide-nav]")];
   function render(code){

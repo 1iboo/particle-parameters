@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>明森高压电源｜东富龙灯检机问题排查手册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#17384b;font:16px/1.65 system-ui,sans-serif}header{background:#123348;color:white;padding:18px max(5%,calc((100% - 920px)/2))}header a{color:#bdedf0}main{max-width:960px;margin:auto;padding:20px}h1{font-size:clamp(24px,4vw,36px);margin:12px 0 0}header p{margin:3px 0}nav{display:flex;gap:8px;margin-bottom:16px}nav a{padding:8px 16px;border-radius:8px;color:#075966;background:white;text-decoration:none}nav a[aria-current]{background:#096574;color:white}article,details,.panel{background:white;border:1px solid #cfdee4;border-radius:12px;padding:14px 18px;margin:10px 0}h2,h3,p{margin:5px 0}summary{font-weight:650;cursor:pointer}.limit{color:#096574;font-size:2rem}.warn{border-left:4px solid #bf760a}.meta,small{color:#4c6472}input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #819aa5;border-radius:6px}button{font:inherit;cursor:pointer;margin:6px 5px 0 0}.code{font-family:monospace;color:#096574}footer{margin:24px 0;color:#526a78}a{color:#075966}[hidden]{display:none}
@@ -24,7 +24,8 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 </style>
 <link rel="stylesheet" href="preview.css?v=slides-swipe-1">
 <link rel="stylesheet" href="../field-ui.css?v=1">
-<header><div class="mast"><a class="mast-brand" href="../#home"><img src="../tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙"><span>东富龙灯检机问题排查手册</span></a><a href="../#support">‹ 返回问题排查</a></div></header>
+<link rel="stylesheet" href="../search.css">
+<link rel="stylesheet" href="../power.css"><header><div class="mast"><a class="mast-brand" href="../index.html#home"><img src="../tofflon-logo.png" width="260" height="34" alt="Tofflon 东富龙"><span>东富龙灯检机问题排查手册</span></a><a href="../index.html#support">‹ 返回问题排查</a></div></header>
 <div class="chapter"><small>06 / HVLD</small><h1>明森高压电源</h1><p>高压微孔检漏 · 现场使用与故障排查</p></div>
 <main><nav aria-label="手册栏目"><a href="#usage">使用与安全</a><a href="#setup">按瓶型调试</a><a href="#care">安装与维护</a><a href="#faults">故障码与保护动作</a><a href="#originals">原始资料</a></nav>
 <section id="originals" hidden><article><h2>原始资料</h2><p>在线预览可逐页翻看和放大；需要原始文件时，请选择「下载原件」。</p><p class="meta">本项目设定电压范围仍为 0～22 kV。资料中提及的设备设计上限不等于项目允许设定值。</p>
@@ -53,7 +54,7 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <details><summary>运行、停机及连续剔废（第三章、§4.7、第七章）</summary><ul><li>生产前确认瓶体外壁、电极和标签干燥清洁。连续剔废或误剔明显增加时先停线，核对带水、污染、湿度、电极偏移和批次异常，不直接认定为整批坏瓶。</li><li>观察面板电流、异常拉弧和电源温升。持续顶在限流值、反复报警或打火频繁时停止运行并记录；避免频繁启停、输出短路或直接跳到高压档。</li><li>输出期间禁止按键设置和切换菜单。停机、降压按该机型批准的停机流程执行，不在放电时手动改参。复位前先排除原因；反复出现同一故障应报修。</li><li>每批记录检测电压、剔废数量和运行时间；异常时另记显示值、错误号、瓶型与电极状态。外接试验负载仅供授权人员按厂家规范核对阻值、耐压及功率裕量。</li></ul></details>
 <footer>来源：使用注意事项（2026-11-17），第一～四、七、八章。与随机说明书或现场规程不一致时采用较严格要求。</footer></section>
 <section id="setup" hidden><h2>按瓶型调试</h2><p>更换瓶型、装量、药液或电极后，重新核对位置、电压和判断阈值。以下是对验证项目的说明，不代替批准的产品验证方案。</p>
-<article><h3>现场案例 · 单工位与连线结果不同</h3><p>按样品编号对照单工位和连线记录，区分覆盖问题与样品重复性问题。该案例不是本电源的制造商手册。</p><a href="../#guide-leak">查看匿名案例与记录要点 →</a></article>
+<article><h3>现场案例 · 单工位与连线结果不同</h3><p>按样品编号对照单工位和连线记录，区分覆盖问题与样品重复性问题。该案例不是本电源的制造商手册。</p><a href="../index.html#guide-leak">查看匿名案例与记录要点 →</a></article>
 <article><h3>1 · 确认漏点覆盖与电极位置</h3><p>先列出瓶头、瓶颈、瓶身、瓶底、封口和接缝等高风险部位。圆柱瓶按设备设计自转实现全周扫描；不能旋转的 BFS、软袋采用不同方向、翻面或多工位组合。确认药液能浸润待检部位，夹具轨迹不刮瓶、不悬空，接收极接触稳定。</p></article>
 <article><h3>2 · 选择与包装匹配的电极</h3><dl><dt>滚筒电极＋瓶体自转</dt><dd>适用于安瓿、西林瓶等硬质圆柱瓶，核对整个圆周的覆盖。</dd><dt>毛刷电极</dt><dd>适用于软袋、BFS 等，关注焊缝、管口和贴面覆盖；按本机及瓶型规定校核间距。</dd><dt>梳齿电极</dt><dd>用于瓶口、管口和边缘接缝等局部部位。</dd><dt>薄片或板式接收极</dt><dd>保持接收面平整清洁、与瓶底或袋底可靠接触，避免基线漂移。</dd></dl><p>刷丝、齿尖的设计形状与支架毛刺、烧蚀尖点不同。不得自行弯折、裁剪或修磨电极；严重磨损按规定更换并重新验证。</p></article>
 <article><h3>3 · 用阳性和阴性样品确定电压</h3><p>准备已知孔径、不同漏孔部位的阳性样品及合格阴性样品。仅在项目范围内按批准的验证程序分档记录两组检测电流，选能稳定区分两组的最低电压。重复检查阴性瓶的瓶壁和封口未被检测过程损伤。将结果与产品规格绑定，不跨品种照搬。</p></article>
@@ -77,4 +78,6 @@ input{border-color:#88878b}a:focus-visible,summary:focus-visible,input:focus-vis
 <dt>漏电初次响应</dt><dd>先停止当前输出，再按持续或间歇条件确认是否上报 0C。</dd></dl><p>这里的电流是固件保护条件，不是按产品验证的检漏电流判断阈值，也不是允许用户调整的参数。</p></details>
 <details><summary>怎样读面板、蜂鸣和故障记录？</summary><ol><li>先抄下或拍下面板错误号，按十六进制查。某些错误只见编号，没有文字；没有文字不等于没有故障。</li><li>下列条目的“面板文本”按手册列出的文本映射填写，实际显示以固件和实机为准。</li><li>手册所述蜂鸣：十进制编号 ≤15 时按编号短鸣，≥16 时长鸣约一秒。优先核对屏幕或记录，不仅凭蜂鸣判断。</li><li>错误页可能短暂显示后自动返回主界面。进入本机故障记录页核对最近记录与打火寿命计数；同码连续复发不一定重复写入。</li><li>主板上报码与显示板本地产生的记录来源不同。记录含故障发生时的现场信息；清除或重启前先保留错误号、运行工况和显示值。</li></ol></details>
 <p id="count" role="status"></p><div id="results"></div><footer>依据：《高压电源故障代码及处理一览表》，2026-11-26。锁存类故障须先查明原因，不以反复重启代替检修。</footer></section></main>
-<script src="faults.js?v=field-1"></script><script src="preview.js?v=slides-swipe-1"></script></html>
+<script src="faults.js?v=field-1"></script><script src="preview.js?v=slides-swipe-1"></script><script src="../search-data.js"></script>
+<script src="../search.js"></script>
+</html>

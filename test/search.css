@@ -1,0 +1,85 @@
+@media print{.find-trigger,.find-tools,#manual-search{display:none!important}}
+@media screen{
+  .find-tools{float:right;order:2}
+  .mast .find-tools{order:0;margin-inline-start:auto}
+  .mast .mast-brand{order:-1}
+  main>header:has(.find-tools) h1{clear:both}
+  .brand:has(.find-tools)>div{flex-wrap:wrap}
+  .brand .find-tools{margin-left:auto}
+  button.find-trigger,#manual-search button,.find-more{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    margin:0;width:auto;min-height:44px;min-width:44px;padding:0 10px;background:none;
+    border:none;border-radius:10px;box-shadow:none;cursor:pointer;color:#32425a;
+    font:550 .95rem/1.4 system-ui,sans-serif;touch-action:manipulation;user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .find-trigger svg,#manual-search svg{flex:none;width:21px;height:21px}
+  .site-actions>.find-trigger{margin-inline-end:-12px}
+  @media(max-width:1240px){
+    .find-trigger span{display:none}
+    .site-actions>.find-trigger{margin-inline-end:0;margin-left:auto}
+  }
+  @media(max-width:480px){
+    .site-header .site-language-control svg{display:none}
+    .site-header .brand img{width:clamp(93px,32vw,132px)}
+    .site-header .site-language-control select{font-size:16px;max-width:110px}
+    .brand:has(.find-tools)>div{gap:6px}
+    .brand:has(.find-tools) img{max-width:32%}
+  }
+  html:has(#manual-search[open]){overflow:hidden;scrollbar-gutter:stable}
+  #manual-search{
+    padding:0;margin:0 auto;position:fixed;inset:clamp(16px,10vh,108px) 0 auto;
+    width:min(680px,calc(100% - 36px));max-width:none;max-height:78vh;max-height:78dvh;
+    background:white;border:1px solid #dbe1ea;border-radius:18px;overflow:hidden;
+    color:#182538;box-shadow:0 16px 70px #0b1c3730;
+    font:1rem/1.5 system-ui,"Microsoft YaHei UI",sans-serif;
+  }
+  #manual-search[open]{display:flex;flex-direction:column}
+  #manual-search::backdrop{background:rgba(20,32,52,.42)}
+  #manual-search .find-bar{
+    display:flex;align-items:center;gap:12px;flex:none;padding:10px 12px 10px 22px;
+    color:#6b7889;border-bottom:1px solid #dce2eb;
+  }
+  #manual-search .find-bar input{
+    padding:0;flex:1;min-width:0;width:100%;height:44px;
+    box-shadow:none;border:0;background:none;outline:none;
+    color:#182538;font:inherit;font-size:max(16px,1.07rem);
+  }
+  #manual-search .find-bar:focus-within{color:#af1723;border-color:#af1723}
+  #manual-search .find-close{font-size:.94rem;font-weight:550;color:#a8111e;padding:0 8px;flex:none}
+  .find-list{overflow-y:auto;overscroll-behavior:contain;scroll-padding:5px;padding:0 10px 10px}
+  .find-count{font-size:.93rem;color:#526175;padding:14px 12px 10px}
+  .find-examples{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 14px}
+  #manual-search .find-examples button{padding:0 14px;background:#f1f4f8}
+
+  .matches{border:1px solid #dce2eb;background:#fff;padding:4px 12px 12px;border-radius:14px}
+  .matches .find-count{font-weight:600;color:#26364a}
+  :is(#manual-search,.matches) a.find-hit{
+    display:grid;gap:3px;align-items:start;text-decoration:none;
+    padding:13px 14px;outline-offset:-2px;border-radius:10px;
+    font-weight:400;text-align:left;line-height:1.5;white-space:normal;
+    color:#192535;overflow-wrap:anywhere;touch-action:manipulation;
+  }
+  .find-hit+.find-hit{border-top:1px solid #edf0f4}
+  .find-hit small{font-size:.81rem;color:#5c6a7d}
+  .find-name{font-size:1.06rem;font-weight:650}
+  .find-snippet{font-size:.925rem;color:#495b71;line-height:1.55}
+  .find-hit mark{background:#ffebdf;color:#99212a;border-radius:2px}
+  #manual-search .find-more,.matches .find-more{display:flex;width:100%;margin-top:6px;background:#f2f5f9}
+  .find-trigger:focus-visible,#manual-search :is(a,button):focus-visible{outline:2px solid #1b609d}
+  :is(.find-trigger,#manual-search button,.find-more,.find-hit):active{background:#e6ecf6}
+  @media(prefers-reduced-motion:no-preference){
+    :is(.find-trigger,#manual-search button,.find-more):active{transform:scale(.97)}
+  }
+  @media(hover:hover) and (pointer:fine){
+    button.find-trigger:hover,#manual-search button:hover,:is(#manual-search,.matches) .find-hit:hover{background:#f1f4f9;color:#b71220}
+  }
+  @media(max-width:680px),(max-height:520px){
+    #manual-search{top:max(8px,env(safe-area-inset-top));width:calc(100% - 16px);
+      max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:14px}
+    #manual-search .find-bar{padding:6px 6px 6px 14px;gap:8px}
+    .find-list,.matches{padding-inline:5px}
+    :is(#manual-search,.matches) a.find-hit{padding:12px 10px}
+  }
+  #drive-manuals #diagnostic-results,.guide-steps>li{scroll-margin-top:100px}
+}

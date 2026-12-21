@@ -1,0 +1,203 @@
+@media screen{
+  /* The same type scale and action colour across the reading surfaces. */
+  .site-main .view:not(#home) {color:var(--navy);overflow-wrap:anywhere}
+  .site-main .view:not(#home) :is(.section-copy,.workflow-lead){
+    font:400 1rem/1.65 system-ui,sans-serif;margin:10px 0 22px;max-width:65ch;color:var(--muted)
+  }
+  .site-main .view:not(#home) :is(.field-back,.plc-back-link){
+    font-weight:550;font-size:.94rem;min-height:44px;display:inline-flex;align-items:center;margin:0 0 8px;color:var(--muted)
+  }
+  .site-main .view:is(.reference,#drive-manuals,.guide-view,#support-kvm){padding-top:1.1rem}
+  .inside-icon{display:inline-grid;place-items:center;color:var(--red);flex:none}
+  .inside-icon svg{width:23px;height:23px}
+  .site-main :is(button,a,summary){touch-action:manipulation}
+  .site-main :is(button,a,summary):active{color:var(--red)}
+  .site-main :is(.guide-set,.plc-entry-card,.plc-entry-grid>.guide-action,.manual-search-card,.manual-card,.plc-guide-card,.guide-steps>li){
+    min-width:0;background:white;border:1px solid var(--border);border-radius:15px;box-shadow:0 2px 4px #18253803
+  }
+  /* A single horizontal module switcher replaces the directory and side rail. */
+  .site-main .reference:not([hidden]){display:block;padding-top:1.1rem}
+  .site-main .reference .ref-modules{
+    position:relative;display:flex;gap:clamp(16px,2.8vw,40px);margin:0 0 1.65rem;
+    border-bottom:1px solid #d7dfea;overflow-x:auto;overscroll-behavior-inline:contain;
+  }
+  .ref-modules a{
+    display:flex;align-items:center;justify-content:center;flex:none;min-height:48px;
+    padding:8px 4px 11px;color:#46566c;font:550 1.04rem/1.4 system-ui,sans-serif;
+    border-bottom:3px solid transparent;text-decoration:none;white-space:nowrap;
+  }
+  .site-main .ref-modules a:focus-visible{outline-offset:-3px}
+  .ref-short{display:none}
+  .site-main .ref-modules a[aria-current]{color:var(--red);font-weight:680;border-color:currentColor}
+  .site-main .reference .app-header{
+    background:none;border:0;padding:0;margin:0 auto 22px;box-shadow:none;min-height:0;
+    display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap
+  }
+  .site-main .reference .app-header h1{
+    flex:1 1 24rem;min-width:0;margin:0;color:var(--navy);font-size:clamp(1.55rem,2.6vw,2.12rem);
+    font-weight:700;line-height:1.32;letter-spacing:-.022em;text-wrap:pretty
+  }
+  .site-main .ref-filter{width:min(100%,21rem);min-height:46px;padding:0 14px;border-radius:11px;cursor:text}
+  .ref-filter svg{width:19px;height:19px;flex:none}
+  .ref-filter input{font-size:max(16px,1rem)}
+  .ref-status{flex:none;font-size:.87rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ref-empty{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;
+    padding:2rem 1rem;border-radius:12px;background:white;border:1px solid var(--border);color:var(--muted)}
+  .ref-empty button{background:white;border:1px solid var(--border);border-radius:9px;
+    padding:.5rem 1rem;min-height:44px;font:inherit;font-weight:600;color:var(--red);cursor:pointer}
+  .reference.filtering :is(.section-copy,.table-meta){display:none}
+  .reference:has(.ref-empty:not([hidden])) :is(.registration-layout,.parameter-main){display:none}
+  .site-main .reference :is(.parameter-main,.registration-layout,.media-card){padding:0;margin:0;background:none;border:0;box-shadow:none}
+  .site-main .reference .media-card h2{font-size:1.24rem;margin:.8rem 0 .35rem;color:var(--navy)}
+  .site-main .reference .media-card p{color:var(--muted);line-height:1.65}
+  .site-main .reference .table-shell{margin:0 auto 20px}
+  .site-main .reference .table-meta{padding:12px 18px;color:var(--muted);font-size:.92rem;background:white;border-bottom:1px solid var(--border)}
+  .site-main .reference .table-meta strong{font-weight:550;color:#44556b}
+  .site-main .reference .table-shell table{table-layout:fixed;width:100%}
+  .site-main .reference .table-shell :is(th,td){overflow-wrap:anywhere;line-height:1.65}
+  .site-main .reference .table-shell tr.located,.site-main .reference .table-shell tr:focus{outline:2px solid #ce8e48;outline-offset:-2px}
+  @media(min-width:761px){
+    .site-main .reference .table-shell table :is(td,th){padding:13px 17px;border:0;border-bottom:1px solid #e6ebf1;font-size:.965rem;color:#394a60}
+    .site-main .reference .table-shell table th{background:#edf2f8;font-size:.91rem;color:#42556d;font-weight:650;text-align:left}
+    .site-main .reference .table-shell table tbody tr{background:white}
+    .site-main .reference .table-shell table tbody tr:last-child td{border-bottom:0}
+    .site-main .reference .table-shell table td:first-child{font-weight:650;color:var(--navy)}
+    .site-main .reference .table-shell table tr>:first-child{width:24%}
+    .site-main .reference .table-shell table tr>:nth-child(2):not(:last-child){width:19%;font-variant-numeric:tabular-nums}
+    .site-main .reference .table-shell #registration-module-rows tr td:first-child{width:33%}
+  }
+
+  /* Group each guide into one row of the index. Preserve actual heading elements. */
+  #guides-contents{display:flex;flex-direction:column;gap:12px}
+  .guide-set{display:grid;grid-template-columns:minmax(190px,26%) minmax(0,1fr);padding:0 22px;gap:20px}
+  .set-label{display:flex;align-items:baseline;gap:12px;margin:18px 0;min-width:0}
+  .set-label .inside-icon{align-self:start;padding-top:2px}
+  #methods .set-label h2{font-size:1.07rem;line-height:1.5;color:var(--navy);margin:0}
+  #methods .guide-set .guide-card{
+    border:0;box-shadow:none;border-radius:0;padding:13px .25rem;min-height:60px;
+    background:none;line-height:1.5;font-size:1rem;font-weight:500;color:#283b54
+  }
+  #methods .guide-set .guide-card+.guide-card{border-top:1px solid #e7ecf2}
+  #methods .guide-card-title{text-wrap:pretty}
+  #methods .guide-card::after{border-color:#708198;border-width:1.5px;margin-right:6px}
+  .site-main .guide-view{max-width:960px;padding-inline:var(--gutter);margin:auto}
+  .site-main .guide-view h2{margin:26px 0 14px}
+  .site-main .guide-view .lesson-primary{margin-top:16px;min-height:44px}
+  .site-main .guide-steps{display:grid;gap:14px;padding:0;margin:0;counter-reset:step}
+  .site-main .guide-steps>li{position:relative;list-style:none;padding:20px 22px 20px 72px;counter-increment:step;margin:0}
+  .site-main .guide-steps>li::before{content:counter(step,decimal-leading-zero);position:absolute;inset:20px auto auto 18px;
+    display:grid;place-items:center;color:var(--red);background:#fdf0f1;width:36px;height:36px;font-size:.9rem;border-radius:10px;font-weight:650}
+  .site-main .guide-steps h3{font-size:1.16rem;margin:3px 0 8px;color:var(--navy)}
+  .site-main .guide-steps p{line-height:1.8;color:#344256}
+  .site-main .guide-view details{border-color:var(--border);background:white;line-height:1.7}
+  /* Issue filters and reading views. */
+  #support .workflow-heading{margin-bottom:.8rem}
+  #support .issue-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+  #support .issue-tabs button{
+    display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;
+    font:550 .95rem/1.4 system-ui,sans-serif;padding:6px 14px;cursor:pointer;
+    background:transparent;border:1px solid transparent;border-radius:10px;color:#43566e;overflow-wrap:anywhere
+  }
+  #support .issue-tabs small{font-size:.8rem;font-variant-numeric:tabular-nums}
+  #support .issue-tabs [aria-pressed=true]{background:#243951;color:white}
+  #support .workflow-card>details[open]{background:#f6f8fb;border-radius:10px;padding:1.1rem}
+  #support .workflow-card>details[open] li{padding:.5rem .25rem;margin:0;line-height:1.75}
+  #support .workflow-card>details[open] li::marker{color:var(--red);font-weight:650}
+  #support .workflow-card>details[open] :is(p,li){color:#344256}
+  #support .workflow-card>details[open] :is(code,pre){white-space:pre-wrap;overflow-wrap:anywhere}
+  #support-kvm{padding-bottom:50px}
+  #support-kvm :is(h2,dt){color:var(--navy)}
+  #support-kvm .on-this-page button[aria-current]{font-weight:650;color:var(--red)}
+  #support-kvm .on-this-page{background:white;border:1px solid var(--border);border-radius:13px;padding:14px 16px}
+  #support-kvm :is(ol,ul){background:white;border:1px solid var(--border);border-radius:13px;padding:6px 20px 6px 42px}
+  #support-kvm :is(ol,ul) li{margin:0;padding:11px 0 11px 4px}
+  #support-kvm li+li{border-top:1px solid #e6ecf3}
+  #support-kvm .kvm-signals>div,#support-kvm .kvm-functions>div{border-color:var(--border)}
+  #support-kvm .kvm-signals code{color:#243951;background:#e8eff7}
+  /* Diagnostics: keep the firmware warning before the query, compress the legend. */
+  #plc .plc-entry-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+  #plc .plc-entry-grid .plc-entry-card,#plc .plc-entry-grid .guide-action{
+    padding:24px;display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;
+    gap:14px;margin:0;color:var(--navy);font-size:1.24rem;line-height:1.5;font-weight:650;width:auto
+  }
+  #plc .plc-entry-code{width:40px;height:40px;color:var(--red);background:#fcf0f1;border-radius:10px}
+  #plc .plc-entry-card h2{font-size:1.24rem;line-height:1.5}
+  #plc .plc-entry-card p{font-size:.98rem;color:var(--muted);font-weight:400}
+  #plc .plc-entry-card .primary-button{margin-top:auto;min-height:44px;font-size:.96rem}
+  #plc .plc-entry-card .primary-button:active{color:white}
+  #plc .plc-entry-grid .guide-action::before{content:"OP";display:grid;width:40px;height:40px;place-items:center;font-size:1rem;color:var(--red);background:#fcf0f1;border-radius:10px}
+  #plc .plc-entry-grid .guide-action::after{content:"→";font-size:1.5rem;color:var(--red);margin-top:auto;padding:4px 0}
+  #plc .plc-guide-card{padding:24px;margin-top:20px}
+  #plc .plc-guide-grid>div{background:#f4f7fb;padding:1rem;border-radius:10px}
+  #drive-manuals .workflow-heading{margin-bottom:0}
+  #drive-manuals .plc-version-warning{padding:14px 18px;margin:0 0 16px;font-size:.96rem}
+  #drive-manuals .manual-search-card{padding:clamp(15px,2vw,26px)}
+  #drive-manuals .manual-search-heading{margin-bottom:14px}
+  #drive-manuals :is(input,select,button){min-height:44px;font-size:max(16px,1rem)}
+  #drive-manuals .diagnostic-examples button{font-size:.91rem}
+  #drive-manuals .diagnostic-priority{box-shadow:none;border:0;border-block:1px solid var(--border);
+    background:none;padding:14px 0;margin:18px 0 12px;gap:14px;border-radius:0;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  #drive-manuals #priority-title{font-size:1rem}
+  #drive-manuals .diagnostic-priority p{font-size:.875rem;margin:4px 0 0}
+  #drive-manuals .diagnostic-class{border:0;display:flex;align-items:center;gap:8px;background:#f4f7fb;padding:10px;min-height:0;border-radius:9px}
+  #drive-manuals .diagnostic-class strong{font:700 1.2rem/1.3 system-ui;color:#205d8a}
+  #drive-manuals .class-f strong{color:var(--red)}
+  #drive-manuals .class-e strong{color:#945600}
+  #drive-manuals .class-a strong{color:#236b59}
+  #drive-manuals .diagnostic-class span{color:#394a60;margin:0;font-size:.87rem;font-weight:500;overflow-wrap:anywhere}
+  #drive-manuals .diagnostic-result{background:white;border-color:var(--border);box-shadow:none}
+  #drive-manuals .diagnostic-code{color:var(--navy);background:#edf2f8}
+
+  @media(hover:hover) and (pointer:fine){
+    .site-main .ref-modules a:hover,#methods .guide-set .guide-card:hover,
+    #support .issue-tabs [aria-pressed=false]:hover,#support-kvm .on-this-page button:hover{color:var(--red)}
+    .site-main .reference .table-shell table tbody tr:hover{background:#f6f9fc}
+  }
+  @media(max-width:1020px){
+    .ref-modules .ref-short{display:inline}
+    .ref-modules .ref-full{display:none}
+    #drive-manuals .diagnostic-priority{grid-template-columns:minmax(0,1fr)}
+    #drive-manuals .diagnostic-class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #drive-manuals .manual-search-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #drive-manuals .manual-search-query{grid-column:1/-1}
+  }
+  @media(max-width:760px){
+    html:not(:lang(zh)) .site-header .site-nav{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:0 10px}
+    html:not(:lang(zh)) .site-header .site-nav a{flex:0 1 auto;width:auto;max-width:100%;min-width:min-content;padding-inline:2px;overflow-wrap:normal;hyphens:auto}
+    #plc .plc-entry-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+    .site-main .reference .table-meta{background:none;padding:4px 1px 10px;border:0}
+    .site-main .reference .table-shell{overflow:visible;border:none;box-shadow:none;background:none}
+    .site-main .reference .table-shell table tr{border:1px solid var(--border);border-radius:12px;background:#fff}
+    .site-main .reference .table-shell table tr td:last-child{font-size:.97rem}
+    .site-main .reference .ref-modules{margin-bottom:1.15rem;gap:18px}
+    .site-main .ref-modules a{min-height:44px;font-size:.96rem;padding:6px 0 9px}
+    .site-main .reference .ref-modules{justify-content:space-between;gap:8px}
+    .site-main .ref-modules a{font-size:clamp(.88rem,4vw,1rem)}
+    @media(max-width:350px){
+      html:lang(zh) .site-header .site-nav a{font-size:.825rem}
+      .site-main .ref-modules a{font-size:.835rem}
+    }
+    .site-main .reference .app-header{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:14px}
+    .site-main .ref-filter{width:100%}
+    .site-main .view:is(.reference,#drive-manuals,.guide-view,#support-kvm){padding-top:.4rem}
+    .guide-set{display:block;padding:0 15px}
+    .set-label{margin:0;padding:15px 0 10px;gap:9px}
+    #methods .guide-set .guide-card{min-height:52px;font-size:.978rem;padding:11px 0}
+    .site-main .guide-steps>li{padding:15px}
+    .site-main .guide-steps>li::before{position:static;float:left;margin:0 .75rem .6rem 0;width:31px;height:31px}
+    .site-main .guide-steps p{clear:both}
+    #support .issue-tabs{gap:4px}
+    html:lang(zh) #support .issue-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    html:lang(zh) #support .issue-tabs button{padding-inline:2px;flex-wrap:wrap}
+    #support .issue-tabs button{padding:5px 9px;font-size:.92rem;background:white;border-color:var(--border);gap:4px}
+    #support .issue-tabs [aria-pressed=true]{background:#243951}
+    #support .workflow-card>details[open]{padding:12px}
+    #plc .plc-entry-grid .plc-entry-card,#plc .plc-entry-grid .guide-action,#plc .plc-guide-card{padding:16px;gap:10px}
+    #plc .plc-entry-grid .guide-action{flex-direction:row;align-items:center;font-size:1rem}
+    #plc .plc-entry-grid .guide-action::before{flex:none}
+    #plc .plc-entry-grid .guide-action::after{margin:auto 0 auto auto}
+    #drive-manuals .manual-search-controls{grid-template-columns:minmax(0,1fr)}
+    #drive-manuals .diagnostic-class{padding:7px;gap:5px}
+    #drive-manuals .diagnostic-examples{gap:6px;flex-wrap:wrap}
+  }
+}

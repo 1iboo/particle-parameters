@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>东富龙灯检机问题排查手册</title>
   <style>
     :root {
@@ -561,7 +561,10 @@
   <link rel="stylesheet" href="field-ui.css?v=1">
   <link rel="stylesheet" href="kvm-support.css">
   <link rel="stylesheet" href="guides/guide.css?v=guide-grid3-balanced">
-</head>
+<link rel="stylesheet" href="manual.css">
+  <meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="search.css">
+<link rel="stylesheet" href="inside.css"></head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" data-view-link="home" aria-label="返回首页">
@@ -571,7 +574,7 @@
     <div class="site-actions">
       <nav class="site-nav" aria-label="主导航">
         <a id="nav-home" href="#home" data-view-link="home">首页</a>
-        <a id="nav-directory" href="#directory" data-view-link="directory">参数说明</a>
+        <a id="nav-directory" href="#parameters" data-view-link="directory">参数说明</a>
         <a id="nav-methods" href="#methods" data-view-link="methods">调试方法</a>
         <a id="nav-support" href="#support" data-view-link="support" data-workflow-i18n="navSupport">问题排查</a>
         <a id="nav-plc" href="#plc" data-view-link="plc" data-plc-i18n="navPlc">PLC排查</a>
@@ -592,11 +595,7 @@
   </header>
 
   <main class="site-main">
-    <section id="directory" class="view media-view" data-view="directory" hidden><p class="eyebrow">PARAMETER DIRECTORY</p><h1 id="directory-title">参数说明</h1><nav class="directory-grid">
-      <a href="#parameters"><b>01</b><span id="nav-parameters">粒子参数</span></a>
-      <a href="#media"><b>02</b><span id="nav-media">定位配准</span></a>
-      <a href="#dl"><b>03</b><span id="nav-dl">DL 参数</span></a>
-      <a href="#defect"><b>04</b><span id="nav-defect">缺陷检测</span></a></nav></section>
+
     <section id="home" class="view home-view" data-view="home">
       <div class="handbook-intro">
         <p class="eyebrow">TOFFLON <span aria-hidden="true">/</span> FIELD MANUAL</p>
@@ -608,7 +607,7 @@
           <small aria-hidden="true">01 / DIAGNOSTICS</small><strong id="home-support-entry" data-workflow-i18n="navSupport">问题排查</strong>
           <span id="home-tip-0"></span><i aria-hidden="true">↗</i>
         </a>
-        <a class="handbook-route" href="#directory" data-view-link="directory">
+        <a class="handbook-route" href="#parameters" data-view-link="directory">
           <small aria-hidden="true">02 / PARAMETERS</small><strong id="home-directory">参数说明</strong>
           <span id="home-tip-1"></span><i aria-hidden="true">↗</i>
         </a>
@@ -620,7 +619,7 @@
       </div>
     </section>
 
-    <section id="parameters" class="view" data-view="parameters" hidden>
+    <section id="parameters" class="view" data-view="parameters" hidden><div hidden><span id="nav-parameters">粒子参数</span><span id="nav-media">定位配准</span><span id="nav-dl">DL 参数</span><span id="nav-defect">缺陷检测</span></div>
       <header class="app-header">
         <h1 id="page-title">粒子检测常用参数说明</h1>
       </header>
@@ -2726,14 +2725,6 @@
     parents["support-kvm"] = "support";
     const readingStops = new Map();
     let shownView = null, traversing = false;
-    const backLinks = new Map();
-    for (const id of ["parameters","media","dl","defect"]) {
-      const link = document.createElement("a");
-      link.href = "#directory";
-      link.className = "field-back";
-      document.getElementById(id).prepend(link);
-      backLinks.set(id, link);
-    }
     // Record before the browser follows a fragment (and before it scrolls to it).
     document.addEventListener("click", event => {
       const link = event.target.closest?.("a[href]");
@@ -2746,6 +2737,7 @@
     }, {passive:true});
     window.addEventListener("popstate", event => { traversing = event.state?.handbookView != null; });
     function activateView() {
+      if (location.hash === "#directory") history.replaceState(history.state, "", "#parameters");
       const requested = location.hash.slice(1);
       const viewExists = views.some(view => view.dataset.view === requested);
       const current = viewExists ? requested : "home";
@@ -2772,9 +2764,9 @@
             : current === "dl" ? `${(window.advancedPageTitles && window.advancedPageTitles[select.value]?.dl) || "DL Parameters"} | ${site.brand}`
               : current === "defect" ? `${(window.advancedPageTitles && window.advancedPageTitles[select.value]?.defect) || "Defect Detection Parameters"} | ${site.brand}`
                 : site.homeDocTitle;
-      if(current==="directory") document.title=document.getElementById("directory-title").textContent+" | "+site.brand;
+
       if(current==="methods" || current.startsWith("guide-") || current==="support-kvm") document.title=document.getElementById(current).querySelector("h1").textContent+" | "+site.brand;
-      backLinks.forEach(link => { link.textContent = "‹ " + document.getElementById("nav-directory").textContent; });
+
       if (shownView !== current) {
         const old = shownView;
         const stop = (traversing || parents[old] === current) && readingStops.get(current);
@@ -2833,7 +2825,7 @@
         es:["Fallos de arranque, tiempos de espera y pruebas de fugas por alta tensión.","Partículas, alineación, aprendizaje profundo y defectos.","Busque el manual por código del accionamiento y versión del firmware."],
         it:["Problemi di avvio, timeout di ispezione e prove di tenuta HVLD.","Particelle, allineamento, deep learning e difetti.","Trova il manuale in base al codice dell’azionamento e alla versione firmware."]
       }[code];tips.forEach((tip,i)=>document.getElementById("home-tip-"+i).textContent=tip);
-      for(const id of ["nav-directory","home-directory","directory-title"]) document.getElementById(id).textContent=dir;
+      for(const id of ["nav-directory","home-directory"]) document.getElementById(id).textContent=dir;
       select.setAttribute("aria-label", site.languageLabel);
       pageTitle.textContent = version.title;
       languageLabel.textContent = site.languageLabel;
@@ -2886,5 +2878,9 @@
     if (savedLanguage && versions[savedLanguage]) { select.value = savedLanguage; }
     renderLanguage(select.value);
   </script>
+  <script src="manual.js"></script>
+<script src="search-data.js"></script>
+<script src="search.js"></script>
+<script src="inside.js"></script>
 </body>
 </html>
