@@ -1,0 +1,29 @@
+/* Keep the selector accessible while a long lesson is being read. */
+.quick-lang {display:none}
+@media screen {
+  .reader-bar + .doc-path .quick-lang {order:2}
+  .reader-bar + .doc-path.pinned .quick-lang {
+    display:inline-flex; position:relative; flex:none; align-items:center; justify-content:center;
+    min-width:44px; height:44px; color:#344256; font:600 .88rem/1.25 system-ui,sans-serif;
+    border-radius:6px; cursor:pointer;
+  }
+  .quick-lang::after {content:'';width:.4rem;height:.4rem;border:solid #687586;border-width:0 2px 2px 0;
+    transform:translateY(-2px) rotate(45deg);margin-inline-start:.42rem}
+  .quick-lang select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
+    font-size:max(1rem,16px);touch-action:manipulation}
+  .quick-lang:focus-within {outline:2px solid #315d8d;outline-offset:-2px}
+  .quick-lang:active {background:#edf1f6}
+  .reader-bar + .doc-path .reader-toc {order:3}
+  .reader-main :is(p,figcaption,td,li,dd,dt,h3,h4) {overflow-wrap:anywhere}
+  .reader-main :is(table,pre) {max-width:100%}
+  @media(max-width:440px){
+    body .reader-bar + .doc-path.return-bar.pinned {gap:.35rem;padding-inline:.5rem}
+    .reader-bar + .doc-path.return-bar .reader-label {gap:.45rem}
+    .reader-bar + .doc-path .reader-toc {max-width:40%}
+  }
+  @media(max-width:360px){
+    body .reader-bar + .doc-path.pinned .return-title {display:none}
+    body .reader-bar + .doc-path.pinned .quick-lang {margin-inline-start:auto}
+    body .reader-bar + .doc-path.pinned .reader-toc {margin-inline-start:0}
+  }
+}

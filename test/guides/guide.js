@@ -2,7 +2,7 @@
   "use strict";
   const langs = ["zh","en","fr","ru","tr","es","it"];
   const L = {
-    readLesson:"阅读图文教程|Read the illustrated guide (Chinese)|Lire le tutoriel illustré (chinois)|Открыть инструкцию с иллюстрациями (на китайском)|Görsel kılavuzu oku (Çince)|Leer el tutorial ilustrado (chino)|Leggi la guida illustrata (cinese)",
+    readLesson:"阅读图文教程|Read the illustrated guide|Lire le tutoriel illustré|Открыть инструкцию с иллюстрациями|Görsel kılavuzu oku|Leer el tutorial ilustrado|Leggi la guida illustrata",
     procedure:"详细调试步骤|Detailed field procedure|Procédure détaillée|Подробный порядок действий|Ayrıntılı saha adımları|Procedimiento detallado|Procedura dettagliata",
     overview:"适用范围与注意事项|Scope and cautions|Champ d’application et précautions|Применимость и ограничения|Kapsam ve uyarılar|Alcance y precauciones|Ambito e precauzioni",
     reference:"依据|Reference|Référence|Источник|Kaynak|Referencia|Riferimento",
@@ -19,7 +19,7 @@
     refs:"历史版本参考|Legacy versions|Anciennes versions|Архивные версии|Eski sürümler|Versiones anteriores|Versioni precedenti",
     photos:"对照图 · 点图查看大图|Reference images · select to enlarge|Images de référence · sélectionner pour agrandir|Иллюстрации · нажмите для увеличения|Referans görseller · büyütmek için seçin|Imágenes de referencia · pulse para ampliar|Immagini di riferimento · selezionare per ingrandire",
     sources:"资料依据（中文原资料）|Sources (Chinese originals)|Sources (originaux chinois)|Источники (на китайском)|Kaynaklar (Çince asıllar)|Fuentes (originales en chino)|Fonti (originali in cinese)",
-    hvld:"高压手册：按瓶型调试（中文）|HVLD manual: setup by container (Chinese)|Manuel HVLD : réglage par contenant (chinois)|Руководство HVLD: настройка по таре (китайский)|HVLD kılavuzu: kaba göre ayar (Çince)|Manual HVLD: ajuste por envase (chino)|Manuale HVLD: regolazione per contenitore (cinese)",
+    hvld:"高压手册：按瓶型调试|HVLD manual: setup by container type|Manuel HVLD : réglage par type de contenant|Руководство HVLD: настройка по типу ёмкости|HVLD kılavuzu: kap tipine göre ayar|Manual HVLD: ajuste por tipo de envase|Manuale HVLD: regolazione per tipo di contenitore",
     board:"LED 电源卡板|LED power board|Carte d’alimentation LED|Плата питания светодиодов|LED besleme kartı|Tarjeta de alimentación LED|Scheda di alimentazione LED",
     lamp:"底部光源位置|Bottom light location|Position de la source inférieure|Расположение нижней подсветки|Alt ışığın konumu|Posición de la luz inferior|Posizione della luce inferiore",
     tree:"工程树中的 EtherCAT 设备|EtherCAT device in the project tree|Équipement EtherCAT dans l’arborescence|Устройство EtherCAT в дереве проекта|Proje ağacında EtherCAT aygıtı|Dispositivo EtherCAT en el árbol del proyecto|Dispositivo EtherCAT nell’albero di progetto",
@@ -79,7 +79,6 @@
       const overview=el("details","guide-overview"),steps=el("ol","guide-steps"),stepTitle=bind(el("h2"),"procedure");
       overview.append(bind(el("summary"),"overview"),body);
       const lesson=bind(go("lessons/"+id+"/index.html","lesson-primary"),"readLesson");
-      lesson.hreflang="zh-CN";
       view.append(back,title,lesson,stepTitle,steps);
       const parts=[0,1,2].map(i=>{const b=el("div","guide-block"),num=el("b"),p=el("p");
         num.textContent="0"+(i+1);b.append(num,p);body.append(b);return p;});

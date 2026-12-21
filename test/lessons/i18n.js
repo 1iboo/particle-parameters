@@ -1,4 +1,4 @@
-// Navigation and editorial copy only. Leave the supplied lesson text and images intact.
+// Shared headings and per-lesson translations. The original Chinese DOM remains the source.
 (() => {
   'use strict';
   const codes=['en','fr','ru','tr','es','it'];
@@ -31,9 +31,9 @@
     'pp. 4–6 · Sample recheck records|p. 4–6 · Relevés de revérification des échantillons|С. 4–6 · Результаты повторной проверки образцов|s. 4–6 · Numune doğrulama kayıtları|Págs. 4–6 · Registros de revisión de muestras|Pagg. 4–6 · Risultati della verifica dei campioni',
     'pp. 7–8 · In-line test|p. 7–8 · Essai en ligne|С. 7–8 · Испытание в составе линии|s. 7–8 · Hat üzerinde test|Págs. 7–8 · Prueba en línea|Pagg. 7–8 · Prova in linea'
   ]);
-  group('legacy','Legacy particle inspection software · Settings and setup|Anciens logiciels de contrôle des particules · Paramètres et réglages|Ранние версии ПО контроля частиц · Параметры и настройка|Eski partikül kontrol yazılımları · Parametreler ve ayarlar|Versiones anteriores del software de inspección de partículas · Parámetros y ajustes|Versioni precedenti del software di ispezione particellare · Parametri e regolazione',[
-    'Particle inspection parameters by version for commissioning staff|Paramètres par version pour la mise en service|Параметры контроля частиц по версиям для наладчиков|Devreye alma ekibi için sürümlere göre partikül kontrol parametreleri|Parámetros por versión para la puesta en marcha|Parametri per versione per i tecnici di messa in servizio',
-    '2021-10-28 · General particle inspection software parameters|2021-10-28 · Paramètres du logiciel standard de contrôle des particules|2021-10-28 · Параметры стандартного ПО контроля частиц|2021-10-28 · Standart partikül kontrol yazılımının parametreleri|2021-10-28 · Parámetros del software estándar de inspección de partículas|2021-10-28 · Parametri del software standard di ispezione particellare',
+  group('legacy','Legacy particle inspection software · Settings and setup|Anciens logiciels de contrôle des particules · Paramètres et réglages|Ранние версии ПО контроля частиц · Параметры и настройка|Eski parçacık kontrol yazılımları · Parametreler ve ayarlar|Versiones anteriores del software de inspección de partículas · Parámetros y ajustes|Versioni precedenti del software di ispezione particellare · Parametri e regolazione',[
+    'Particle inspection parameters by version for commissioning staff|Paramètres par version pour la mise en service|Параметры контроля частиц по версиям для наладчиков|Devreye alma ekibi için sürümlere göre parçacık kontrol parametreleri|Parámetros por versión para la puesta en marcha|Parametri per versione per i tecnici di messa in servizio',
+    '2021-10-28 · General particle inspection software parameters|2021-10-28 · Paramètres du logiciel standard de contrôle des particules|2021-10-28 · Параметры стандартного ПО контроля частиц|2021-10-28 · Standart parçacık kontrol yazılımının parametreleri|2021-10-28 · Parámetros del software estándar de inspección de partículas|2021-10-28 · Parametri del software standard di ispezione particellare',
     'Standard version · Parameter overview|Version standard · Présentation des paramètres|Стандартная версия · Обзор параметров|Standart sürüm · Parametrelere genel bakış|Versión estándar · Resumen de parámetros|Versione standard · Panoramica dei parametri',
     'Chinese–English guide to adjusting inspection parameters|Guide chinois–anglais de réglage des paramètres d’inspection|Китайско-английское руководство по настройке параметров контроля|Kontrol parametrelerini ayarlama kılavuzu (Çince ve İngilizce)|Guía de ajuste de los parámetros de inspección en chino e inglés|Guida in cinese e inglese alla regolazione dei parametri di ispezione',
     'Software versions and setup tips|Versions du logiciel et conseils de réglage|Версии ПО и рекомендации по настройке|Yazılım sürümleri ve ayar önerileri|Versiones de software y recomendaciones de ajuste|Versioni software e suggerimenti per la regolazione'
@@ -74,10 +74,10 @@
     '9–10 · Read the hardware configuration|9–10 · Lire la configuration matérielle|9–10 · Чтение конфигурации оборудования|9–10 · Donanım yapılandırmasını okuma|9–10 · Leer la configuración de hardware|9–10 · Lettura della configurazione hardware',
     '11 · Check that all modules are in OP|11 · Vérifier que tous les modules sont à l’état OP|11 · Проверка состояния OP всех модулей|11 · Tüm modüllerin OP durumunda olduğunu doğrulama|11 · Comprobar que todos los módulos estén en OP|11 · Verifica dello stato OP di tutti i moduli'
   ]);
-  const particle='Particle inspection station setup|Réglage du poste de contrôle des particules|Настройка станции контроля частиц|Partikül kontrol istasyonu ayarları|Ajuste de la estación de inspección de partículas|Regolazione della stazione di ispezione particellare';
+  const particle='Particle inspection station setup|Réglage du poste de contrôle des particules|Настройка станции контроля частиц|Parçacık kontrol istasyonu ayarları|Ajuste de la estación de inspección de partículas|Regolazione della stazione di ispezione particellare';
   const contents='Contents|Sommaire|Содержание|İçindekiler|Índice|Indice';
   const topics=[
-    '1. Principles of particle inspection|1. Principes du contrôle des particules|1. Принципы контроля частиц|1. Partikül kontrol prensipleri|1. Principios de inspección de partículas|1. Principi di ispezione particellare',
+    '1. Principles of particle inspection|1. Principes du contrôle des particules|1. Принципы контроля частиц|1. Parçacık kontrol prensipleri|1. Principios de inspección de partículas|1. Principi di ispezione particellare',
     '2. Optical setup|2. Réglage optique|2. Настройка оптики|2. Optik ayarlar|2. Ajuste de la óptica|2. Regolazione ottica',
     '3. Mechanical checks|3. Vérifications mécaniques|3. Проверка механики|3. Mekanik kontroller|3. Comprobaciones mecánicas|3. Verifiche meccaniche',
     '4. Inspection parameter adjustment|4. Réglage des paramètres d’inspection|4. Настройка параметров контроля|4. Kontrol parametrelerinin ayarlanması|4. Ajuste de los parámetros de inspección|4. Regolazione dei parametri di ispezione'
@@ -88,14 +88,14 @@
   const errors='Common faults|Anomalies courantes|Частые неисправности|Sık karşılaşılan sorunlar|Fallos frecuentes|Anomalie comuni';
   group('particle',particle,[particle, contents,
     'Vial spinning and rapid stopping to create relative motion|Rotation et arrêt rapide du flacon pour créer un mouvement relatif|Вращение и резкая остановка флакона для создания относительного движения|Bağıl hareket için flakonu döndürme ve hızla durdurma|Giro y parada rápida del vial para generar movimiento relativo|Rotazione e arresto rapido del flaconcino per creare moto relativo',
-    'How the software identifies particles|Critères de détection du logiciel|Как программа выявляет частицы|Yazılımın partikül tespit yöntemi|Cómo identifica el software las partículas|Come il software identifica le particelle',
+    'How the software identifies particles|Critères de détection du logiciel|Как программа выявляет частицы|Yazılımın parçacık tespit yöntemi|Cómo identifica el software las partículas|Come il software identifica le particelle',
     topics[1],focus,focus,
-    'How machine settings affect particle inspection|Influence des réglages de la machine sur le contrôle des particules|Влияние параметров машины на контроль частиц|Makine ayarlarının partikül kontrolüne etkisi|Efecto de los ajustes de la máquina en la inspección de partículas|Influenza dei parametri della macchina sull’ispezione particellare',
+    'How machine settings affect particle inspection|Influence des réglages de la machine sur le contrôle des particules|Влияние параметров машины на контроль частиц|Makine ayarlarının parçacık kontrolüne etkisi|Efecto de los ajustes de la máquina en la inspección de partículas|Influenza dei parametri della macchina sull’ispezione particellare',
     topics[3],sequence,sequence,
     'External parameters|Paramètres externes|Внешние параметры|Harici parametreler|Parámetros externos|Parametri esterni',
     roi,roi,errors,errors
   ]);
-  group('particle-principle','Principles of foreign particle detection|Principes de détection des particules étrangères|Принципы выявления посторонних частиц|Yabancı partikül tespit prensipleri|Principios de detección de partículas extrañas|Principi di rilevamento delle particelle estranee',[
+  group('particle-principle','Principles of foreign particle detection|Principes de détection des particules étrangères|Принципы выявления посторонних частиц|Yabancı parçacık tespit prensipleri|Principios de detección de partículas extrañas|Principi di rilevamento delle particelle estranee',[
     'Detection principle|Principe de détection|Принцип обнаружения|Tespit prensibi|Principio de detección|Principio di rilevamento',
     'Inspection parameters|Paramètres d’inspection|Параметры контроля|Kontrol parametreleri|Parámetros de inspección|Parametri di ispezione'
   ]);
@@ -236,7 +236,7 @@
     bind(main.querySelector(':scope > header > p'),introductions[id]);
     main.querySelectorAll('.editor-note,.notice,.note').forEach((node,i)=>bind(node,notes[id]?.[i],node.querySelector('strong')?publicNote:''));
     if(id==='lyo')bind(main.querySelector('aside'),
-      'The English source specifies 290 microseconds (µs), but the Chinese source says 290 milliseconds (ms), a factor of 1,000. The original text follows. Do not use the Chinese value directly as a setting. Check the unit displayed on this machine and the applicable recipe during setup.|La version anglaise indique 290 microsecondes (µs), la version chinoise 290 millisecondes (ms), soit un facteur de 1 000. Le texte original suit. Ne reprenez pas directement la valeur chinoise comme réglage. Vérifiez l’unité affichée sur la machine et la recette applicable.|В английском тексте указано 290 микросекунд (мкс), в китайском — 290 миллисекунд (мс). Разница в 1000 раз. Ниже приведён оригинал. Не используйте значение из китайского текста напрямую как уставку. При настройке проверьте единицы на экране машины и соответствующий рецепт.|İngilizce metinde 290 mikrosaniye (µs), Çince metinde 290 milisaniye (ms) yazmaktadır. Arada 1000 kat fark vardır. Özgün metin aşağıdadır. Çince değeri doğrudan ayar değeri olarak kullanmayın. Ayar sırasında makine ekranındaki birimi ve ilgili reçeteyi doğrulayın.|El texto inglés indica 290 microsegundos (µs) y el chino 290 milisegundos (ms), una diferencia de un factor de 1000. A continuación se reproduce el original. No use directamente el valor chino como ajuste. Compruebe la unidad en pantalla de la máquina y la receta aplicable.|Il testo inglese indica 290 microsecondi (µs), quello cinese 290 millisecondi (ms), con una differenza di un fattore 1000. Di seguito il testo originale. Non usare direttamente il valore cinese come impostazione. Verificare l’unità indicata sulla macchina e la ricetta applicabile.',
+      'The English source specifies 290 microseconds (µs), but the Chinese source says 290 milliseconds (ms), a factor of 1,000. Do not use the Chinese value directly as a setting. Check the unit displayed on this machine and the applicable recipe during setup.|La version anglaise indique 290 microsecondes (µs), la version chinoise 290 millisecondes (ms), soit un facteur de 1 000. Ne reprenez pas directement la valeur chinoise comme réglage. Vérifiez l’unité affichée sur la machine et la recette applicable.|В английском тексте указано 290 микросекунд (мкс), в китайском — 290 миллисекунд (мс). Разница в 1000 раз. Не используйте значение из китайского текста напрямую как уставку. При настройке проверьте единицы на экране машины и соответствующий рецепт.|İngilizce metinde 290 mikrosaniye (µs), Çince metinde 290 milisaniye (ms) yazmaktadır. Arada 1000 kat fark vardır. Çince değeri doğrudan ayar değeri olarak kullanmayın. Ayar sırasında makine ekranındaki birimi ve ilgili reçeteyi doğrulayın.|El texto inglés indica 290 microsegundos (µs) y el chino 290 milisegundos (ms), una diferencia de un factor de 1000. No use directamente el valor chino como ajuste. Compruebe la unidad en pantalla de la máquina y la receta aplicable.|Il testo inglese indica 290 microsecondi (µs), quello cinese 290 millisecondi (ms), con una differenza di un fattore 1000. Non usare direttamente il valore cinese come impostazione. Verificare l’unità indicata sulla macchina e la ricetta applicabile.',
       'Check the original units: |Vérification des unités d’origine : |Проверка единиц в оригинале: |Orijinal birimleri kontrol edin: |Comprobación de las unidades originales: |Verifica delle unità originali: ');
     if(id==='machine'||id==='op')main.querySelectorAll('figure + p').forEach(p=>{
       const match=p.textContent.match(/^原稿 4\.1 · 参数注释图 (\d+)$/);
@@ -256,7 +256,7 @@
         'Creating a default recipe|Création d’une recette par défaut|Создание рецепта по умолчанию|Varsayılan reçete oluşturma|Creación de una receta predeterminada|Creazione di una ricetta predefinita',
         roi,
         'The third major release series began on 2022-03-14 with substantially fewer internal parameters. The example below shows the version of 2022-03-20.|La troisième génération du logiciel est apparue le 14/03/2022 avec beaucoup moins de paramètres internes. L’exemple ci-dessous montre la version du 20/03/2022.|С 14.03.2022 начался выпуск третьего поколения ПО со значительно меньшим числом внутренних параметров. Ниже показана версия от 20.03.2022.|Üçüncü ana sürüm serisi 14.03.2022 tarihinde başladı ve dahili parametre sayısı önemli ölçüde azaldı. Aşağıda 20.03.2022 sürümü örnek olarak gösterilmiştir.|La tercera generación del software comenzó el 14/03/2022 con muchos menos parámetros internos. El ejemplo corresponde a la versión del 20/03/2022.|La terza generazione del software è iniziata il 14/03/2022 con molti meno parametri interni. L’esempio mostra la versione del 20/03/2022.',
-        '4. Tasks for on-site staff during particle inspection setup|4. Tâches du personnel sur site pendant le réglage du contrôle des particules|4. Задачи персонала на объекте при настройке контроля частиц|4. Partikül kontrolü ayarlanırken saha personelinin görevleri|4. Tareas del personal de planta al ajustar la inspección de partículas|4. Attività del personale in loco durante la regolazione dell’ispezione particellare'
+        '4. Tasks for on-site staff during particle inspection setup|4. Tâches du personnel sur site pendant le réglage du contrôle des particules|4. Задачи персонала на объекте при настройке контроля частиц|4. Parçacık kontrolü ayarlanırken saha personelinin görevleri|4. Tareas del personal de planta al ajustar la inspección de partículas|4. Attività del personale in loco durante la regolazione dell’ispezione particellare'
       ];
       main.querySelectorAll('h3').forEach((node,i)=>bind(node,headings[i]));
     }
@@ -274,8 +274,8 @@
         '1-3 · Cable shielding plate|1-3 · Plaque de blindage des câbles|1-3 · Пластина экранирования кабелей|1-3 · Kablo ekranlama plakası|1-3 · Placa de blindaje de los cables|1-3 · Piastra di schermatura dei cavi'
       ],
       'particle-principle':[
-        '1 · Particle detection results|1 · Résultats de détection des particules|1 · Результаты обнаружения частиц|1 · Partikül tespit sonuçları|1 · Resultados de detección de partículas|1 · Risultati del rilevamento di particelle',
-        '2 · Particle detection parameters|2 · Paramètres de détection des particules|2 · Параметры обнаружения частиц|2 · Partikül tespit parametreleri|2 · Parámetros de detección de partículas|2 · Parametri di rilevamento delle particelle',
+        '1 · Particle detection results|1 · Résultats de détection des particules|1 · Результаты обнаружения частиц|1 · Parçacık tespit sonuçları|1 · Resultados de detección de partículas|1 · Risultati del rilevamento di particelle',
+        '2 · Particle detection parameters|2 · Paramètres de détection des particules|2 · Параметры обнаружения частиц|2 · Parçacık tespit parametreleri|2 · Parámetros de detección de partículas|2 · Parametri di rilevamento delle particelle',
         '3 · Inspection region adjustment|3 · Réglage de la zone d’inspection|3 · Настройка области контроля|3 · Kontrol bölgesi ayarı|3 · Ajuste de la zona de inspección|3 · Regolazione dell’area di ispezione'
       ]
     };
@@ -298,16 +298,64 @@
       attr(toc,'aria-label',t=>t(contents));
       toc.querySelectorAll('a').forEach((a,i)=>bind(a,topics[i]));
       main.querySelectorAll('.meta span + span').forEach(n=>bind(n,topics[parseInt(n.textContent,10)-1]));
-      bind(main.querySelector('.edition'),t=>t('Chinese original|Original en chinois|Оригинал на китайском|Çince aslı|Original en chino|Originale in cinese')+' · 2022.11.18');
+      bind(main.querySelector('.edition'),t=>t('Source date|Date du document|Дата источника|Kaynak tarihi|Fecha del original|Data originale')+' · 2022.11.18');
       bind(main.querySelector('.actions a'),t=>t(contents)+' ↓');
     }
     attr(document.querySelector('.reader-id img'),'alt',()=> 'Tofflon');
+    // Bind text nodes rather than replacing block markup: figure links, whitespace,
+    // list numbering, emphasis and the original language survive round trips.
+    const translations=window.lessonBody||{};
+    const nodes=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+    for(let n;n=nodes.nextNode();){
+      const original=n.data,key=original.trim();
+      if(!Object.hasOwn(translations,key))continue;
+      const offset=original.indexOf(key),values=translations[key];
+      bindings.push((code,t)=>{
+        n.data=t?original.slice(0,offset)+values[codes.indexOf(code)]+original.slice(offset+key.length):original;
+      });
+    }
+    // Two manuscripts contain an English parallel text. Preserve standalone
+    // English captions and drawing references that have no Chinese twin.
+    if((id==='lyo'||id==='density')&&window.lessonBody){
+      for(const p of main.querySelectorAll('p[lang="en"]')){
+        const key=p.textContent.trim();
+        if(/^B-[AB]$/.test(key))continue;
+        if(Object.hasOwn(translations,key)){
+          bindings.push((code,t)=>p.lang=t?code:'en');
+        }else{
+          bindings.push((code,t)=>p.hidden=!!t);
+        }
+      }
+    }
+    function readingPosition(){
+      if(scrollY<80)return null;
+      const y=(document.querySelector('.return-bar')?.getBoundingClientRect().height||46)+10;
+      for(let node of main.querySelectorAll('h1,h2,h3,p,li,figure img,dt,dd,tr,figcaption,pre')){
+        // A single image can have several paragraphs of instructions. Track the visible one.
+        if(node.matches('figcaption,li,dd') && node.querySelector('p,li,dt,dd,tr,pre'))continue;
+        if(!node.getClientRects().length)continue;
+        const rect=node.getBoundingClientRect();
+        if(rect.bottom<=y||rect.top>=innerHeight)continue;
+        // Anchor bilingual passages to their corresponding translation.
+        if(node.matches('p[lang="en"]') && node.nextElementSibling?.matches('p:not([lang])')){
+          node=node.nextElementSibling;
+        }
+        return {node,top:rect.top};
+      }
+      return null;
+    }
     const render=()=>{
+      const pos=readingPosition();
       let code=document.querySelector('#language-select')?.value;
       if(!code)try{code=localStorage.getItem('particle-parameter-language');}catch{}
       const t=codes.includes(code)?tr(code):null;
       document.title=t?t(group.title)+' · Tofflon':title;
       bindings.forEach(apply=>apply(code,t));
+      if(pos?.node.getClientRects().length){
+        const rect=pos.node.getBoundingClientRect();
+        const top=Math.max(pos.top,Math.min(58,58-rect.height*.6));
+        window.scrollBy({top:rect.top-top,behavior:'instant'});
+      }
     };
     // Translate the heading before the sticky bar copies it on the select's change event.
     document.addEventListener('change',e=>{if(e.target.id==='language-select')render();},true);
@@ -327,7 +375,7 @@
       'Flickering while the machine is stopped|Scintillement à l’arrêt|Мигание при остановленной машине|Makine dururken titreme|Parpadeo con la máquina parada|Sfarfallio a macchina ferma'
     ],
     density:[
-      'Light absorption at particle station 1|Absorption lumineuse au poste particules 1|Поглощение света на станции контроля частиц 1|Partikül istasyonu 1’de ışık soğurulması|Absorción de luz en la estación de partículas 1|Assorbimento della luce alla stazione particelle 1',
+      'Light absorption at particle station 1|Absorption lumineuse au poste particules 1|Поглощение света на станции контроля частиц 1|Parçacık istasyonu 1’de ışık soğurulması|Absorción de luz en la estación de partículas 1|Assorbimento della luce alla stazione particelle 1',
       'Upper and lower measurement windows|Fenêtres de mesure haute et basse|Верхнее и нижнее окна измерения|Üst ve alt ölçüm pencereleri|Ventanas de medición superior e inferior|Finestre di misura superiore e inferiore',
       'Difference in mean brightness between regions|Écart de luminosité moyenne entre les zones|Разность средней яркости областей|Bölgeler arasındaki ortalama parlaklık farkı|Diferencia de brillo medio entre zonas|Differenza di luminosità media fra le aree',
       'Example value of 544 and comparison with limits|Exemple à 544 et comparaison aux limites|Пример со значением 544 и сравнение с пределами|544 örnek değeri ve sınırlarla karşılaştırma|Ejemplo con 544 y comparación con límites|Esempio con valore 544 e confronto con i limiti'
@@ -393,7 +441,7 @@
       'From sequence capture to recipe storage|De l’acquisition à l’enregistrement de la recette|От захвата серии до сохранения рецепта|Dizi alımından reçete kaydına|De la captura de secuencias al guardado de la receta|Dall’acquisizione al salvataggio della ricetta',
       'Sample terminology and Knapp samples|Terminologie des échantillons et échantillons Knapp|Определения и образцы Кнаппа|Numune terimleri ve Knapp numuneleri|Terminología y muestras Knapp|Terminologia e campioni Knapp',
       'IVS · Per-camera save modes|IVS · Modes d’enregistrement par caméra|IVS · Режимы сохранения для каждой камеры|IVS · Kamera başına kayıt modları|IVS · Modos de guardado por cámara|IVS · Modalità di salvataggio per telecamera',
-      'Frame count, particle size and inspection ratio|Nombre d’images, taille des particules et taux d’inspection|Число кадров, размер частиц и коэффициент контроля|Kare sayısı, partikül boyutu ve kontrol oranı|Número de imágenes, tamaño de partícula y proporción de inspección|Numero di fotogrammi, dimensioni delle particelle e rapporto di ispezione',
+      'Frame count, particle size and inspection ratio|Nombre d’images, taille des particules et taux d’inspection|Число кадров, размер частиц и коэффициент контроля|Kare sayısı, parçacık boyutu ve kontrol oranı|Número de imágenes, tamaño de partícula y proporción de inspección|Numero di fotogrammi, dimensioni delle particelle e rapporto di ispezione',
       'ROI · Liquid level, vial base and sides|ROI · Niveau de liquide, fond et côtés du flacon|ROI · Уровень жидкости, дно и стенки флакона|ROI · Sıvı seviyesi, flakon tabanı ve yanları|ROI · Nivel de líquido, fondo y lados del vial|ROI · Livello del liquido, fondo e pareti del flaconcino',
       'ROI · Missing liquid level or oversized region|ROI · Niveau exclu ou zone trop grande|ROI · Пропуск уровня жидкости или слишком большая область|ROI · Sıvı seviyesini dışarıda bırakan veya çok geniş bölge|ROI · Nivel no incluido o zona excesiva|ROI · Livello escluso o area troppo grande',
       'IVS · log11.txt',

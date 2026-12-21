@@ -30,7 +30,7 @@
   bar.parentNode.after(path);
   const shell=power ? $('body > main') : $('.reader-shell');
   shell.after(end);
-  // Technical source text and chapter headings stay in the supplied language.
+  // The individual manual sets its content language when the translation loads.
   shell.lang='zh-CN';
   if(power)$('.chapter').lang='zh-CN';
 
@@ -47,6 +47,17 @@
     note.textContent=choose('中文原文|Original in Chinese|Original en chinois|Оригинал на китайском|Çince orijinal|Original en chino|Originale in cinese');
     $('a.reader-id,a.mast-brand').setAttribute('aria-label',choose('手册首页|Manual home|Accueil du manuel|Главная страница руководства|Kılavuz ana sayfası|Inicio del manual|Pagina iniziale del manuale'));
     if(power){renderPower();return;}
+    if(window.lessonBody){
+      shell.lang=document.documentElement.lang;
+      note.hidden=true;
+      const shortcut=path.querySelector('.quick-lang');
+      if(shortcut){
+        shortcut.querySelector('span').textContent=lang==='zh'?'中':lang.toUpperCase();
+        const menu=shortcut.querySelector('select');
+        menu.setAttribute('aria-label',select.getAttribute('aria-label'));
+        menu.value=lang;
+      }
+    }
     const toc=$('.reader-label');
     toc.lang=lang;
     toc.textContent=choose('本篇目录|Contents|Sommaire|Содержание|İçindekiler|Índice|Indice');
@@ -128,5 +139,17 @@
     const saved=preference();
     if(e.persisted&&saved&&saved!==lang){select.value=saved;select.dispatchEvent(new Event('change',{bubbles:true}))}
   });
+  if(!power&&window.lessonBody){
+    const shortcut=document.createElement('label'),menu=select.cloneNode(true);
+    shortcut.className='quick-lang';
+    menu.removeAttribute('id');
+    menu.removeAttribute('class');
+    menu.addEventListener('change',()=>{
+      select.value=menu.value;
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    shortcut.append(document.createElement('span'),menu);
+    path.append(shortcut);
+  }
   render(preference());
 })();
