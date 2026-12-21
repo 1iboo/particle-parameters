@@ -48,7 +48,8 @@
     }
   });
   function localize(){
-    const chosen=$('#language-select')?.value||localStorage.getItem('particle-parameter-language');
+    let chosen=$('#language-select')?.value;
+    if(!chosen)try{chosen=localStorage.getItem('particle-parameter-language')}catch{}
     language=Object.hasOwn(words,chosen)?chosen:'zh';
     strings=words[language];index=null;
     opener.lastChild.textContent=strings[0];
@@ -56,6 +57,7 @@
     opener.setAttribute('aria-label',strings[0]);panel.setAttribute('aria-label',strings[0]);
     close.textContent=strings[6];
     input.placeholder=strings[0];input.setAttribute('aria-label',strings[1]);
+    if(panel.open)render(input,list);
     if(home){
       home.placeholder=matchMedia('(max-width:480px)').matches?strings[0]:strings[1];home.setAttribute('aria-label',strings[1]);
       render(home,$('.matches'));
@@ -65,12 +67,30 @@
   const fold=s=>s.normalize('NFKD').toLowerCase().replace(/[\s._\p{M}-]+/gu,'').replaceAll('ı','i');
   function build(){
     const {rows,plc}=data.locales[language];
-    const main=rows.map((r,i)=>({...r,id:String(i),alias:[r.alias,data.locales.zh.rows[i].name,data.locales.en.rows[i].name].join(' ')}));
-    const drives=data.drives.map(d=>{
-      const names=language==='zh'&&d.zh.length?d.zh:d.titles;
-      return {id:d.code,code:d.code,name:d.code+' · '+names[0],group:plc,body:d.firmware.join('  ·  '),alias:[...d.titles,...d.zh].join(' '),url:'#drive-manuals'};
+    const main=rows.map((r,i)=>{
+      const item={...r,id:String(i),alias:[r.alias,data.locales.zh.rows[i].name,data.locales.en.rows[i].name].join(' ')};
+      if(r.url==='#drive-manuals'&&!r.selector){
+        item.body='Rexroth IndraDrive · MPx-02 / MPx-03 / HMV · MPx-16 / MPx-17 / MPx-18';
+      }
+      return item;
     });
-    return [...main,...data.extra,...drives].map(r=>({...r,title:fold(r.name),keys:fold(r.alias||''),section:fold(r.group),full:fold(r.body)}));
+    const drives=data.drives.map(d=>{
+      // The index deduplicates identical titles but retains the firmware order.
+      const names=d.firmware.map((fw,i)=>language==='zh'?(d.zh[i]||d.zh[0]):
+        window.driveTitle(d.code,language,d.titles[i]||d.titles[0],fw.startsWith('MPx-02')?'mpx02-03-zh':'mpx16-18-en'));
+      const split=new Set(names).size>1;
+      const variants=split?d.firmware.map((fw,i)=>fw+' · '+names[i]):null;
+      return {id:d.code,code:d.code,name:split?d.code:d.code+' · '+names[0],group:plc,variants,
+        body:(variants||d.firmware).join('  ·  '),alias:[...names,...d.titles,...d.zh].join(' '),url:'#drive-manuals'};
+    });
+    // Keep the original document text searchable without displaying it in translated snippets.
+    const lessons=language==='zh'?data.extra.filter(x=>x.url.startsWith('lessons/')):window.lessonSearchRows(language);
+    const cards=[...lessons,...window.hvSearchRows(language)];
+    const extra=data.extra.map((source,i)=>{
+      const card=cards[i];
+      return {...source,...card,alias:[source.alias,source.group,source.name].join(' '),original:source.body};
+    });
+    return [...main,...extra,...drives].map(r=>({...r,title:fold(r.name),keys:fold(r.alias||''),section:fold(r.group),full:fold(r.body+' '+(r.original||''))}));
   }
   function resultsFor(value){
     index??=build();
@@ -188,7 +208,13 @@
         const r=matches[n],a=el('a','find-hit');
         a.href=urlFor(r).href;
         a.append(el('small','',r.group),fragment(r.name,terms));
-        if(r.body)a.append(fragment(r.body,terms,true));
+        if(r.variants){
+          for(const text of r.variants){
+            const line=fragment(text,terms);
+            line.className='find-snippet find-variant';
+            a.append(line);
+          }
+        }else if(r.body)a.append(fragment(r.body,terms,true));
         a.onclick=e=>go(e,r);
         rows.append(a);
       }
@@ -222,6 +248,7 @@
     });
   }
   localize();
+  window.addEventListener('pageshow',e=>{if(e.persisted)localize()});
   bind(input,list);
   document.addEventListener('change',e=>{if(e.target.id==='language-select')localize()});
   if(home){

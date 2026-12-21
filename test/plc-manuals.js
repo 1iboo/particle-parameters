@@ -85,6 +85,12 @@
   const summary = document.getElementById("diagnostic-summary");
   const total = document.getElementById("diagnostic-total");
   const manualList = document.getElementById("drive-manual-list");
+  const examples = document.querySelector(".diagnostic-examples");
+  const exampleLabels = {
+    zh: "示例诊断码", en: "Sample diagnostic codes", fr: "Exemples de codes de diagnostic",
+    ru: "Примеры диагностических кодов", tr: "Örnek tanı kodları",
+    es: "Ejemplos de códigos de diagnóstico", it: "Esempi di codici diagnostici"
+  };
   let language = "zh";
 
   const t = key => (translations[language] && translations[language][key]) || translations.en[key] || translations.zh[key] || key;
@@ -103,7 +109,7 @@
     manuals.forEach(manual => {
       const card = element("article", "manual-card");
       card.appendChild(element("span", "manual-card-tag", manual.firmware));
-      card.appendChild(element("h3", "", manual.title));
+      card.appendChild(element("h3", "", window.driveManualTitle(manual, language)));
       const meta = element("div", "manual-card-meta");
       meta.appendChild(element("span", "", `${t("firmwareLabel")}: ${manual.firmware}`));
       meta.appendChild(element("span", "", `${t("pagesLabel")}: ${manual.pages}`));
@@ -124,15 +130,19 @@
     manualList.replaceChildren(fragment);
   };
 
+  const displayTitle = record => language === "zh" ? record.titleZh || record.title
+    : window.driveTitle(record.code, language, record.title, record.manual);
+  const searchKey = text => text.normalize("NFKD").replace(/\p{M}/gu, "").toUpperCase();
   const renderResults = () => {
     if (!results) return;
-    const query = (searchInput ? searchInput.value : "").trim().toLocaleUpperCase();
+    const query = searchKey((searchInput ? searchInput.value : "").trim());
     const manual = manualFilter ? manualFilter.value : "all";
     const category = classFilter ? classFilter.value : "all";
     const matches = records
       .filter(record => manual === "all" || record.manual === manual)
       .filter(record => category === "all" || record.code.startsWith(category))
-      .filter(record => !query || record.code.includes(query) || record.title.toLocaleUpperCase().includes(query) || (record.titleZh || "").toLocaleUpperCase().includes(query))
+      .filter(record => !query || record.code.includes(query) ||
+        [displayTitle(record), record.title, record.titleZh].some(title => title && searchKey(title).includes(query)))
       .sort((a, b) => {
         if (query && a.code === query && b.code !== query) return -1;
         if (query && b.code === query && a.code !== query) return 1;
@@ -146,8 +156,8 @@
       const row = element("article", "diagnostic-result");
       row.appendChild(element("span", "diagnostic-code", record.code));
       const titleGroup = element("span", "diagnostic-title-group");
-      const translatedTitle = record.titleZh || record.title;
-      titleGroup.appendChild(element("span", "diagnostic-title", language === "zh" ? translatedTitle : record.title));
+      const translatedTitle = displayTitle(record);
+      titleGroup.appendChild(element("span", "diagnostic-title", translatedTitle));
       if (language === "zh" && translatedTitle !== record.title) {
         titleGroup.appendChild(element("span", "diagnostic-original", record.title));
       }
@@ -173,6 +183,7 @@
       if (value) node.textContent = value;
     });
     if (searchInput) searchInput.placeholder = t("searchPlaceholder");
+    if (examples) examples.setAttribute("aria-label", exampleLabels[language]);
     if (total) total.textContent = format(t("totalEntries"), { count: records.length.toLocaleString(language) });
     renderManuals();
     renderResults();

@@ -30,6 +30,7 @@
     const item=make('li');item.append(a);list.append(item);return a;
   });
   const known=new Set(links.map(a=>a.hash));
+  window.localizeLesson?.(main,chapters,links);
   // Only hide redundant editorial tables of contents. In particular keep the
   // original particle deck's contents slide and any outside/supplemental links.
   for (const node of main.querySelectorAll(':scope > nav,:scope > details')) {
@@ -51,7 +52,7 @@
   }
   function update(){
     pending=false;
-    const line=wide.matches?30:Math.max(0,summary.getBoundingClientRect().bottom)+12;
+    const line=wide.matches?70:Math.max(0,summary.getBoundingClientRect().bottom)+12;
     let idx=0;for(let i=1;i<chapters.length && chapters[i].getBoundingClientRect().top<=line;i++)idx=i;
     if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)idx=chapters.length-1;
     select(idx);

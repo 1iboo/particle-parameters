@@ -566,7 +566,8 @@
 <link rel="stylesheet" href="search.css">
 <link rel="stylesheet" href="inside.css?v=nav-20261221-2">
 <link rel="stylesheet" href="issues.css?v=nav-20261221">
-<link rel="stylesheet" href="lightbox.css?v=nav-20261221"></head>
+<link rel="stylesheet" href="lightbox.css?v=nav-20261221">
+<link rel="stylesheet" href="trail.css?v=lang-20261221"></head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" data-view-link="home" aria-label="返回首页">
@@ -867,15 +868,17 @@
   <script src="registration-parameters.js"></script>
   <script src="advanced-parameters.js"></script>
   <script src="workflow-prototype.js?v=nav-20261221"></script>
-  <script src="hvld/entry.js?v=nav-20261221"></script>
+  <script src="hvld/entry.js?v=lang-20261221"></script>
   <script src="mysql-support.js?v=nav-20261221"></script>
   <script src="kvm-support.js"></script>
   <script src="drive-diagnostics-data.js"></script>
-  <script src="plc-manuals.js"></script>
+  <script src="drive-i18n.js?v=lang-20261221"></script>
+  <script src="plc-manuals.js?v=lang-20261221"></script>
   <script src="guides/topics.js?v=guide-grid3"></script>
   <script src="guides/procedures.js?v=guide-grid3"></script>
   <script src="guides/source-notes.js?v=guide-grid3"></script>
-  <script src="guides/guide.js?v=nav-20261221"></script>
+  <script src="guides/notes-i18n.js?v=lang-20261221"></script>
+  <script src="guides/guide.js?v=lang-20261221"></script>
   <script>
     const versions = {
   "zh": {
@@ -2810,7 +2813,8 @@
       // Each language uses the same row order. Keep the reader on the same
       // parameter even when longer translations change preceding row heights.
       const view = shownView && document.getElementById(shownView);
-      const topEdge = () => Math.max(0,document.querySelector(".site-header").getBoundingClientRect().bottom);
+      const topEdge = () => Math.max(0,document.querySelector(".site-header").getBoundingClientRect().bottom,
+        view?.querySelector(".return-bar")?.getBoundingClientRect().bottom || 0);
       const oldEdge = topEdge();
       const row = view && scrollY > 0 && Array.from(view.querySelectorAll("tbody[id] tr")).find(el=>{
         const r=el.getBoundingClientRect();return r.bottom>oldEdge && r.top<innerHeight;
@@ -2829,6 +2833,7 @@
         it:["Manuale di diagnostica delle macchine per ispezione visiva Tofflon","Guida ai parametri","Per gli allarmi consultare la diagnostica; per le impostazioni degli algoritmi aprire la guida ai parametri."]
       })[code];
       Object.assign(site,{brand,homeTitle:brand,homeDocTitle:brand,homeCopy:lead});
+      document.querySelector(".site-header .brand").setAttribute("aria-label", site.navHome);
       const tips={
         zh:["按现象查原因：软件启动、检测超时、高压检漏。","粒子检测、定位配准、DL 和缺陷检测。","按驱动器诊断码及固件版本查阅对应手册。"],
         en:["Find help with startup failures, inspection timeouts and HVLD.","Particle detection, registration, deep learning and defect detection.","Look up drive diagnostics by code and firmware version."],
@@ -2895,10 +2900,12 @@
   </script>
   <script src="manual.js?v=nav-20261221"></script>
 <script src="search-data.js?v=nav-20261221"></script>
-<script src="search.js?v=nav-20261221"></script>
+<script src="lessons/i18n.js?v=lang-20261221"></script>
+<script src="hvld/text.js?v=lang-20261221"></script>
+<script src="search.js?v=lang-20261221"></script>
 <script src="inside.js?v=nav-20261221"></script>
 <script src="compact.js?v=nav-20261221"></script>
-<script src="trail.js?v=nav-20261221"></script>
+<script src="trail.js?v=lang-20261221"></script>
 <script src="lightbox.js?v=nav-20261221"></script>
 </body>
 </html>

@@ -51,15 +51,62 @@ const info={
 "80":["","当前参数存储区校验失败。","优先回退至备份区；备份也失败则恢复出厂默认。","设备可能继续运行；人员必须按批准配方重新核对参数，不能把默认值当作已验证值。"]
 };
 const q=document.querySelector("#query"),out=document.querySelector("#results");
+const source = [...document.querySelectorAll('[data-hv]')].map(node => ({
+ node, zh: node.textContent, path: node.dataset.hv.split('.')
+}));
+const heading = document.querySelector('.chapter h1');
+const subtitle = document.querySelector('.chapter p');
+const meta = document.querySelector('#originals .meta');
+const viewer = document.querySelector('.viewer-sheet');
+const documents = [...document.querySelectorAll('.downloads li')].map(li => ({
+ title:li.querySelector('strong'), label:li.querySelector('small'),
+ zh:li.querySelector('strong').textContent, original:li.querySelector('small').textContent
+}));
+const original = {title:heading.textContent, subtitle:subtitle.textContent, meta:meta.textContent,
+ sheet:viewer.getAttribute('aria-label'), page:document.title};
+let pack;
+window.renderHvld = lang => {
+ pack = window.hvPack(lang);
+ for(const {node,zh,path:[id,key]} of source) node.textContent=pack?pack[id][key]:zh;
+ heading.textContent=pack?.title||original.title;
+ subtitle.textContent=pack?.subtitle||original.subtitle;
+ meta.textContent=pack?.meta||original.meta;
+ viewer.setAttribute('aria-label',pack?.sheet||original.sheet);
+ document.title=pack?pack.title+' | Tofflon · HVLD':original.page;
+ documents.forEach(({title,label,zh,original},i)=>{
+  title.textContent=pack?pack[['safetyDoc','codeDoc','slideDoc'][i]]:zh;
+  label.textContent=pack?original.replace('页',pack.pages):original;
+ });
+ search();
+};
 function search(){
  document.querySelector("#clear-query").hidden=!q.value;
  const s=q.value.trim(),hex=/^(?:0x)?([a-f\d]{1,2})$/i.exec(s);
- const found=rows.filter(([k,n,d])=>!s||(hex?k===hex[1].toUpperCase().padStart(2,"0"):(n+d+info[k].join("")).includes(s)));
+ const locale=document.documentElement.lang;
+ const fold=value=>value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{M}/gu,'');
+ const found=rows.filter(([k,n,d])=>!s||(hex?k===hex[1].toUpperCase().padStart(2,"0"):
+   fold([n,d,...info[k],...(pack?.codes[k]||[])].join(" ")).includes(fold(s))));
+ const open=new Set([...out.querySelectorAll('details[open]')].map(el=>el.parentElement.dataset.code));
  out.replaceChildren();document.querySelector("#count").textContent=found.length?"共 "+found.length+" 条":"未找到匹配项。请核对面板字符和固件版本。";
- for(const [k,n,d] of found){const a=document.createElement("article");
- for(const [tag,str] of [["small",(local.has(k)?"显示板本地码":"主板故障码")+" · 十进制 "+parseInt(k,16)],["h3","0x"+k+"　"+n],["p",d]]){const el=document.createElement(tag);el.textContent=str;a.append(el)}
- const box=document.createElement("details"),sum=document.createElement("summary"),dl=document.createElement("dl");sum.textContent="查看触发、动作与恢复";box.append(sum,dl);
- ["面板文本","触发条件","设备动作","恢复与现场注意"].forEach((label,i)=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=info[k][i]||"原表未列故障文字，按面板编号识别。";dl.append(dt,dd)});a.append(box);out.append(a)}
+ for(const [k,zhTitle,zhSummary] of found){
+  const [name,summary,...detail]=pack?pack.codes[k]:[zhTitle,zhSummary,...info[k].slice(1)];
+  const origin=pack?(local.has(k)?pack.local:pack.board):(local.has(k)?"显示板本地码":"主板故障码");
+  const a=document.createElement("article");
+  a.dataset.code=k;
+  for(const [tag,str] of [["small",origin+" · "+(pack?.decimal||"十进制")+" "+parseInt(k,16)],["h3","0x"+k+"　"+name],["p",summary]]){
+   const el=document.createElement(tag);el.textContent=str;a.append(el)
+  }
+  const box=document.createElement("details"),sum=document.createElement("summary"),dl=document.createElement("dl");
+  box.open=open.has(k);
+  sum.textContent="查看触发、动作与恢复";box.append(sum,dl);
+  const labels=pack?[pack.panel,pack.trigger,pack.action,pack.recovery]:["面板文本","触发条件","设备动作","恢复与现场注意"];
+  const fields=[info[k][0]?name:(pack?.noPanel||"原表未列故障文字，按面板编号识别。"),...detail];
+  labels.forEach((label,i)=>{
+   const dt=document.createElement("dt"),dd=document.createElement("dd");
+   dt.textContent=label;dd.textContent=fields[i];dl.append(dt,dd);
+  });
+  a.append(box);out.append(a);
+ }
 }
 function route(){const sections=[...document.querySelectorAll("main>section")];const current=sections.find(s=>"#"+s.id===location.hash)||sections[0];sections.forEach(s=>s.hidden=s!==current);document.querySelectorAll("nav a").forEach(a=>{if(a.hash==="#"+current.id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 document.querySelector("#clear-query").addEventListener("click",()=>{q.value="";search();q.focus()});

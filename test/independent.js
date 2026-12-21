@@ -58,9 +58,9 @@
   function renderPower(){
     const nav=$('main > nav');
     nav.lang=$('#office-preview').lang=$('#originals').lang=lang;
-    $('#originals .meta').lang='zh-CN';
-    $('#preview-title').lang='zh-CN';
-    for(const item of document.querySelectorAll('.downloads strong'))item.lang='zh-CN';
+    shell.lang=$('.chapter').lang=lang;
+    note.textContent='06 / HVLD';
+    window.renderHvld(lang);
     nav.setAttribute('aria-label',choose('手册栏目|Sections|Rubriques|Разделы|Bölümler|Secciones|Sezioni'));
     const labels={
       usage:'使用与安全|Safety|Sécurité|Безопасность|Güvenlik|Seguridad|Sicurezza',
@@ -82,7 +82,7 @@
       a.textContent=a.hasAttribute('download')?download:preview;
       a.setAttribute('aria-label',a.textContent+' · '+a.closest('li').querySelector('strong').textContent);
     }
-    text('#faults label[for="query"]','面板错误号或中文关键词|Panel code or Chinese keyword|Code affiché ou mot-clé chinois|Код на панели или слово на китайском|Panel kodu veya Çince anahtar sözcük|Código del panel o palabra clave en chino|Codice sul pannello o parola chiave in cinese');
+    text('#faults label[for="query"]','面板错误号或中文关键词|Panel code or keyword|Code affiché ou mot-clé|Код на панели или ключевое слово|Panel kodu veya anahtar sözcük|Código del panel o palabra clave|Codice sul pannello o parola chiave');
     $('#query').placeholder=choose('如 07、0C、19 或“漏电”|e.g. 07, 0C, 19|Ex. : 07, 0C, 19|Например, 07, 0C, 19|Örn. 07, 0C, 19|Ej.: 07, 0C, 19|Es. 07, 0C, 19');
     text('#clear-query','清除|Clear|Effacer|Сброс|Temizle|Borrar|Cancella');
     text('#preview-close','关闭预览|Close|Fermer|Закрыть|Kapat|Cerrar|Chiudi');

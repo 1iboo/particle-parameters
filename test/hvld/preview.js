@@ -9,7 +9,9 @@
   let pager = null, resizeObserver = null, pagerWidth = 0;
   let multiTouch = false;
   const pageUrl = n => 'previews/' + active.dataset.preview + '/page-' + String(n).padStart(String(total).length, '0') + '.png';
-  const pageAlt = n => title.textContent + '，第 ' + n + ' 页，共 ' + total + ' 页';
+  const language = () => window.hvPack(document.documentElement.lang);
+  const loading = n => language()?.loading.replace('#',n) || '正在载入第 ' + n + ' 页…';
+  const pageAlt = n => title.textContent + (language() ? ' · ' + n + ' / ' + total : '，第 ' + n + ' 页，共 ' + total + ' 页');
   const wantsPager = () => active?.dataset.preview === 'slides' && !sheet.classList.contains('zoomed')
     && navigator.maxTouchPoints > 0 && CSS.supports('scroll-snap-type', 'x mandatory');
   function markPage(n) {
@@ -39,10 +41,10 @@
       const img = new Image(), status = document.createElement('p');
       img.alt = pageAlt(num);
       img.draggable = false;
-      status.textContent = '正在载入第 ' + num + ' 页…';
+      status.textContent = loading(num);
       img.hidden = true;
       img.onload = () => { status.remove(); img.hidden = false; };
-      img.onerror = () => { status.textContent = '这一页暂未加载成功。请关闭重试，或下载原件。'; };
+      img.onerror = () => { status.textContent = language()?.error || '这一页暂未加载成功。请关闭重试，或下载原件。'; };
       slot.append(status, img);
       img.src = pageUrl(num);
     });
@@ -64,7 +66,7 @@
       const strip = document.createElement('div');
       strip.className = 'slide-pager';
       strip.setAttribute('role', 'group');
-      strip.setAttribute('aria-label', '幻灯片，可左右滑动翻页');
+      strip.setAttribute('aria-label', language()?.swipe || '幻灯片，可左右滑动翻页');
       for (let i = 0; i < total; i++) {
         const slot = document.createElement('div');
         slot.className = 'slide-page';
@@ -119,7 +121,7 @@
     img.hidden = true;
     el('image').replaceWith(img);
     message.hidden = false;
-    message.textContent = '正在载入第 ' + n + ' 页…';
+    message.textContent = loading(n);
     img.onload = () => {
       if (token !== generation) return;
       message.hidden = true;
@@ -127,7 +129,7 @@
     };
     img.onerror = () => {
       if (token !== generation) return;
-      message.textContent = '这一页暂未加载成功。请重新选择页码，或关闭预览后下载原件。';
+      message.textContent = language()?.error || '这一页暂未加载成功。请重新选择页码，或关闭预览后下载原件。';
     };
     img.src = pageUrl(n);
   }

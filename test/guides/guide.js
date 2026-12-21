@@ -6,7 +6,8 @@
     procedure:"详细调试步骤|Detailed field procedure|Procédure détaillée|Подробный порядок действий|Ayrıntılı saha adımları|Procedimiento detallado|Procedura dettagliata",
     overview:"适用范围与注意事项|Scope and cautions|Champ d’application et précautions|Применимость и ограничения|Kapsam ve uyarılar|Alcance y precauciones|Ambito e precauzioni",
     reference:"依据|Reference|Référence|Источник|Kaynak|Referencia|Riferimento",
-    notes:"查参数与判定细节（中文资料对照）|Parameter and decision notes (Chinese source material)|Détails des paramètres et critères (sources en chinois)|Примечания к параметрам и критериям (по-китайски)|Parametre ve karar notları (Çince kaynaklar)|Notas sobre parámetros y criterios (fuentes en chino)|Note su parametri e criteri (fonti in cinese)",
+    notes:"查参数与判定细节|Parameters and acceptance criteria|Paramètres et critères de décision|Параметры и критерии оценки|Parametreler ve değerlendirme ölçütleri|Parámetros y criterios de aceptación|Parametri e criteri di accettazione",
+    project:"本站项目范围|Project limits|Limites du projet|Ограничения проекта|Proje sınırları|Límites del proyecto|Limiti del progetto",
     particleRoi:"旧版 IVS 外部参数：「区域调整」入口（不是所有版本的默认值）|Legacy IVS: region adjustment in external parameters; values are examples|Ancien IVS : réglage de zone dans les paramètres externes, valeurs illustratives|Старый IVS: настройка области во внешних параметрах; значения для примера|Eski IVS: harici parametrelerde bölge ayarı; değerler örnektir|IVS antiguo: ajuste de región en parámetros externos; valores ilustrativos|Vecchio IVS: regolazione area nei parametri esterni; valori di esempio",
     vialCap:"顶光：铝盖检测与瓶头标记，数值仅为原例|Top light: aluminium cap and head markers; example values|Éclairage haut : capsule aluminium et repères, valeurs illustratives|Верхний свет: колпачок и метки; значения из примера|Üst ışık: alüminyum kapak ve baş işaretleri; örnek değerler|Luz superior: tapa de aluminio y marcas, valores del ejemplo|Luce superiore: cappuccio in alluminio e marcatori; valori di esempio",
     vialCrimp:"底光：翻边检测菜单及图像，数值仅为原例|Bottom light: crimp menu and image; example values|Éclairage bas : menu et image du sertissage, valeurs illustratives|Нижний свет: меню и изображение завальцовки; пример значений|Alt ışık: kıvrım menüsü ve görüntü; örnek değerler|Luz inferior: menú e imagen del reborde, valores del ejemplo|Luce inferiore: menu e immagine della bordatura; valori di esempio",
@@ -95,11 +96,7 @@
         }
         li.append(cite);steps.append(li);return {h,p,row,labels:window.guideStepHeadings[id][index]};
       });
-      const notes=el("details","guide-notes"),noteBody=el("dl");noteBody.lang="zh-CN";
-      for(const [name,text,ref] of window.guideSourceNotes[id]){
-        const term=el("dt"),dd=el("dd"),r=el("small","guide-step-source");
-        term.textContent=name;dd.append(document.createTextNode(text));r.textContent=ref;dd.append(r);noteBody.append(term,dd);
-      }
+      const notes=el("details","guide-notes"),noteBody=el("dl");
       notes.append(bind(el("summary"),"notes"),noteBody);view.append(notes,overview);
       const links=el("div","guide-links");view.append(links);
       if(id==="legacy"||id==="particle"){const a=go("#parameters","guide-action");a.dataset.guideNav="nav-parameters";links.append(a)}
@@ -137,7 +134,19 @@
     for(const [id,{back,title,parts,procedure,notes}] of Object.entries(pages)){
       const [heading,...text]=topics[id][lang];title.textContent=heading;
       procedure.forEach(({h,p,labels,row})=>{h.textContent=labels[i];p.textContent=row[i]});
-      if(notes.dataset.language!==lang){notes.open=lang==="zh";notes.dataset.language=lang}
+      if(notes.dataset.language!==lang){
+        const body=notes.querySelector("dl");
+        body.replaceChildren();
+        window.guideSourceNotes[id].forEach(([name,text,ref],j)=>{
+          const [term,detail]=lang==="zh"?[name,text]:window.guideNoteLocales[lang][id][j];
+          const dt=el("dt"),dd=el("dd"),r=el("small","guide-step-source");
+          dt.textContent=term;
+          r.textContent=ref.replace("本站项目范围",tr("project")).replaceAll("；",lang==="zh"?"；":"; ");
+          dd.append(detail,r);body.append(dt,dd);
+        });
+        if(!notes.dataset.language)notes.open=lang==="zh";
+        notes.dataset.language=lang;
+      }
       parts.forEach((p,j)=>p.textContent=text[j]);back.textContent="‹ "+document.getElementById("nav-"+parents["guide-"+id]).textContent;
     }
   }
