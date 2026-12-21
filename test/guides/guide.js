@@ -12,10 +12,9 @@
     vialCap:"顶光：铝盖检测与瓶头标记，数值仅为原例|Top light: aluminium cap and head markers; example values|Éclairage haut : capsule aluminium et repères, valeurs illustratives|Верхний свет: колпачок и метки; значения из примера|Üst ışık: alüminyum kapak ve baş işaretleri; örnek değerler|Luz superior: tapa de aluminio y marcas, valores del ejemplo|Luce superiore: cappuccio in alluminio e marcatori; valori di esempio",
     vialCrimp:"底光：翻边检测菜单及图像，数值仅为原例|Bottom light: crimp menu and image; example values|Éclairage bas : menu et image du sertissage, valeurs illustratives|Нижний свет: меню и изображение завальцовки; пример значений|Alt ışık: kıvrım menüsü ve görüntü; örnek değerler|Luz inferior: menú e imagen del reborde, valores del ejemplo|Luce inferiore: menu e immagine della bordatura; valori di esempio",
     methods:"调试方法|Commissioning guides|Guides de réglage|Руководства по наладке|Devreye alma kılavuzları|Guías de puesta a punto|Guide alla messa a punto",
-    lead:"按工位查成像与检测流程，或按现场现象查对应的排查步骤。|Find an imaging or inspection procedure by station, or start with a symptom.|Choisissez un poste de contrôle ou partez d’un symptôme observé.|Найдите процедуру по станции или начните с наблюдаемого симптома.|İstasyonun görüntüleme ve kontrol adımlarını seçin veya bir belirtiden başlayın.|Busque el procedimiento por estación o empiece por un síntoma.|Cercare la procedura per stazione o partire da un sintomo.",
+    lead:"按工位查看成像与检测方法，查阅整机操作和历史版本资料。|Browse imaging and inspection procedures by station, machine operation guides and legacy references.|Consultez les méthodes d’imagerie et de contrôle par poste, les guides de conduite et la documentation des anciennes versions.|Здесь собраны инструкции по съёмке и контролю на каждой станции, эксплуатации машины и работе с прежними версиями.|İstasyonlara göre görüntüleme ve kontrol yöntemlerini, makine kullanım kılavuzlarını ve eski sürüm belgelerini inceleyin.|Consulte los métodos de captura e inspección por estación, el manejo de la máquina y la documentación de versiones anteriores.|Consultare le procedure di acquisizione e controllo per stazione, le istruzioni per l’uso della macchina e la documentazione delle versioni precedenti.",
     optics:"光学与检测工位|Optics and inspection stations|Optique et postes de contrôle|Оптика и станции контроля|Optik ve kontrol istasyonları|Óptica y estaciones de inspección|Ottica e stazioni di ispezione",
     equipment:"机型与整机操作|Machine types and operation|Machines et conduite|Машины и эксплуатация|Makine tipleri ve kullanım|Tipos de máquina y operación|Tipi di macchina e conduzione",
-    diag:"故障与现场案例|Troubleshooting and field cases|Dépannage et cas de terrain|Диагностика и примеры|Sorun giderme ve saha örnekleri|Diagnóstico y casos de campo|Diagnostica e casi sul campo",
     refs:"历史版本参考|Legacy versions|Anciennes versions|Архивные версии|Eski sürümler|Versiones anteriores|Versioni precedenti",
     photos:"对照图 · 点图查看大图|Reference images · select to enlarge|Images de référence · sélectionner pour agrandir|Иллюстрации · нажмите для увеличения|Referans görseller · büyütmek için seçin|Imágenes de referencia · pulse para ampliar|Immagini di riferimento · selezionare per ingrandire",
     sources:"资料依据（中文原资料）|Sources (Chinese originals)|Sources (originaux chinois)|Источники (на китайском)|Kaynaklar (Çince asıllar)|Fuentes (originales en chino)|Fonti (originali in cinese)",
@@ -35,7 +34,7 @@
     edge:"法兰边缘标记与包络框|Flange edge points and bounding box|Points du contour et cadre de bride|Точки контура фланца и рамка|Flanş kenar noktaları ve kutusu|Puntos del borde y marco de la brida|Punti del bordo e riquadro flangia",
     windows:"上、下亮度测量窗|Upper and lower brightness windows|Fenêtres de luminosité haute et basse|Верхнее и нижнее окна яркости|Üst ve alt parlaklık pencereleri|Ventanas superior e inferior de brillo|Finestre superiore e inferiore di luminosità"
   };
-  const groups = {optics:["particle","lyo","vial","flange","density"],equipment:["machine"],diag:["backlight","op","runtime","leak"],refs:["legacy"]};
+  const groups = {optics:["particle","lyo","vial","flange","density"],equipment:["machine"],refs:["legacy"]};
   const other = {backlight:"support",runtime:"support",leak:"support",op:"plc",legacy:"methods"};
   // Pictures sit under the step they illustrate (one-based). Each original is loaded once.
   const photos = {particle:{3:["particle-roi"]},vial:{3:["vial-cap"],4:["vial-crimp"]},backlight:{2:["board","lamp"]},op:{3:["tree","state"]},lyo:{2:["ba"],4:["correct","wrong","wall","cake"],5:["appear","cakeset","bb"]},flange:{1:["edge"]},density:{2:["windows"]}};
@@ -73,37 +72,40 @@
     toc.append(bind(el("h2"),group));
     for(const id of ids){
       const card=linkTopic(id,"guide-card");card.append(el("span","guide-card-title"));toc.append(card);
-      const view=el("section","view guide-view");
-      view.id="guide-"+id;view.dataset.view=view.id;view.hidden=true;parents[view.id]=other[id]||"methods";
-      const back=go("#"+parents[view.id],"field-back"),title=el("h1"),body=el("div","guide-body");
-      const overview=el("details","guide-overview"),steps=el("ol","guide-steps"),stepTitle=bind(el("h2"),"procedure");
-      overview.append(bind(el("summary"),"overview"),body);
-      const lesson=bind(go("lessons/"+id+"/index.html","lesson-primary"),"readLesson");
-      view.append(back,title,lesson,stepTitle,steps);
-      const parts=[0,1,2].map(i=>{const b=el("div","guide-block"),num=el("b"),p=el("p");
-        num.textContent="0"+(i+1);b.append(num,p);body.append(b);return p;});
-      const procedure=window.guideProcedures[id].map((row,index)=>{
-        const li=el("li"),h=el("h3"),p=el("p"),cite=el("small","guide-step-source");
-        cite.append(bind(el("span"),"reference"),document.createTextNode(" "+refs[id][index]));li.append(h,p);
-        if(photos[id]?.[index+1]){
-          const gallery=el("div","guide-photos");li.append(gallery);
-          for(const key of photos[id][index+1]){
-          const label=captions[key]||key,figure=el("figure","guide-photo"),a=go("guides/media/"+key+".jpg"),img=el("img"),caption=bind(el("figcaption"),label);
-          a.target="_blank";a.rel="noopener";img.loading="lazy";img.decoding="async";img.dataset.guideAlt=label;
-          a.dataset.guideImage=key;a.append(img);figure.append(a,caption);gallery.append(figure);
-          }
-        }
-        li.append(cite);steps.append(li);return {h,p,row,labels:window.guideStepHeadings[id][index]};
-      });
-      const notes=el("details","guide-notes"),noteBody=el("dl");
-      notes.append(bind(el("summary"),"notes"),noteBody);view.append(notes,overview);
-      const links=el("div","guide-links");view.append(links);
-      if(id==="legacy"||id==="particle"){const a=go("#parameters","guide-action");a.dataset.guideNav="nav-parameters";links.append(a)}
-      if(id==="leak")links.append(bind(go("hvld/#setup","guide-action"),"hvld"));
-      const details=el("details"),src=el("ol");for(const name of sources[id]){const li=el("li");li.textContent=name;src.append(li)}
-      src.lang="zh-CN";details.append(bind(el("summary"),"sources"),src);view.append(details);main.append(view);
-      pages[id]={back,title,parts,view,procedure,notes};
     }
+  }
+  // Troubleshooting and PLC topics keep their own routes outside this directory.
+  for(const id of Object.keys(topics)){
+    const view=el("section","view guide-view");
+    view.id="guide-"+id;view.dataset.view=view.id;view.hidden=true;parents[view.id]=other[id]||"methods";
+    const back=go("#"+parents[view.id],"field-back"),title=el("h1"),body=el("div","guide-body");
+    const overview=el("details","guide-overview"),steps=el("ol","guide-steps"),stepTitle=bind(el("h2"),"procedure");
+    overview.append(bind(el("summary"),"overview"),body);
+    const lesson=bind(go("lessons/"+id+"/index.html","lesson-primary"),"readLesson");
+    view.append(back,title,lesson,stepTitle,steps);
+    const parts=[0,1,2].map(i=>{const b=el("div","guide-block"),num=el("b"),p=el("p");
+      num.textContent="0"+(i+1);b.append(num,p);body.append(b);return p;});
+    const procedure=window.guideProcedures[id].map((row,index)=>{
+      const li=el("li"),h=el("h3"),p=el("p"),cite=el("small","guide-step-source");
+      cite.append(bind(el("span"),"reference"),document.createTextNode(" "+refs[id][index]));li.append(h,p);
+      if(photos[id]?.[index+1]){
+        const gallery=el("div","guide-photos");li.append(gallery);
+        for(const key of photos[id][index+1]){
+        const label=captions[key]||key,figure=el("figure","guide-photo"),a=go("guides/media/"+key+".jpg"),img=el("img"),caption=bind(el("figcaption"),label);
+        a.target="_blank";a.rel="noopener";img.loading="lazy";img.decoding="async";img.dataset.guideAlt=label;
+        a.dataset.guideImage=key;a.append(img);figure.append(a,caption);gallery.append(figure);
+        }
+      }
+      li.append(cite);steps.append(li);return {h,p,row,labels:window.guideStepHeadings[id][index]};
+    });
+    const notes=el("details","guide-notes"),noteBody=el("dl");
+    notes.append(bind(el("summary"),"notes"),noteBody);view.append(notes,overview);
+    const links=el("div","guide-links");view.append(links);
+    if(id==="legacy"||id==="particle"){const a=go("#parameters","guide-action");a.dataset.guideNav="nav-parameters";links.append(a)}
+    if(id==="leak")links.append(bind(go("hvld/#setup","guide-action"),"hvld"));
+    const details=el("details"),src=el("ol");for(const name of sources[id]){const li=el("li");li.textContent=name;src.append(li)}
+    src.lang="zh-CN";details.append(bind(el("summary"),"sources"),src);view.append(details);main.append(view);
+    pages[id]={back,title,parts,view,procedure,notes};
   }
   const attach=(target,id)=>document.querySelector(target).append(linkTopic(id,"guide-action"));
   // Workflow translation replaces paragraph text; keep entry links as siblings.

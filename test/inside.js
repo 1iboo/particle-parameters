@@ -6,7 +6,6 @@
     media:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M12 6v12m-6-6h12M8 12a4 4 0 0 1 8 0 4 4 0 0 1-8 0',
     dl:'M5 5h14v14H5z M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
     tools:'M14 5L4 15a3.5 3.5 0 0 0 5 5l10-10M4 5l3-2 13 14-3 3z',
-    case:'M3 5h18v14H3z M6 12h3l2-4 3 8 2-4h2',
     history:'M4 9a8.5 8.5 0 1 1 1 9M4 4v5h5M12 8v5l3 1',
   };
   function icon(id){
@@ -134,12 +133,13 @@
 
   // Reuse the translated headings and links rather than making a parallel menu.
   const guideIndex=$('#guides-contents');
+  const guideIcons={optics:'media',equipment:'tools',refs:'history'};
   let block,lists=[];
   for(const child of Array.from(guideIndex.children)){
     if(child.matches('h2')){
       block=el('section','guide-set');
       const label=el('div','set-label');
-      label.append(icon(['media','tools','case','history'][lists.length]),child);
+      label.append(icon(guideIcons[child.dataset.guideLabel]),child);
       block.append(label,el('div','set-links'));lists.push(block);
     }else block.lastChild.append(child);
   }

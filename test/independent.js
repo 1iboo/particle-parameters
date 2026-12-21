@@ -19,7 +19,7 @@
   for (const [code,name] of Object.entries(names)) select.add(new Option(name,code));
   bar.append(select);
   const back=power ? $('.mast [data-trail-back]') : document.createElement('a');
-  if (!power) back.href='../../index.html#methods';
+  if (!power) back.href='../../index.html#'+(document.currentScript.dataset.parent||'methods');
   back.className='reader-back';
   back.dataset.trailBack='';
   const other=back.cloneNode(false);
