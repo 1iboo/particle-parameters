@@ -199,6 +199,16 @@
     }
     html:not(:lang(zh)) .site-header .site-nav a[aria-current]{background:var(--alternate)}
     html:not(:lang(zh)) .site-header .site-nav a[aria-current]::after{display:none}
+    @media(max-width:480px){
+      /* Two half-width cards can leave only a single letter on the last line. */
+      html:not(:lang(zh)) #home .handbook-routes{grid-template-columns:1fr;gap:8px}
+      html:not(:lang(zh)) #home .handbook-route{
+        flex-direction:row;align-items:center;padding:12px;gap:10px
+      }
+      html:not(:lang(zh)) #home .handbook-route>svg{width:23px;height:23px;margin:0}
+      html:not(:lang(zh)) #home .handbook-route strong{font-size:1rem;min-width:0;text-wrap:balance}
+      html:not(:lang(zh)) #home .handbook-route i{position:static;flex:none;margin-left:auto}
+    }
     #plc .plc-entry-grid{grid-template-columns:minmax(0,1fr);gap:12px}
     .site-main .reference .table-meta{background:none;padding:4px 1px 10px;border:0}
     .site-main .reference .table-shell{overflow:visible;border:none;box-shadow:none;background:none}
