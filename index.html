@@ -2,380 +2,56 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123653">
   <title>粒子检测常用参数说明</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #143756;
-      --teal: #138289;
-      --page: #f3f7fa;
-      --surface: #ffffff;
-      --text: #23303d;
-      --muted: #667684;
-      --border: #c7d7e1;
-      --alternate: #eef6f8;
-      font-family: "Segoe UI", "Microsoft YaHei UI", Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--page);
-      color: var(--text);
-    }
-
-    .app-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 22px clamp(18px, 4vw, 56px);
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .app-header h1 {
-      margin: 0;
-      font-size: clamp(22px, 3vw, 36px);
-      font-weight: 600;
-    }
-
-    .header-main {
-      display: flex;
-      align-items: center;
-      gap: clamp(18px, 3vw, 36px);
-      min-width: 0;
-    }
-
-    .site-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .site-nav a {
-      padding: 9px 13px;
-      border-radius: 8px;
-      color: rgba(255, 255, 255, 0.78);
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .site-nav a:hover,
-    .site-nav a[aria-current="page"] {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-    }
-
-    .language-control {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 0 0 auto;
-    }
-
-    .language-control label {
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .language-control select,
-    .print-button {
-      padding: 10px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.58);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text);
-      font: inherit;
-    }
-
-    .language-control select {
-      min-width: 170px;
-      cursor: pointer;
-    }
-
-    .print-button {
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    main {
-      padding: clamp(16px, 3vw, 36px);
-    }
-
-    .view[hidden] { display: none; }
-
-    .registration-view {
-      max-width: 1500px;
-      margin: 0 auto;
-    }
-
-    .registration-heading h2 {
-      margin: 0;
-      color: var(--navy);
-      font-size: clamp(26px, 4vw, 42px);
-    }
-
-    .registration-heading p {
-      max-width: 760px;
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.7;
-    }
-
-    .registration-layout {
-      display: grid;
-      gap: 22px;
-      margin-top: 24px;
-    }
-
-    .registration-card {
-      padding: clamp(18px, 3vw, 28px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface);
-      box-shadow: 0 10px 32px rgba(20, 55, 86, 0.08);
-    }
-
-    .registration-card h3 {
-      margin: 0;
-      color: var(--navy);
-      font-size: 22px;
-    }
-
-    .registration-card > p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .registration-card .table-shell {
-      margin-top: 18px;
-      box-shadow: none;
-    }
-
-    .registration-parameter-title { margin-top: 30px !important; }
-    .registration-module-table td:first-child { width: 32%; }
-    .registration-module-table td:nth-child(2) { color: var(--text); white-space: normal; }
-
-    .registration-note {
-      padding: 12px 14px;
-      border-left: 4px solid var(--teal);
-      border-radius: 6px;
-      background: var(--alternate);
-    }
-
-    .table-shell {
-      max-width: 1900px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 10px 32px rgba(20, 55, 86, 0.08);
-    }
-
-    .table-meta {
-      padding: 12px 18px;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .table-meta strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: auto;
-    }
-
-    thead {
-      background: var(--teal);
-      color: #fff;
-    }
-
-    th,
-    td {
-      padding: 10px 14px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    td:first-child {
-      min-width: 230px;
-      font-weight: 600;
-    }
-
-    td:nth-child(2) {
-      min-width: 160px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    tbody tr:nth-child(even) { background: var(--alternate); }
-    tr:last-child td { border-bottom: 0; }
-    th:last-child, td:last-child { border-right: 0; }
-
-    @media (max-width: 760px) {
-      .app-header {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .header-main {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .site-nav {
-        width: 100%;
-      }
-
-      .site-nav a {
-        flex: 1;
-        text-align: center;
-      }
-
-      .language-control {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .language-control select,
-      .print-button { width: 100%; }
-
-      .table-shell {
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        background: transparent;
-      }
-
-      .table-meta {
-        background: var(--surface);
-        border: 1px solid var(--border);
-      }
-
-      thead { display: none; }
-
-      table,
-      tbody,
-      tr,
-      td { display: block; width: 100%; }
-
-      tbody {
-        display: grid;
-        gap: 12px;
-        padding-top: 12px;
-      }
-
-      tbody tr {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        overflow: hidden;
-      }
-
-      tbody tr:nth-child(even) { background: var(--surface); }
-
-      td,
-      td:first-child,
-      td:nth-child(2) {
-        min-width: 0;
-        padding: 10px 12px;
-        border-right: 0;
-        white-space: normal;
-      }
-
-      td::before {
-        display: block;
-        margin-bottom: 4px;
-        color: var(--muted);
-        content: attr(data-label);
-        font-weight: 400;
-      }
-    }
-
-    @media print {
-      @page { size: A4 landscape; margin: 8mm; }
-      body { background: #fff; }
-      .app-header { padding: 0 0 14px; background: #fff; color: #000; }
-      .language-control,
-      .site-nav { display: none; }
-      main { padding: 0; }
-      .table-shell { max-width: none; border-radius: 0; box-shadow: none; }
-      .table-meta { padding: 8px 10px; }
-      table { display: table; width: 100%; table-layout: fixed; }
-      thead { display: table-header-group; }
-      tbody { display: table-row-group; padding: 0; }
-      tr,
-      tbody tr,
-      tbody tr:nth-child(even) {
-        display: table-row;
-        width: auto;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      th,
-      td,
-      td:first-child,
-      td:nth-child(2) {
-        display: table-cell;
-        width: auto;
-        min-width: 0;
-        padding: 4px 6px;
-        border-right: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        font-size: 8pt;
-        white-space: normal;
-      }
-      th:nth-child(1), td:nth-child(1) { width: 22%; }
-      th:nth-child(2), td:nth-child(2) { width: 14%; }
-      th:nth-child(3), td:nth-child(3) { width: 64%; }
-      td::before { display: none; content: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="reference.css?v=modules-1">
 </head>
 <body>
   <header class="app-header">
-    <div class="header-main">
+    <div class="top-line">
       <h1 id="page-title">粒子检测常用参数说明</h1>
-      <nav class="site-nav" aria-label="参数页面">
-        <a id="nav-parameters" href="#particle" data-view-link="particle" aria-current="page">粒子参数</a>
-        <a id="nav-registration" href="#location" data-view-link="location">定位配准</a>
-      </nav>
-    </div>
-    <div class="language-control">
-      <label id="language-label" for="language-select">语言 / Language</label>
-      <select id="language-select" aria-label="选择语言">
-        <option value="zh">中文</option>
-        <option value="en">English</option>
-        <option value="fr">Français</option>
-        <option value="ru">Русский</option>
-        <option value="tr">Türkçe</option>
-        <option value="it">Italiano</option>
-        <option value="es">Español</option>
-      </select>
-      <button id="print-button" class="print-button" type="button">打印 / 保存为 PDF</button>
+      <div class="language-control">
+        <label class="language-picker">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span id="language-label" class="visually-hidden">语言</span>
+          <select id="language-select" aria-label="语言">
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="ru">Русский</option>
+            <option value="tr">Türkçe</option>
+            <option value="it">Italiano</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+        <button id="print-button" class="print-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
+          <span id="print-label">打印 / 保存为 PDF</span>
+        </button>
+      </div>
     </div>
   </header>
+  <nav id="module-nav" class="site-nav" aria-label="参数页面">
+    <div class="nav-inner">
+      <a id="nav-parameters" href="#particle" data-view-link="particle" aria-current="page">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="6" r="2"/><circle cx="16" cy="16" r="4"/><circle cx="6" cy="17" r="2"/></svg>
+        <span>粒子检测</span>
+      </a>
+      <a id="nav-registration" href="#location" data-view-link="location">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
+        <span>定位配准</span>
+      </a>
+      <a id="nav-dl" href="#dl" data-view-link="dl">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>
+        <span>DL 检测</span>
+      </a>
+      <a id="nav-surface" href="#surface" data-view-link="surface">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20M8 9h8m-8 6h8"/></svg>
+        <span>外观检测</span>
+      </a>
+    </div>
+  </nav>
 
   <main>
     <section id="parameters-view" class="view table-shell" data-view="particle" aria-labelledby="current-language">
@@ -421,9 +97,13 @@
         </article>
       </div>
     </section>
+    <section id="dl-view" class="view" data-view="dl" aria-labelledby="nav-dl" hidden></section>
+    <section id="surface-view" class="view" data-view="surface" aria-labelledby="nav-surface" hidden></section>
   </main>
 
   <script src="registration-parameters.js"></script>
+  <script src="inspection-data.js?v=modules-1"></script>
+  <script src="inspection.js?v=modules-1"></script>
   <script>
     const versions = {
   "zh": {
@@ -2256,8 +1936,6 @@
     const printButton = document.getElementById("print-button");
     const views = [...document.querySelectorAll("[data-view]")];
     const navLinks = [...document.querySelectorAll("[data-view-link]")];
-    const navParameters = document.getElementById("nav-parameters");
-    const navRegistration = document.getElementById("nav-registration");
     const registrationElements = {
       title: document.getElementById("registration-title"),
       copy: document.getElementById("registration-copy"),
@@ -2274,8 +1952,9 @@
 
     function activateView() {
       const requested = location.hash.slice(1);
-      const current = ["location", "media", "registration"].includes(requested) ? "location" : "particle";
-      const canonicalHash = current === "location" ? "#location" : "#particle";
+      const current = ["location", "media", "registration"].includes(requested) ? "location" :
+        ["dl", "surface"].includes(requested) ? requested : "particle";
+      const canonicalHash = "#" + current;
       if (location.hash && location.hash !== canonicalHash) {
         history.replaceState(null, "", canonicalHash);
       }
@@ -2287,7 +1966,8 @@
       const code = select.value;
       const version = versions[code] || versions.zh;
       const site = window.siteTranslations[code] || window.siteTranslations.zh;
-      const title = current === "location" ? site.registrationTitle : version.title;
+      const title = current === "location" ? site.registrationTitle :
+        current === "particle" ? version.title : window.inspectionTitles[code][current];
       pageTitle.textContent = title;
       document.title = title;
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -2301,9 +1981,9 @@
       select.setAttribute("aria-label", site.languageLabel || version.label);
       currentLanguage.textContent = version.name;
       parameterCount.textContent = version.count;
-      printButton.textContent = version.print;
-      navParameters.textContent = site.navParameters;
-      navRegistration.textContent = site.navMedia;
+      document.getElementById("print-label").textContent = version.print;
+      printButton.title = version.print;
+      printButton.setAttribute("aria-label", version.print);
       registrationElements.title.textContent = site.registrationTitle;
       registrationElements.copy.textContent = site.registrationCopy;
       registrationElements.tableTitle.textContent = site.tableTitle;
@@ -2324,7 +2004,8 @@
       });
       tbody.replaceChildren(fragment);
       window.renderRegistrationParameters(code);
-      localStorage.setItem("particle-parameter-language", code);
+      window.renderInspections(code, version.headers);
+      try { localStorage.setItem("particle-parameter-language", code); } catch { /* Storage disabled */ }
       activateView();
     }
 
@@ -2332,8 +2013,10 @@
     window.addEventListener("hashchange", activateView);
     printButton.addEventListener("click", () => requestAnimationFrame(() => window.print()));
 
-    const savedLanguage = localStorage.getItem("particle-parameter-language");
-    if (savedLanguage && versions[savedLanguage]) { select.value = savedLanguage; }
+    try {
+      const savedLanguage = localStorage.getItem("particle-parameter-language");
+      if (Object.hasOwn(versions, savedLanguage)) select.value = savedLanguage;
+    } catch { /* Keep the default language when storage is blocked. */ }
     renderLanguage(select.value);
   </script>
 </body>
